@@ -88,9 +88,13 @@
     <div><h3><b class="n">3</b>Feed back</h3><p>The reports go back to the catalogue: each service shows its assessment there, with links to 3B and 1B.</p></div>
   </div>
 
+  <h2 id="check">Check an address now</h2>
+  <form id="live" class="svc-tools" autocomplete="off"><input id="live-url" type="url" required placeholder="https://example.org/" aria-label="Address to check" style="flex:1 1 320px"><button class="btn btn-primary" type="submit">Check in my browser</button></form>
+  <p class="small muted">This runs the checks in your browser (<a href="checker.js">checker.js</a>, the same checks as the full one). A browser may only read another site's files when that site allows it with CORS (<a href="https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-8">G1.8</a>); what it may not read is marked “not checked”. Nothing is stored or sent anywhere. For the full check, without that limit, use the form <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues/new?template=check-request.yml">Check an address</a>.</p>
+
   <h2 id="services">Services in the catalogue</h2>
   <div class="svc-tools"><input id="q" type="search" placeholder="Search a service" aria-label="Search a service"><span class="small muted" id="meta"></span></div>
-  <div class="legend" aria-label="Legend"><span><i class="v-valid"></i>found and valid</span><span><i class="v-invalid"></i>found, not valid</span><span><i class="v-not-found"></i>not found</span><span><i class="v-not-checked"></i>not checked: the site refused the checker</span><span><i class="v-not-applicable"></i>not applicable</span><span><i class="v-manual"></i>for a person (in 1B)</span></div>
+  <div class="legend" aria-label="Legend"><span><i class="v-valid"></i>found and valid</span><span><i class="v-invalid"></i>found, not valid</span><span><i class="v-not-found"></i>not found</span><span><i class="v-not-checked"></i>not checked: the site refused, or the browser may not read it</span><span><i class="v-not-applicable"></i>not applicable</span><span><i class="v-manual"></i>for a person (in 1B)</span></div>
   <table>
     <thead><tr><th>Service</th><th class="hide-s">Recommendations checked automatically</th><th>Valid</th><th class="hide-s">Critical</th><th class="hide-s">Checked</th></tr></thead>
     <tbody id="rows"><tr><td colspan="5" class="muted">Loading the assessments…</td></tr></tbody>
@@ -107,6 +111,7 @@
 
   <footer>Part of the <a href="https://surf-ori.github.io/spii-overview/">SPII overview</a>. This page is also deliverable 3B's feedback tracker: <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues/new/choose">give feedback</a> or <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues">browse the tracker</a>; see the <a href="https://surf-ori.github.io/spii-overview/#way-of-working">way of working</a>. A proof of concept, built with AI assistance (Claude). The checks are automatic and can be wrong: treat a result as the start of a conversation, not as a verdict.</footer>
 </main>
+<script src="checker.js"></script>
 <script>
 (function () {
   "use strict";
@@ -145,6 +150,42 @@
   });
   window.addEventListener("hashchange", route);
 
+  // ---------- the check in the browser ----------
+  var CAT = "https://surf-ori.github.io/eosc-services-catalog/", TOOL1B = "https://surf-ori.github.io/spii-1b-principles-alignment-tool/";
+  function fullCheck(a) { return "https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues/new?template=check-request.yml&title=" + encodeURIComponent("Check: " + a) + "&address=" + encodeURIComponent(a); }
+  var catalogue = null;
+  function published(slug) {
+    return (catalogue || (catalogue = get(CAT + "catalogue.json").catch(function () { catalogue = null; return []; }))).then(function (list) {
+      return (list || []).filter(function (b) { return b.id && b.id.split(":").pop() === slug; })[0] || null;
+    });
+  }
+  async function live(address, slug) {
+    var box = document.getElementById("detail");
+    box.hidden = false; box.innerHTML = '<p class="muted">Checking ' + esc(address) + ' in your browser… (this takes some seconds)</p>';
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+    try {
+      var bundle = slug ? await published(slug) : null;
+      var raw = await SPIICheck.check(address, bundle ? { bundle: bundle, descUrl: CAT + "services/" + slug + ".json" } : {});
+      var r = SPIICheck.summarise(raw, FW, bundle ? { name: bundle.service.name, addressSource: "the address of the weekly check", descriptionUrl: CAT + "services/" + slug + ".json" } : {});
+      var file = (slug || "address-" + new URL(r.address).hostname.replace(/[^a-z0-9]+/gi, "-")) + "-" + r.checkedOn.slice(0, 10) + ".json";
+      var oneB = SPIICheck.to1b(r, FW, bundle && bundle.service.description);
+      // after # (never sent to the server), so the whole report fits: 1B reads #framework= and #report=
+      var link1b = TOOL1B + "#framework=" + encodeURIComponent(location.href.split(/[?#]/)[0].replace(/[^/]*$/, "") + "data/frameworks/spii-interop-v" + FW.version + ".json") +
+        "&report=" + encodeURIComponent("data:application/json," + JSON.stringify(oneB).replace(/%/g, "%25").replace(/#/g, "%23"));
+      var blob = function (o) { return URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: "application/json" })); };
+      show(box, { report: blob(r), download: file, download1b: blob(oneB), alignmentTool: link1b, live: address + (slug ? "|" + slug : ""),
+                  catalogue: slug ? CAT + "#" + slug : null }, r);
+    } catch (e) { box.innerHTML = '<p class="err">The check stopped (' + esc(e.message) + ').</p>'; }
+  }
+  document.getElementById("live").addEventListener("submit", function (e) {
+    e.preventDefault(); var a = document.getElementById("live-url").value.trim(); if (!/^https?:\/\//.test(a)) return;
+    history.replaceState(null, "", location.pathname + "#check"); document.querySelectorAll("tr.sel").forEach(function (t) { t.classList.remove("sel"); });
+    live(a, null);
+  });
+  document.getElementById("detail").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-live]"); if (!b) return; var v = b.getAttribute("data-live").split("|"); live(v[0], v[1] || null);
+  });
+
   function route() {
     var slug = decodeURIComponent(location.hash.slice(1)), s = IDX && IDX.services.find(function (x) { return x.slug === slug; });
     var box = document.getElementById("detail");
@@ -152,23 +193,26 @@
     if (!s) { box.hidden = true; return; }
     var tr = document.querySelector('tr[data-slug="' + CSS.escape(slug) + '"]'); if (tr) tr.classList.add("sel");
     box.hidden = false; box.innerHTML = '<p class="muted">Loading the report…</p>';
-    get(s.report).then(function (r) { show(box, s, r); box.scrollIntoView({ behavior: "smooth", block: "start" }); })
+    get(s.report).then(function (r) { show(box, Object.assign({ live: r.address + "|" + s.slug }, s), r); box.scrollIntoView({ behavior: "smooth", block: "start" }); })
       .catch(function (e) { box.innerHTML = '<p class="err">Could not load the report (' + esc(e.message) + ').</p>'; });
   }
 
   function show(box, s, r) {
     var sc = r.score, res = r.guidelinesResults;
     var h = '<div class="d-head"><div><span class="kicker">Assessment</span><h2>' + esc(r.name) + '</h2>' +
-      '<div class="small muted">Checked on ' + esc(r.checkedOn.slice(0, 10)) + ' at <a href="' + esc(r.address) + '">' + esc(r.address) + '</a> (' + esc(r.addressSource) + ') against the guidelines, ' + esc(r.guidelinesVersion) + '.</div></div>' +
+      '<div class="small muted">Checked ' + (r.inBrowser ? "in your browser just now" : "on " + esc(r.checkedOn.slice(0, 10))) + ' at <a href="' + esc(r.address) + '">' + esc(r.address) + '</a> (' + esc(r.addressSource) + ') against the guidelines, ' + esc(r.guidelinesVersion) + '.</div></div>' +
       '<div><div class="score">' + sc.valid + ' <small>of ' + sc.checked + ' valid</small></div><div class="small muted">critical: ' + sc.criticalValid + ' of ' + sc.critical + ' · ' + sc.manual + ' for a person</div></div></div>';
-    if (r.reachable === false) h += '<div class="note"><b>The site refused the automatic checker</b> (HTTP ' + esc(r.homeStatus) + '), so what could not be fetched is marked “not checked”, not “not found”. The results from the description in the catalogue (G2) still count. 3B does not try to get around such a refusal; ask the provider to allow the checker, or to give <code>catalogue.checkAddress</code> for the tool itself.</div>';
+    if (r.inBrowser && r.summary["not-checked"]) h += '<div class="note"><b>' + r.summary["not-checked"] + ' recommendation(s) not checked in the browser:</b> this page was not allowed to read the files (the site sends no CORS header, G1.8) or could not reach them. That says nothing about whether they exist. <a href="' + esc(fullCheck(r.address)) + '">Ask for the full check</a>.</div>';
+    else if (r.reachable === false) h += '<div class="note"><b>The site refused the automatic checker</b> (HTTP ' + esc(r.homeStatus) + '), so what could not be fetched is marked “not checked”, not “not found”. The results from the description in the catalogue (G2) still count. 3B does not try to get around such a refusal; ask the provider to allow the checker, or to give <code>catalogue.checkAddress</code> for the tool itself.</div>';
     if (r.addressSource === "service.webpage") h += '<div class="note">The address checked is the service\'s web page, and the well-known addresses are looked up relative to it. If the tool itself runs elsewhere, give its own address as <code>catalogue.checkAddress</code> in the <a href="https://github.com/surf-ori/eosc-services-catalog/tree/main/services">service file</a> of the catalogue, and the next check uses it.</div>';
     h += '<div class="actions">' +
-      '<a class="btn btn-primary" href="' + esc(s.alignmentTool) + '">Open in the 1B alignment tool</a>' +
+      (s.alignmentTool ? '<a class="btn btn-primary" href="' + esc(s.alignmentTool) + '">Open in the 1B alignment tool</a>' : "") +
+      (s.live ? '<button type="button" class="btn" data-live="' + esc(s.live) + '">' + (r.inBrowser ? "Check again" : "Check again in your browser") + '</button>' : "") +
       (s.principles ? '<a class="btn" href="' + esc(s.principles) + '">Start a principles alignment (1B)</a>' : "") +
       (s.catalogue ? '<a class="btn" href="' + esc(s.catalogue) + '">See it in the catalogue</a>' : "") +
       (r.descriptionUrl ? '<a class="btn" href="' + esc(r.descriptionUrl) + '">Description (JSON)</a>' : "") +
-      '<a class="btn" href="' + esc(s.report) + '">Report (JSON)</a></div>';
+      '<a class="btn" href="' + esc(s.report) + '"' + (s.download ? ' download="' + esc(s.download) + '"' : "") + '>' + (s.download ? "Download the report (JSON)" : "Report (JSON)") + '</a>' +
+      (s.download1b ? '<a class="btn" href="' + esc(s.download1b) + '" download="' + esc(s.download.replace(/\.json$/, ".1b.json")) + '">Download for 1B (JSON)</a>' : "") + '</div>';
     FW.sections.forEach(function (sec) {
       var ps = sec.principles;
       var n = ps.filter(function (p) { return res[p.guideline] && res[p.guideline].verdict === "valid"; }).length, auto = ps.filter(function (p) { return res[p.guideline]; }).length;

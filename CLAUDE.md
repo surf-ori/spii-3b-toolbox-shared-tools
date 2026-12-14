@@ -30,6 +30,11 @@ Interoperability Guidelines. Three SPII tools flow into each other:
   form `check-request.yml`. `tools/request_address.py` reads that address from the issue body (untrusted, so
   passed through an environment variable only). The workflow commits the reports to `main` and replies on the
   issue.
+- `checker.js` (no dependencies) runs the same checks in the browser (`SPIICheck.check`, `summarise`, `to1b`),
+  for "Check an address now" and "Check again in your browser". A file the browser may not read (no CORS, G1.8,
+  or unreachable) is `not-checked`, never `not-found`. Keep it in step with the catalogue's `spii_check.py`.
+  Such a check is opened in 1B by `#framework=<url>&report=<data: URL>`: the hash, because a whole report
+  does not fit in a query string that GitHub Pages accepts.
 - `index.html` is the tool: the services with their results, a detail view per service (`#<slug>`), and links
   to 1B (`?report=`) and to the catalogue.
 

@@ -8,6 +8,8 @@ It checks the services of the [SURF EOSC Node catalogue](https://surf-ori.github
 2. **Assess.** 3B checks it automatically ([`tools/assess.py`](tools/assess.py), using the catalogue's [`spii_check.py`](https://github.com/surf-ori/eosc-services-catalog/blob/main/tools/spii_check.py)). The report is also written for the [SPII 1B alignment tool](https://surf-ori.github.io/spii-1b-principles-alignment-tool/), where a person assesses what cannot be checked from outside, and the principles.
 3. **Feed back.** The catalogue shows each service's assessment, read from [`reports/index.json`](reports/index.json).
 
+**Check an address now** runs the same checks in your browser ([`checker.js`](checker.js)), without a server. A browser may only read another site's files when that site allows it with CORS ([G1.8](https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-8)), so anything it may not read is marked "not checked". The full check runs in the workflow.
+
 The guidelines become a framework for 1B with [`tools/build_framework.py`](tools/build_framework.py) ([`data/frameworks/`](data/frameworks/)). A [workflow](.github/workflows/assess.yml) runs the checks every week. To have any address checked, open an issue with the form **[Check an address](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues/new?template=check-request.yml)**.
 
 ```bash
