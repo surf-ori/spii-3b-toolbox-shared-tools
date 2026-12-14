@@ -1,8 +1,8 @@
 /* SPII 3B: the interoperability check, in the browser.
-   The same checks and verdicts as the catalogue's tools/spii_check.py (section 9 of the SPII 3A guidelines),
+   The same checks and verdicts as spii_check/ in this repository (section 9 of the SPII 3A guidelines),
    but run with the browser's fetch. A browser may only read another site's files when that site allows it
    with CORS (G1.8); what it may not read is "not-checked", never "not-found". The full check, without that
-   limit, runs in the 3B workflow.
+   limit, runs in the 3B workflow. test/compare.mjs checks that the two give the same verdicts.
    SPIICheck.check(address, {bundle, descUrl}) -> report with results[] like spii_check.py.
    SPIICheck.summarise(report, framework) -> the report shape of tools/assess.py (guidelinesResults, score). */
 (function () {
@@ -11,9 +11,11 @@
   var CARD_TYPE = "application/mcp-server-card+json", MCP_VERSION = "2026-07-28";
   var STAGES = ["conceptualise", "plan", "fund", "collect", "process", "analyse", "store", "publish", "preserve", "share", "access", "transform", "assessment"];
   var EEN_REQUIRED = ["id", "name", "webpage", "description", "scientificDomains", "categories", "targetUsers", "languageAvailabilities", "trl", "orderType"];
-  var CONTRACT_MARKS = { "research object type": /spiiResearchObjectType/, "interaction type": /spiiInteractionType/, "research activities": /spiiResearchActivities/,
-    "format and schema": /^schema:/m, "endpoint": /location:/, "access": /property:\s*access\b/, "licence": /property:\s*licen[cs]e/,
-    "owner and contact": /^(team|support):/m, "version and change policy": /changePolicy/ };
+  function prop(name) { return new RegExp("property:\\s*[\"']?(" + name + ")[\"']?\\s*$", "m"); }  // a custom property of an ODCS contract
+  var CONTRACT_MARKS = { "research object type": prop("spiiResearchObjectType"), "interaction type": prop("spiiInteractionType"), "research activities": prop("spiiResearchActivities"),
+    "format and schema": /^schema:/m, "endpoint": /^\s+location:\s*\S/m, "access": prop("access"), "licence": prop("licence|license"),
+    "quality and freshness": /^slaProperties:|^\s+quality:/m, "owner and contact": /^(team|support):/m,
+    "version and change policy": { test: function (t) { return /^version:\s*\S/m.test(t) && prop("changePolicy").test(t); } } };  // as spii_check's CONTRACT_FIELDS
   var NOT_READ = "the browser was not allowed to read it (the site sends no CORS header) or could not reach it";
 
   function result(g, level, title, verdict, url, observed, warnings) { return { guideline: g, level: level, title: title, verdict: verdict, url: url || "", observed: observed || "", warnings: warnings || [] }; }
@@ -62,17 +64,18 @@
     }
     var links = function (rel, anchorEnd) { var r = []; linkset.forEach(function (e) { if (!anchorEnd || (e.anchor || "").slice(-anchorEnd.length) === anchorEnd) (e[rel] || []).forEach(function (l) { r.push(Object.assign({}, l, { href: join(l.href, catUrl) })); }); }); return r; };
 
-    // G1.2 service description (and G2 when the address is all we have)
+    // G1.2 service description (and G2 when the address is all we have); not found only when both places to look were read
+    var blind = !cat.read || !home.read;
     var described = links("describedby", "/.well-known/api-catalog").filter(function (l) { return /eosc-service-catalogues-specs/.test(l.profile || ""); }).map(function (l) { return l.href; });
     var descUrl = described[0] || (sp.describedby || []).filter(function (u) { return /\.json$/.test(u); })[0] || "";
     var desc = descUrl ? note(await get(descUrl)) : { status: 404, read: true }, bundle = desc.status === 200 ? json(desc) : null;
-    if (descUrl && !desc.read) out.push(unread("G1.2", "critical", "Service description linked", descUrl));
+    if (descUrl ? !desc.read : blind) out.push(unread("G1.2", "critical", "Service description linked", descUrl || catUrl));
     else out.push(result("G1.2", "critical", "Service description linked", !descUrl ? "not-found" : bundle && described.length && (sp.describedby || []).indexOf(descUrl) >= 0 ? "valid" : "invalid",
       descUrl, "from the API catalogue: " + !!described.length + "; from the home page: " + (sp.describedby || []).some(function (u) { return /\.json$/.test(u); }) + "; HTTP " + desc.status));
     if (opt.bundle) out = out.concat(describe(opt.bundle, opt.descUrl || descUrl));
     else if (bundle) out = out.concat(describe(bundle, descUrl).filter(function (r) { return r.guideline !== "G2.5"; }));
     else ["G2.1|critical|EOSC service profile", "G2.2|critical|Service classification", "G2.3|important|Place on the landscape", "G2.4|important|Machine interfaces in the description"].forEach(function (x) {
-      x = x.split("|"); out.push(descUrl && !desc.read ? unread(x[0], x[1], x[2], descUrl) : result(x[0], x[1], x[2], "not-found", descUrl));
+      x = x.split("|"); out.push((descUrl ? !desc.read : blind) ? unread(x[0], x[1], x[2], descUrl || catUrl) : result(x[0], x[1], x[2], "not-found", descUrl));
     });
 
     // G1.3 Signposting
@@ -137,7 +140,7 @@
       out.push(result("G1.7 eosc-federation/node", "useful", "EOSC Node discovery file", node.node_endpoint && caps.length && !badc.length ? "valid" : "invalid", nu, caps.length + " capabilities (EOSC Beyond D8.2 fields: " + (badc.length ? "missing in " + badc.length : "all") + ")")); }
 
     // G4 agents
-    out = out.concat(await agents(address, links, sp, catUrl, note));
+    out = out.concat(await agents(address, links, sp, catUrl, cat.read, note));
 
     // G1.8 readable from the browser: everything that answered above was read across sites
     var files = [catUrl, descUrl].concat(contracts).filter(Boolean), tried = files.length, readN = files.filter(function (f) { return readable[f]; }).length;
@@ -149,15 +152,16 @@
     return { subject: address, guidelines: GUIDELINES, guidelinesVersion: "draft 0.3", checkedOn: new Date().toISOString().slice(0, 19) + "Z", checker: "checker.js (in the browser)", summary: summary, results: out, homeRead: home.read, homeStatus: home.status };
   }
 
-  async function agents(address, links, sp, catUrl, note) {
+  async function agents(address, links, sp, catUrl, catRead, note) {
     var out = [];
     var ardUrl = (sp.ard || [join(".well-known/ard.json", address)])[0], ard = note(await get(ardUrl)), entries = ard.status === 200 ? ((json(ard) || {}).entries || []) : [];
     var cardUrls = links("service-desc").filter(function (l) { return l.type === CARD_TYPE; }).map(function (l) { return l.href; });
     var fromArd = entries.filter(function (e) { return e.type === CARD_TYPE && e.url; }).map(function (e) { return e.url; });
-    var card = null, cardErr = ["no MCP Server Card"];
+    var card = null, cardErr = ["no MCP Server Card"], cardUnread = false;
     var all = Array.from(new Set(cardUrls.concat(fromArd)));
-    for (var i = 0; i < all.length; i++) { var c = note(await get(all[i])); var cj = c.status === 200 ? json(c) : null; if (cj) { card = cj; cardErr = ["name", "version", "description"].filter(function (k) { return !cj[k]; }).map(function (k) { return k + " missing"; }); break; } }
-    out.push(result("G4.2", "useful", "Agent access pointed to", cardUrls.length && card && !cardErr.length ? "valid" : card ? "invalid" : (ard.read || cardUrls.length) ? "not-found" : "not-checked", catUrl,
+    for (var i = 0; i < all.length; i++) { var c = note(await get(all[i])); if (!c.read) cardUnread = true; var cj = c.status === 200 ? json(c) : null; if (cj) { card = cj; cardErr = ["name", "version", "description"].filter(function (k) { return !cj[k]; }).map(function (k) { return k + " missing"; }); break; } }
+    var blind = !card && (!catRead || !ard.read || cardUnread);  // no Server Card found, but not every place to look was read
+    out.push(result("G4.2", "useful", "Agent access pointed to", cardUrls.length && card && !cardErr.length ? "valid" : card ? "invalid" : blind ? "not-checked" : "not-found", catUrl,
       "Server Card from the API catalogue: " + !!cardUrls.length + "; from ard.json: " + !!fromArd.length + (ard.read ? "" : " (ard.json: " + NOT_READ + ")") + "; errors: " + (cardErr.slice(0, 2).join(", ") || "none"), fromArd.length ? [] : ["no ARD entry (/.well-known/ard.json or rel=ard)"]));
     var endpoint = ((card || {}).remotes || []).filter(function (r) { return r.type === "streamable-http"; }).map(function (r) { return r.url; })[0] || "";
     var found = null, tools = [], mcpRead = true;
@@ -171,12 +175,12 @@
       if (found) { var t = await call("tools/list"); tools = ((json(t) || {}).result || {}).tools || []; }
     }
     out.push(endpoint && !mcpRead ? unread("G4.1", "useful", "An MCP server", endpoint) :
-      result("G4.1", "useful", "An MCP server", found && tools.length ? "valid" : endpoint ? "invalid" : card || ard.read ? "not-found" : "not-checked", endpoint,
+      result("G4.1", "useful", "An MCP server", found && tools.length ? "valid" : endpoint ? "invalid" : blind ? "not-checked" : "not-found", endpoint,
         "server/discover: " + (found ? "answered" : "no answer") + "; tools: " + JSON.stringify(tools.map(function (x) { return x.name; }))));
     var contracts = {}; tools.forEach(function (x) { contracts[x.name] = Object.keys(x._meta || {}).filter(function (k) { return /\/dataContract$/.test(k); }).map(function (k) { return x._meta[k]; })[0] || null; });
-    out.push(result("G4.3", "useful", "Contracts behind the tools", !tools.length ? (endpoint && !mcpRead ? "not-checked" : "not-found") : Object.values(contracts).every(Boolean) ? "valid" : "invalid", endpoint, "tool _meta <prefix>/dataContract: " + (tools.length ? JSON.stringify(contracts) : "no tools")));
+    out.push(result("G4.3", "useful", "Contracts behind the tools", !tools.length ? ((endpoint ? !mcpRead : blind) ? "not-checked" : "not-found") : Object.values(contracts).every(Boolean) ? "valid" : "invalid", endpoint, "tool _meta <prefix>/dataContract: " + (tools.length ? JSON.stringify(contracts) : "no tools")));
     var prmUrl = join(".well-known/oauth-protected-resource", address), prm = note(await get(prmUrl));
-    out.push(!prm.read ? unread("G4.4", "useful", "Access and limits", prmUrl) : result("G4.4", "useful", "Access and limits", prm.status === 200 ? "valid" : found ? "not-applicable" : "not-found", prmUrl,
+    out.push(!prm.read ? unread("G4.4", "useful", "Access and limits", prmUrl) : result("G4.4", "useful", "Access and limits", prm.status === 200 ? "valid" : found ? "not-applicable" : (endpoint ? !mcpRead : blind) ? "not-checked" : "not-found", prmUrl,
       prm.status === 200 ? "protected resource metadata found" : found ? "the MCP server answers without sign-in: public and read-only, no OAuth needed" : "HTTP " + prm.status));
     var robotsUrl = join("robots.txt", address), robots = note(await get(robotsUrl));
     var rsl = (robots.status === 200 ? (robots.text.match(/^license:\s*(\S+)/gim) || []).map(function (l) { return l.split(/:\s*/).slice(1).join(":").trim(); }) : []).concat((sp.license || []).filter(function (u) { return /\.xml$/.test(u); }));

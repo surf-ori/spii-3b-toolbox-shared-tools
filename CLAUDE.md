@@ -16,9 +16,12 @@ Interoperability Guidelines. Three SPII tools flow into each other:
 - `tools/build_framework.py` turns the guidelines' `draft.md` into an alignment framework in the 1B format,
   `data/frameworks/spii-interop-v<version>.json`. It covers every recommendation (F1-IR4, G1.1-G4.7) with its
   levels, effort, check, `automatic` flag and a link to its anchor in the guidelines.
-- `tools/assess.py <catalogue checkout> [slugs] [--address URL]` imports the catalogue's
-  `tools/spii_check.py`, so the checks live in one place, there. It takes G2.1-G2.5 from the service file and
-  writes the following to `reports/`:
+- `spii_check/` holds the checks (section 9 of the guidelines), keyed by guideline id: `check(address, fetch,
+  een_model)`. The checks live here only. The catalogue imports them for its own report (its
+  `tools/spii_report.py`, after `pip install` of this repository, see `pyproject.toml`).
+- `tools/assess.py <catalogue checkout> [slugs] [--address URL]` runs `spii_check`, with the catalogue's EEN
+  model (`api/eosc_model.py`) for G2.1. It takes G2.1-G2.5 from the service file and writes the following to
+  `reports/`:
   - `<slug>.json`: the 3B report;
   - `<slug>.1b.json`: the same assessment as a 1B report, with the framework under `customFrameworks`;
   - `<slug>.principles.json`: a 1B starter made from the description;
@@ -32,9 +35,16 @@ Interoperability Guidelines. Three SPII tools flow into each other:
   issue.
 - `checker.js` (no dependencies) runs the same checks in the browser (`SPIICheck.check`, `summarise`, `to1b`),
   for "Check an address now" and "Check again in your browser". A file the browser may not read (no CORS, G1.8,
-  or unreachable) is `not-checked`, never `not-found`. Keep it in step with the catalogue's `spii_check.py`.
+  or unreachable) is `not-checked`, never `not-found`. Keep it in step with `spii_check/`.
   Such a check is opened in 1B by `#framework=<url>&report=<data: URL>`: the hash, because a whole report
   does not fit in a query string that GitHub Pages accepts.
+- Tests (`.github/workflows/test.yml`, on every push and pull request):
+  - `pytest test`: `spii_check` on a recorded site, `test/fixtures/catalogue.json` (the catalogue as it
+    will be online, recorded with `test/record.py --local`), in the variants of `test/replay.py`: as recorded,
+    no CORS, API unreachable, empty, and broken (one fault per guideline).
+  - `node test/compare.mjs`: `checker.js` in Chromium on the same variants must give the same verdict as
+    `spii_check` per guideline, or `not-checked` where the browser may not read a file. Change the checks in
+    both, and run both tests.
 - `index.html` is the tool: the services with their results, a detail view per service (`#<slug>`), and links
   to 1B (`?report=`) and to the catalogue.
 

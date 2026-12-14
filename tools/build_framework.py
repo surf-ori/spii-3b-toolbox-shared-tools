@@ -21,7 +21,7 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parents[1]
 GUIDELINES = "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/"
 SOURCE = GUIDELINES + "draft.md"
-# What tools/assess.py (with the catalogue's spii_check.py) decides from an address or a service description.
+# What tools/assess.py (with spii_check) decides from an address or a service description.
 AUTO = {"A1", "G1.1", "G1.2", "G1.3", "G1.4", "G1.5", "G1.7", "G1.8", "G2.1", "G2.2", "G2.3", "G2.4", "G2.5", "G2.6",
         "G3.1", "G3.2", "G4.1", "G4.2", "G4.3", "G4.4", "G4.5"}
 SECTIONS = [  # (title, guideline ids by prefix, anchor in the guidelines)
