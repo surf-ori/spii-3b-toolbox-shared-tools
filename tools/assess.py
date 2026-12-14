@@ -4,7 +4,7 @@ The three SPII tools flow into each other:
 
 1. Describe: a service is described once, in the SURF EOSC Node service catalogue (EOSC service bundle).
 2. Assess: this script takes that description and the service's address, runs the catalogue's checker
-   (tools/spii_check.py, section 9 of the guidelines) and writes a report per service. The report is also
+   (spii_check/ in this repository, section 9 of the guidelines) and writes a report per service. The report is also
    written in the report format of the SPII 1B Principles Alignment Tool, with the guidelines as a framework,
    so a person can open it in 1B and assess what cannot be checked automatically.
 3. Feed back: reports/index.json lists every service with its summary; the catalogue shows it with the service.
@@ -33,6 +33,7 @@ CATALOGUE_SITE = "https://surf-ori.github.io/eosc-services-catalog/"
 TOOL_1B = "https://surf-ori.github.io/spii-1b-principles-alignment-tool/"
 STATUS = {"valid": "compliant", "invalid": "progress", "not-found": "non-compliant", "not-applicable": "not-applicable", "not-checked": None}
 RANK = ["invalid", "valid", "not-found", "not-checked", "not-applicable"]  # how sub-results of one guideline combine (first wins)
+EEN_MODEL = None  # the catalogue's pydantic model of the EOSC service bundle (api.eosc_model), for G2.1, when it can be imported
 REFUSED = (401, 403, 429)  # the site answered, but refused the automatic checker: nothing can be concluded
 
 
@@ -56,14 +57,14 @@ def describe(bundle: dict, desc_url: str, sc) -> list[dict]:
     out = []
     missing = [f for f in sc.EEN_REQUIRED if not service.get(f)]
     observed = f"required fields missing: {missing or 'none'}"
-    try:
-        from api.eosc_model import ServiceBundle
-        ServiceBundle.model_validate({"id": bundle.get("id"), "service": service})
-        observed += "; validates against the EEN model v2.0.0"
-    except ImportError:
+    if EEN_MODEL is None:
         observed += "; EEN model not available, required fields only"
-    except ValueError as e:
-        missing.append(str(e).splitlines()[0])
+    else:
+        try:
+            EEN_MODEL.model_validate({"id": bundle.get("id"), "service": service})
+            observed += "; validates against the EEN model v2.0.0"
+        except ValueError as e:
+            missing.append(str(e).splitlines()[0])
     out.append(sc.result("G2.1", "critical", "EOSC service profile", "invalid" if missing else "valid", desc_url, observed))
     cats = [c.get("category", "") for c in service.get("categories", [])]
     out.append(sc.result("G2.2", "critical", "Service classification",
@@ -109,7 +110,7 @@ def notes(g: dict) -> str:
 
 def assess(slug: str, bundle: dict, address: str, source: str, sc, fw: dict) -> dict:
     home = sc.http_fetch(address)
-    report = sc.check(address)
+    report = sc.check(address, een_model=EEN_MODEL)
     refused = home.status in REFUSED
     if refused:  # a refusal says nothing about what the site offers
         for r in report["results"]:
@@ -180,10 +181,15 @@ def write(path: Path, data: dict):
 
 
 def main(args):
+    global EEN_MODEL
     cat_dir = Path(args[0]).resolve()
-    sys.path.insert(0, str(cat_dir))
-    sys.path.insert(0, str(cat_dir / "tools"))
+    sys.path.insert(0, str(ROOT))
     import spii_check as sc
+    sys.path.insert(0, str(cat_dir))
+    try:
+        from api.eosc_model import ServiceBundle as EEN_MODEL
+    except ImportError:
+        print("The catalogue's EEN model could not be imported: G2.1 checks the required fields only.", file=sys.stderr)
     fw = load_framework()
     out_dir = ROOT / "reports"
     out_dir.mkdir(exist_ok=True)

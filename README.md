@@ -5,7 +5,7 @@
 It checks the services of the [SURF EOSC Node catalogue](https://surf-ori.github.io/eosc-services-catalog/) against the [SPII Interoperability Guidelines](https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/) (3A, draft 0.3), from their description and their address. Three SPII tools flow into each other:
 
 1. **Describe.** A service is described once, in the catalogue.
-2. **Assess.** 3B checks it automatically ([`tools/assess.py`](tools/assess.py), using the catalogue's [`spii_check.py`](https://github.com/surf-ori/eosc-services-catalog/blob/main/tools/spii_check.py)). The report is also written for the [SPII 1B alignment tool](https://surf-ori.github.io/spii-1b-principles-alignment-tool/), where a person assesses what cannot be checked from outside, and the principles.
+2. **Assess.** 3B checks it automatically ([`tools/assess.py`](tools/assess.py), with the checks in [`spii_check/`](spii_check/)). The report is also written for the [SPII 1B alignment tool](https://surf-ori.github.io/spii-1b-principles-alignment-tool/), where a person assesses what cannot be checked from outside, and the principles.
 3. **Feed back.** The catalogue shows each service's assessment, read from [`reports/index.json`](reports/index.json).
 
 **Check an address now** runs the same checks in your browser ([`checker.js`](checker.js)), without a server. A browser may only read another site's files when that site allows it with CORS ([G1.8](https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-8)), so anything it may not read is marked "not checked". The full check runs in the workflow.
@@ -15,9 +15,25 @@ The guidelines become a framework for 1B with [`tools/build_framework.py`](tools
 ```bash
 git clone https://github.com/surf-ori/eosc-services-catalog ../eosc-services-catalog
 pip install pydantic pyyaml jsonschema
+python -m spii_check https://example.org/ > report.json   # one address, the report as JSON
 python tools/build_framework.py                          # framework from the published guidelines
 python tools/assess.py ../eosc-services-catalog          # every service; or add slugs, or --address URL
 python3 -m http.server                                   # then open http://localhost:8000/
+```
+
+## The checks
+
+The checks are in [`spii_check/`](spii_check/), one per recommendation of the guidelines that can be seen from outside. Other repositories can install them:
+
+```bash
+pip install "spii-check @ git+https://github.com/surf-ori/spii-3b-toolbox-shared-tools.git"
+```
+
+The [catalogue](https://github.com/surf-ori/eosc-services-catalog) does so for its own report. [`checker.js`](checker.js) does the same checks in the browser. Two tests keep them right, on a recorded copy of the catalogue ([`test/fixtures/`](test/fixtures/)) and variants of it (no CORS, API unreachable, empty, one fault per guideline):
+
+```bash
+pip install pyyaml jsonschema pytest && pytest test                                   # the checks
+npm install --no-save playwright@1.63.0 && npx playwright install chromium && node test/compare.mjs   # checker.js gives the same verdicts
 ```
 
 ## Feedback

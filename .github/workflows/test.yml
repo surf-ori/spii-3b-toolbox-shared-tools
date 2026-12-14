@@ -1,0 +1,28 @@
+name: Test the checks
+
+# spii_check on a recorded site, and checker.js (in Chromium) against it: they must give the same verdicts.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml jsonschema pytest
+      - name: The checks (spii_check)
+        run: pytest -q test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: checker.js gives the same verdicts as spii_check
+        run: node test/compare.mjs
