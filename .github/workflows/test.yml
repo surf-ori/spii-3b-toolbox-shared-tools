@@ -26,3 +26,5 @@ jobs:
       - run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
       - name: checker.js gives the same verdicts as spii_check
         run: node test/compare.mjs
+      - name: The page with hostile data
+        run: node test/test-xss.mjs

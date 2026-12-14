@@ -118,6 +118,10 @@
   var VERDICT = { "valid": "found and valid", "invalid": "found, not valid", "not-found": "not found", "not-checked": "not checked", "not-applicable": "not applicable", "manual": "for a person" };
   var IDX = null, FW = null, AUTO = [];
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  // reports hold what other sites said: text only through esc, numbers as numbers, verdicts from the known set, links only http(s) or blob
+  function num(x) { return Number(x) || 0; }
+  function kind(k) { return Object.prototype.hasOwnProperty.call(VERDICT, k) ? k : "not-found"; }
+  function href(u) { try { var x = new URL(u, location.href); return /^(https?|blob):$/.test(x.protocol) ? esc(x.href) : "#"; } catch (e) { return "#"; } }
   function get(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status + " for " + u); return r.json(); }); }
 
   Promise.all([get("reports/index.json"), get("data/frameworks/spii-interop-v0.3.json")]).then(function (x) {
@@ -128,10 +132,10 @@
   }).catch(function (e) { document.getElementById("rows").innerHTML = '<tr><td colspan="5" class="err">Could not load the assessments (' + esc(e.message) + ').</td></tr>'; });
   function count() { return FW.sections.reduce(function (n, s) { return n + s.principles.length; }, 0); }
 
-  function strip(v) { return '<span class="strip" aria-hidden="true">' + AUTO.map(function (g) { var k = v[g] || "not-found"; return '<i class="v-' + k + '" title="' + esc(g + ": " + VERDICT[k]) + '"></i>'; }).join("") + "</span>"; }
+  function strip(v) { return '<span class="strip" aria-hidden="true">' + AUTO.map(function (g) { var k = kind(v[g]); return '<i class="v-' + k + '" title="' + esc(g + ": " + VERDICT[k]) + '"></i>'; }).join("") + "</span>"; }
   function bar(sm, total) {
-    return '<span class="bar" role="img" aria-label="' + esc(sm.valid + " valid, " + sm.invalid + " not valid, " + sm["not-found"] + " not found, " + (sm["not-checked"] || 0) + " not checked, " + sm["not-applicable"] + " not applicable") + '">' +
-      ["valid", "invalid", "not-found", "not-checked", "not-applicable"].map(function (k) { return '<span class="v-' + k + '" style="width:' + (100 * (sm[k] || 0) / total).toFixed(1) + '%"></span>'; }).join("") + "</span>";
+    return '<span class="bar" role="img" aria-label="' + esc(num(sm.valid) + " valid, " + num(sm.invalid) + " not valid, " + num(sm["not-found"]) + " not found, " + num(sm["not-checked"]) + " not checked, " + num(sm["not-applicable"]) + " not applicable") + '">' +
+      ["valid", "invalid", "not-found", "not-checked", "not-applicable"].map(function (k) { return '<span class="v-' + k + '" style="width:' + (100 * num(sm[k]) / (num(total) || 1)).toFixed(1) + '%"></span>'; }).join("") + "</span>";
   }
   function rows() {
     var q = document.getElementById("q").value.trim().toLowerCase();
@@ -139,8 +143,8 @@
     document.getElementById("rows").innerHTML = list.map(function (s) {
       var sc = s.score;
       return '<tr data-slug="' + esc(s.slug) + '"' + (location.hash.slice(1) === s.slug ? ' class="sel"' : "") + '><td><a class="name" href="#' + esc(s.slug) + '">' + esc(s.name) + '</a><div class="addr">' + esc(s.address) + (s.reachable === false ? " · refused the checker (HTTP " + esc(s.homeStatus) + ")" : "") + '</div></td>' +
-        '<td class="hide-s">' + strip(s.verdicts) + '</td><td>' + bar(s.summary, sc.automatic) + '<div class="small muted">' + sc.valid + " of " + sc.checked + '</div></td>' +
-        '<td class="hide-s">' + sc.criticalValid + " of " + sc.critical + '</td><td class="hide-s small muted">' + esc(s.checkedOn.slice(0, 10)) + '</td></tr>';
+        '<td class="hide-s">' + strip(s.verdicts) + '</td><td>' + bar(s.summary, sc.automatic) + '<div class="small muted">' + num(sc.valid) + " of " + num(sc.checked) + '</div></td>' +
+        '<td class="hide-s">' + num(sc.criticalValid) + " of " + num(sc.critical) + '</td><td class="hide-s small muted">' + esc(String(s.checkedOn || "").slice(0, 10)) + '</td></tr>';
     }).join("") || '<tr><td colspan="5" class="muted">No service matches.</td></tr>';
   }
   document.getElementById("q").addEventListener("input", rows);
@@ -200,27 +204,27 @@
   function show(box, s, r) {
     var sc = r.score, res = r.guidelinesResults;
     var h = '<div class="d-head"><div><span class="kicker">Assessment</span><h2>' + esc(r.name) + '</h2>' +
-      '<div class="small muted">Checked ' + (r.inBrowser ? "in your browser just now" : "on " + esc(r.checkedOn.slice(0, 10))) + ' at <a href="' + esc(r.address) + '">' + esc(r.address) + '</a> (' + esc(r.addressSource) + ') against the guidelines, ' + esc(r.guidelinesVersion) + '.</div></div>' +
-      '<div><div class="score">' + sc.valid + ' <small>of ' + sc.checked + ' valid</small></div><div class="small muted">critical: ' + sc.criticalValid + ' of ' + sc.critical + ' · ' + sc.manual + ' for a person</div></div></div>';
-    if (r.inBrowser && r.summary["not-checked"]) h += '<div class="note"><b>' + r.summary["not-checked"] + ' recommendation(s) not checked in the browser:</b> this page was not allowed to read the files (the site sends no CORS header, G1.8) or could not reach them. That says nothing about whether they exist. <a href="' + esc(fullCheck(r.address)) + '">Ask for the full check</a>.</div>';
+      '<div class="small muted">Checked ' + (r.inBrowser ? "in your browser just now" : "on " + esc(String(r.checkedOn || "").slice(0, 10))) + ' at <a href="' + href(r.address) + '">' + esc(r.address) + '</a> (' + esc(r.addressSource) + ') against the guidelines, ' + esc(r.guidelinesVersion) + '.</div></div>' +
+      '<div><div class="score">' + num(sc.valid) + ' <small>of ' + num(sc.checked) + ' valid</small></div><div class="small muted">critical: ' + num(sc.criticalValid) + ' of ' + num(sc.critical) + ' · ' + num(sc.manual) + ' for a person</div></div></div>';
+    if (r.inBrowser && r.summary["not-checked"]) h += '<div class="note"><b>' + num(r.summary["not-checked"]) + ' recommendation(s) not checked in the browser:</b> this page was not allowed to read the files (the site sends no CORS header, G1.8) or could not reach them. That says nothing about whether they exist. <a href="' + href(fullCheck(r.address)) + '">Ask for the full check</a>.</div>';
     else if (r.reachable === false) h += '<div class="note"><b>The site refused the automatic checker</b> (HTTP ' + esc(r.homeStatus) + '), so what could not be fetched is marked “not checked”, not “not found”. The results from the description in the catalogue (G2) still count. 3B does not try to get around such a refusal; ask the provider to allow the checker, or to give <code>catalogue.checkAddress</code> for the tool itself.</div>';
     if (r.addressSource === "service.webpage") h += '<div class="note">The address checked is the service\'s web page, and the well-known addresses are looked up relative to it. If the tool itself runs elsewhere, give its own address as <code>catalogue.checkAddress</code> in the <a href="https://github.com/surf-ori/eosc-services-catalog/tree/main/services">service file</a> of the catalogue, and the next check uses it.</div>';
     h += '<div class="actions">' +
-      (s.alignmentTool ? '<a class="btn btn-primary" href="' + esc(s.alignmentTool) + '">Open in the 1B alignment tool</a>' : "") +
+      (s.alignmentTool ? '<a class="btn btn-primary" href="' + href(s.alignmentTool) + '">Open in the 1B alignment tool</a>' : "") +
       (s.live ? '<button type="button" class="btn" data-live="' + esc(s.live) + '">' + (r.inBrowser ? "Check again" : "Check again in your browser") + '</button>' : "") +
-      (s.principles ? '<a class="btn" href="' + esc(s.principles) + '">Start a principles alignment (1B)</a>' : "") +
-      (s.catalogue ? '<a class="btn" href="' + esc(s.catalogue) + '">See it in the catalogue</a>' : "") +
-      (r.descriptionUrl ? '<a class="btn" href="' + esc(r.descriptionUrl) + '">Description (JSON)</a>' : "") +
-      '<a class="btn" href="' + esc(s.report) + '"' + (s.download ? ' download="' + esc(s.download) + '"' : "") + '>' + (s.download ? "Download the report (JSON)" : "Report (JSON)") + '</a>' +
-      (s.download1b ? '<a class="btn" href="' + esc(s.download1b) + '" download="' + esc(s.download.replace(/\.json$/, ".1b.json")) + '">Download for 1B (JSON)</a>' : "") + '</div>';
+      (s.principles ? '<a class="btn" href="' + href(s.principles) + '">Start a principles alignment (1B)</a>' : "") +
+      (s.catalogue ? '<a class="btn" href="' + href(s.catalogue) + '">See it in the catalogue</a>' : "") +
+      (r.descriptionUrl ? '<a class="btn" href="' + href(r.descriptionUrl) + '">Description (JSON)</a>' : "") +
+      '<a class="btn" href="' + href(s.report) + '"' + (s.download ? ' download="' + esc(s.download) + '"' : "") + '>' + (s.download ? "Download the report (JSON)" : "Report (JSON)") + '</a>' +
+      (s.download1b ? '<a class="btn" href="' + href(s.download1b) + '" download="' + esc(s.download.replace(/\.json$/, ".1b.json")) + '">Download for 1B (JSON)</a>' : "") + '</div>';
     FW.sections.forEach(function (sec) {
       var ps = sec.principles;
       var n = ps.filter(function (p) { return res[p.guideline] && res[p.guideline].verdict === "valid"; }).length, auto = ps.filter(function (p) { return res[p.guideline]; }).length;
-      h += '<div class="sec"><h3><a href="' + esc(sec.sourceUrl) + '">' + esc(sec.section) + '</a><span class="small muted">' + (auto ? n + " of " + auto + " valid" : "for a person") + '</span></h3>';
+      h += '<div class="sec"><h3><a href="' + href(sec.sourceUrl) + '">' + esc(sec.section) + '</a><span class="small muted">' + (auto ? n + " of " + auto + " valid" : "for a person") + '</span></h3>';
       ps.forEach(function (p) {
-        var g = res[p.guideline], k = g ? g.verdict : "manual";
-        h += '<div class="rec"><div><span class="badge v-' + k + '">' + esc(VERDICT[k]) + '</span></div><div><a class="t" href="' + esc(p.sourceUrl) + '">' + esc(p.guideline + " " + p.title.replace(/^[^:]+: /, "").replace(/ \([^)]*\)$/, "")) + '</a><span class="lvl">' + esc(p.levels.join(", ")) + (p.effort ? " · effort " + esc(p.effort.replace(/\.$/, "")) : "") + '</span>' +
-          (g ? g.checks.map(function (c) { return '<div class="obs">' + (c.guideline.indexOf(" ") > 0 ? "<b>" + esc(c.guideline.split(" ").slice(1).join(" ")) + "</b>: " + esc(VERDICT[c.verdict]) + ". " : "") + esc(c.observed) + (c.warnings && c.warnings.length ? " · " + esc(c.warnings.join("; ")) : "") + "</div>"; }).join("")
+        var g = res[p.guideline], k = g ? kind(g.verdict) : "manual";
+        h += '<div class="rec"><div><span class="badge v-' + k + '">' + esc(VERDICT[k]) + '</span></div><div><a class="t" href="' + href(p.sourceUrl) + '">' + esc(p.guideline + " " + p.title.replace(/^[^:]+: /, "").replace(/ \([^)]*\)$/, "")) + '</a><span class="lvl">' + esc(p.levels.join(", ")) + (p.effort ? " · effort " + esc(p.effort.replace(/\.$/, "")) : "") + '</span>' +
+          (g ? g.checks.map(function (c) { return '<div class="obs">' + (c.guideline.indexOf(" ") > 0 ? "<b>" + esc(c.guideline.split(" ").slice(1).join(" ")) + "</b>: " + esc(VERDICT[kind(c.verdict)]) + ". " : "") + esc(c.observed) + (c.warnings && c.warnings.length ? " · " + esc(c.warnings.join("; ")) : "") + "</div>"; }).join("")
              : '<div class="obs">Cannot be seen from outside. Assess it in the 1B alignment tool.</div>') + '</div></div>';
       });
       h += "</div>";
