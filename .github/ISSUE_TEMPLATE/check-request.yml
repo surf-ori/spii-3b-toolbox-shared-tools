@@ -1,0 +1,22 @@
+name: Check an address
+description: Ask the Interoperability Assessment Tool (proof of concept) to check an infrastructure against the SPII Interoperability Guidelines.
+title: "Check: "
+labels: ["check-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The workflow checks the address against the [SPII Interoperability Guidelines](https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/) (section 9), adds the report to [the tool](https://surf-ori.github.io/spii-3b-toolbox-shared-tools/) and replies here with the link. The report is public. Give the root of the site you want checked: the well-known addresses (such as `/.well-known/api-catalog`) are looked up relative to it.
+  - type: input
+    id: address
+    attributes:
+      label: Address
+      description: A public http(s) address, for example https://example.org/
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional. What the infrastructure is, or what you would like to know.

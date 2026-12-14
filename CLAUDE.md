@@ -4,11 +4,36 @@ Agent context for working on the `spii-3b-toolbox-shared-tools` repository.
 
 ## What this repo is
 
-The feedback and issue tracker for SPII deliverable 3B, Interoperability Assessment Tool. It holds no
-application code: its content is community feedback issues, this tracker's own configuration,
-and these context files. The deliverable's actual content and status live in the reference-model
-source document and on the [spii-overview](https://github.com/surf-ori/spii-overview) page, not
-here.
+The feedback and issue tracker for SPII deliverable 3B, Interoperability Assessment Tool, and since
+2026-12-14 its **proof of concept**. It checks the services of the SURF EOSC Node catalogue
+([eosc-services-catalog](https://github.com/surf-ori/eosc-services-catalog)) against the SPII 3A
+Interoperability Guidelines. Three SPII tools flow into each other:
+
+1. **Describe:** a service is described in the catalogue.
+2. **Assess:** 3B checks it automatically, and the 1B alignment tool takes over for the rest.
+3. **Feed back:** the catalogue shows the assessment with the service.
+
+- `tools/build_framework.py` turns the guidelines' `draft.md` into an alignment framework in the 1B format,
+  `data/frameworks/spii-interop-v<version>.json`. It covers every recommendation (F1-IR4, G1.1-G4.7) with its
+  levels, effort, check, `automatic` flag and a link to its anchor in the guidelines.
+- `tools/assess.py <catalogue checkout> [slugs] [--address URL]` imports the catalogue's
+  `tools/spii_check.py`, so the checks live in one place, there. It takes G2.1-G2.5 from the service file and
+  writes the following to `reports/`:
+  - `<slug>.json`: the 3B report;
+  - `<slug>.1b.json`: the same assessment as a 1B report, with the framework under `customFrameworks`;
+  - `<slug>.principles.json`: a 1B starter made from the description;
+  - `index.json`: what the 3B page and the catalogue read.
+
+  The address checked is `catalogue.checkAddress`, else the origin of `catalogue.launchUrl`, else
+  `service.webpage`.
+- `.github/workflows/assess.yml` runs weekly, on dispatch (optional `address`), and on an issue made with the
+  form `check-request.yml`. `tools/request_address.py` reads that address from the issue body (untrusted, so
+  passed through an environment variable only). The workflow commits the reports to `main` and replies on the
+  issue.
+- `index.html` is the tool: the services with their results, a detail view per service (`#<slug>`), and links
+  to 1B (`?report=`) and to the catalogue.
+
+The deliverable's status lives on the [spii-overview](https://github.com/surf-ori/spii-overview) page.
 
 ## Issue template
 
@@ -35,8 +60,12 @@ already on the spii-overview page.
 ## Conventions
 
 - English throughout.
-- No code changes are expected in this repo beyond `.github/` configuration and these context
-  files.
+- Keep the page a single static file without a build step. Reports are data, made by the workflow; regenerate
+  rather than edit them.
+- Run `python tools/build_framework.py` after the guidelines change, and `python tools/assess.py
+  ../eosc-services-catalog` to check locally. The EEN model check needs `pydantic`; `pyyaml` and `jsonschema`
+  are used for contracts and the MCP Server Card.
+- The checks are automatic and can be wrong. Say so where results are shown.
 
 ## Look and navigation
 

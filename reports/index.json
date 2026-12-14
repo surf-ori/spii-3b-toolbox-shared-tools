@@ -1,0 +1,57 @@
+{
+ "_readme": "Index of the SPII 3B interoperability assessments, one entry per service of the SURF EOSC Node catalogue (and per address checked on request).",
+ "generatedOn": "2026-12-14T11:59:11+00:00",
+ "framework": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/data/frameworks/spii-interop-v0.3.json",
+ "guidelines": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/",
+ "services": [
+  {
+   "slug": "eosc-services-catalog",
+   "serviceId": "surf-node:servicebundle:eosc-services-catalog",
+   "name": "SURF EOSC Node service catalogue",
+   "address": "https://surf-ori.github.io/eosc-services-catalog/",
+   "addressSource": "service.webpage",
+   "checkedOn": "2026-12-14T11:59:11+00:00",
+   "score": {
+    "valid": 12,
+    "checked": 20,
+    "automatic": 20,
+    "manual": 15,
+    "criticalValid": 6,
+    "critical": 6
+   },
+   "summary": {
+    "valid": 12,
+    "invalid": 3,
+    "not-found": 5,
+    "not-applicable": 0
+   },
+   "verdicts": {
+    "A1": "invalid",
+    "G1.1": "valid",
+    "G1.2": "valid",
+    "G1.3": "valid",
+    "G1.4": "valid",
+    "G1.5": "not-found",
+    "G1.7": "valid",
+    "G2.1": "valid",
+    "G2.2": "valid",
+    "G2.3": "valid",
+    "G2.4": "valid",
+    "G2.5": "invalid",
+    "G2.6": "invalid",
+    "G3.1": "valid",
+    "G3.2": "valid",
+    "G4.1": "not-found",
+    "G4.2": "not-found",
+    "G4.3": "not-found",
+    "G4.4": "not-found",
+    "G4.5": "valid"
+   },
+   "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/eosc-services-catalog.json",
+   "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#eosc-services-catalog",
+   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/eosc-services-catalog.1b.json",
+   "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/eosc-services-catalog.principles.json",
+   "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#eosc-services-catalog"
+  }
+ ]
+}

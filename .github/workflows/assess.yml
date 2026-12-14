@@ -1,0 +1,79 @@
+name: Assess the catalogue
+
+# SPII 3B proof of concept: check the services of the SURF EOSC Node catalogue (weekly and on request),
+# or one address asked for in an issue with the form "Check an address" (label check-request).
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      address:
+        description: "Check this address instead of the catalogue (optional)"
+        required: false
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: assess
+  cancel-in-progress: false
+
+jobs:
+  assess:
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'check-request')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: surf-ori/eosc-services-catalog
+          path: catalogue
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pydantic pyyaml jsonschema
+      - name: Rebuild the framework from the published guidelines
+        run: python tools/build_framework.py
+      - name: Read the address from the issue
+        if: github.event_name == 'issues'
+        id: req
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: python tools/request_address.py >> "$GITHUB_OUTPUT"
+      - name: Assess
+        id: run
+        env:
+          ADDRESS: ${{ steps.req.outputs.address || inputs.address }}
+        run: |
+          if [ -n "$ADDRESS" ]; then
+            python tools/assess.py catalogue --address "$ADDRESS"
+          else
+            python tools/assess.py catalogue
+          fi
+      - name: Commit the reports
+        run: |
+          git config user.name "spii-3b-assess[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports data/frameworks
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Assessments: ${ADDRESS:-the catalogue} ($(date -u +%F))"
+          git push
+        env:
+          ADDRESS: ${{ steps.req.outputs.address || inputs.address }}
+      - name: Reply on the issue
+        if: github.event_name == 'issues' && always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ steps.req.outputs.slug }}
+          ERROR: ${{ steps.req.outputs.error }}
+          OUTCOME: ${{ steps.run.outcome }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          if [ -n "$ERROR" ]; then MSG="$ERROR"
+          elif [ "$OUTCOME" = "success" ]; then MSG="The address has been checked. The report will be online in a few minutes: https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#$SLUG"
+          else MSG="The check did not finish; see the workflow run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; fi
+          printf '%s\n\n---\n_Automatic reply by the SPII 3B assessment workflow._\n' "$MSG" > reply.md
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file reply.md

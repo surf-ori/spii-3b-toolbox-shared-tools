@@ -3,54 +3,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SPII 3B: Interoperability Assessment Tool</title>
-<meta name="description" content="Check to what extent an infrastructure component follows the Interoperability Guidelines.">
+<title>Interoperability Assessment Tool</title>
+<meta name="description" content="SPII 3B, proof of concept: checks the services of the SURF EOSC Node catalogue against the SPII Interoperability Guidelines, from their description and their address, and hands the result to the SPII 1B alignment tool.">
 <link rel="icon" type="image/svg+xml" href="https://surf-ori.github.io/spii-design-system/assets/favicon.svg">
-<!-- SPII design system: shared top bar (site menu, theme choice) and feedback button -->
 <link rel="stylesheet" href="https://surf-ori.github.io/spii-design-system/spii.css">
 <script src="https://surf-ori.github.io/spii-design-system/spii-nav.js"></script>
 <style>
   :root{
     --bg:#f6f4ec; --surface:#ffffff; --text:#161f18; --text-muted:#4d5850;
-    --accent:var(--spii-3b-ink, #1f5c43); --accent-strong:var(--spii-3b-ink, #153f2e); --on-accent:var(--accent-on, #fbfdfb); --border:#d9d4c3;
+    --accent:var(--spii-3b-ink, #145f8c); --accent-strong:var(--spii-3b-ink, #0f4a6d); --on-accent:var(--accent-on, #fbfdfb); --border:#d9d4c3;
+    --ok:#1f7a4d; --warn:#9a6700; --bad:#b3261e; --na:#8a938b; --manual:#d9d4c3;
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#10140f; --surface:#161c15; --text:#eae7db; --text-muted:#9fad9f;
-      --accent:var(--spii-3b-ink, #59b98a); --accent-strong:var(--spii-3b-ink, #7fd1a6); --on-accent:var(--accent-on, #10140f); --border:#2b342a;
-    }
-  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+    --bg:#10140f; --surface:#161c15; --text:#eae7db; --text-muted:#9fad9f; --accent:var(--spii-3b-ink, #6cb6e8); --accent-strong:var(--spii-3b-ink, #9fd0f2); --on-accent:var(--accent-on, #10140f); --border:#2b342a;
+    --ok:#2e9e68; --warn:#b98a1c; --bad:#d0574e; --na:#5d665c; --manual:#3a4339; } }
   :root[data-theme="dark"]{
-      --bg:#10140f; --surface:#161c15; --text:#eae7db; --text-muted:#9fad9f;
-      --accent:var(--spii-3b-ink, #59b98a); --accent-strong:var(--spii-3b-ink, #7fd1a6); --on-accent:var(--accent-on, #10140f); --border:#2b342a;
-  }
+    --bg:#10140f; --surface:#161c15; --text:#eae7db; --text-muted:#9fad9f; --accent:var(--spii-3b-ink, #6cb6e8); --accent-strong:var(--spii-3b-ink, #9fd0f2); --on-accent:var(--accent-on, #10140f); --border:#2b342a;
+    --ok:#2e9e68; --warn:#b98a1c; --bad:#d0574e; --na:#5d665c; --manual:#3a4339; }
   *{box-sizing:border-box;}
   body{margin:0; background:var(--bg); color:var(--text); font-family:var(--font-sans, system-ui, sans-serif); line-height:1.55;}
-  .wrap{max-width:640px; margin:0 auto; padding:64px 20px;}
+  main{max-width:1080px; margin:0 auto; padding:40px 16px 80px;}
   .kicker{font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--accent);}
-  h1{font-size:clamp(26px,4vw,36px); margin:10px 0 18px; letter-spacing:-0.01em;}
-  p{color:var(--text-muted); max-width:60ch;}
-  .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px;}
-  .btn{font-weight:600; font-size:15px; padding:12px 20px; border-radius:3px; text-decoration:none; display:inline-block;}
-  .btn-primary{background:var(--accent); color:var(--on-accent);}
-  .btn-secondary{background:transparent; color:var(--text); border:1px solid var(--border);}
+  h1{font-size:clamp(26px,4vw,36px); margin:8px 0 12px; letter-spacing:-.01em;}
+  h2{font-size:22px; margin:36px 0 10px;}
+  h3{font-size:17px; margin:22px 0 8px;}
+  p{max-width:72ch;} .muted{color:var(--text-muted);} .small{font-size:13px;}
   a{color:var(--accent-strong);}
-  footer{margin-top:48px; font-size:13px; color:var(--text-muted); border-top:1px solid var(--border); padding-top:20px;}
-  .deliv-hex{display:block; margin:0 0 14px;}
+  .deliv-hex{display:block; margin:0 0 12px;}
+  .poc{display:inline-block; font-size:12px; font-weight:700; padding:2px 9px; border-radius:999px; background:var(--warn); color:#fff; vertical-align:middle; margin-left:8px; letter-spacing:.02em;}
+  .flow{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:22px 0 8px;}
+  .flow > div{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px;}
+  .flow b.n{display:inline-flex; width:24px; height:24px; border-radius:50%; background:var(--accent); color:var(--on-accent); align-items:center; justify-content:center; font-size:13px; margin-right:6px;}
+  .flow h3{margin:0 0 6px; font-size:15px;} .flow p{margin:0; font-size:14px; color:var(--text-muted);}
+  @media (max-width:760px){ .flow{grid-template-columns:1fr;} }
+  .svc-tools{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin:8px 0 6px;}
+  .svc-tools input{font:inherit; padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); min-width:220px;}
+  table{width:100%; border-collapse:collapse; font-size:14px;}
+  th,td{text-align:left; padding:9px 8px; border-bottom:1px solid var(--border); vertical-align:middle;}
+  th{font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted); font-weight:600;}
+  tbody tr{cursor:pointer;} tbody tr:hover{background:var(--surface);}
+  tr.sel{background:var(--surface); box-shadow:inset 3px 0 0 var(--accent);}
+  .name{font-weight:600;} .addr{font-size:12px; color:var(--text-muted); overflow-wrap:anywhere;}
+  .strip{display:flex; gap:2px;} .strip i{display:block; width:10px; height:16px; border-radius:2px;}
+  .v-valid{background:var(--ok);} .v-invalid{background:var(--warn);} .v-not-found{background:var(--bad);} .v-not-applicable{background:var(--na);} .v-manual{background:var(--manual);}
+  .bar{display:flex; height:10px; border-radius:5px; overflow:hidden; background:var(--manual); min-width:110px;}
+  .bar span{display:block; height:100%;}
+  .legend{display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; color:var(--text-muted); margin:6px 0 10px;}
+  .legend i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px;}
+  @media (max-width:760px){ .hide-s{display:none;} }
+  #detail{margin-top:28px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px 22px; scroll-margin-top:calc(var(--topbar-h,3.25rem) + 12px);}
+  #detail[hidden]{display:none;}
+  .d-head{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:flex-start;}
+  .d-head h2{margin:2px 0 4px;}
+  .actions{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px;}
+  .btn{font-weight:600; font-size:14px; padding:9px 14px; border-radius:8px; text-decoration:none; display:inline-flex; gap:6px; align-items:center; border:1px solid var(--border); color:var(--text); background:transparent;}
+  .btn-primary{background:var(--accent); color:var(--on-accent); border-color:var(--accent);}
+  .score{font-size:30px; font-weight:700; line-height:1; text-align:right;} .score small{font-size:14px; font-weight:500; color:var(--text-muted);}
+  .sec{margin-top:18px;}
+  .sec h3{display:flex; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border); padding-bottom:4px; margin-bottom:2px;}
+  .rec{display:grid; grid-template-columns:126px minmax(0,1fr); gap:10px; padding:8px 0; border-bottom:1px dashed var(--border);}
+  .rec:last-child{border-bottom:0;}
+  .badge{display:inline-block; font-size:12px; font-weight:700; padding:2px 8px; border-radius:999px; color:#fff; text-align:center;}
+  .badge.v-manual{color:var(--text); background:transparent; border:1px dashed var(--text-muted);}
+  .rec .t{font-weight:600;} .rec .lvl{font-size:12px; color:var(--text-muted); margin-left:6px;}
+  .rec .obs{font-size:13px; color:var(--text-muted); overflow-wrap:anywhere; margin-top:2px;}
+  @media (max-width:560px){ .rec{grid-template-columns:1fr; gap:2px;} }
+  .note{font-size:13px; padding:10px 12px; border-radius:8px; background:var(--bg); border:1px solid var(--border); margin:12px 0;}
+  footer{margin-top:56px; font-size:13px; color:var(--text-muted); border-top:1px solid var(--border); padding-top:20px;}
+  .err{color:var(--bad);}
 </style>
 </head>
 <body>
-<div class="wrap">
+<main>
   <img class="deliv-hex" src="https://surf-ori.github.io/spii-design-system/assets/hex/3b.svg" alt="" width="54" height="73">
   <span class="kicker">Tool · SPII 3B</span>
-  <h1>Interoperability Assessment Tool</h1>
-  <p>Check to what extent an infrastructure component follows the Interoperability Guidelines.</p>
-  <p>This page is SPII deliverable 3B's feedback and issue tracker. Anyone can open an issue to propose a correction, flag a gap, or suggest an addition.</p>
-  <div class="actions">
-    <a class="btn btn-primary" href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues/new/choose">Give feedback</a>
-    <a class="btn btn-secondary" href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues">Browse the tracker</a>
+  <h1>Interoperability Assessment Tool <span class="poc">Proof of concept</span></h1>
+  <p class="muted">Checks infrastructures against the <a href="https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/">SPII Interoperability Guidelines</a> (3A, draft 0.3), from their description and their address, without anyone filling in a form. This proof of concept assesses the services of the <a href="https://surf-ori.github.io/eosc-services-catalog/">SURF EOSC Node catalogue</a>.</p>
+
+  <div class="flow" aria-label="How the tools flow into each other">
+    <div><h3><b class="n">1</b>Describe</h3><p>A service is described once, in the <a href="https://surf-ori.github.io/eosc-services-catalog/">service catalogue</a>, as an EOSC service bundle with its place on the research landscape.</p></div>
+    <div><h3><b class="n">2</b>Assess</h3><p>From that description, <b>3B</b> checks interoperability automatically. The <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">1B alignment tool</a> takes over for the principles and for what a person has to judge.</p></div>
+    <div><h3><b class="n">3</b>Feed back</h3><p>The reports go back to the catalogue: each service shows its assessment there, with links to 3B and 1B.</p></div>
   </div>
-  <footer>Part of the <a href="https://surf-ori.github.io/spii-overview/">SPII overview</a>. See the <a href="https://surf-ori.github.io/spii-overview/#way-of-working">way of working</a> for how a curator reviews feedback and records the outcome.</footer>
-</div>
+
+  <h2 id="services">Services in the catalogue</h2>
+  <div class="svc-tools"><input id="q" type="search" placeholder="Search a service" aria-label="Search a service"><span class="small muted" id="meta"></span></div>
+  <div class="legend" aria-label="Legend"><span><i class="v-valid"></i>found and valid</span><span><i class="v-invalid"></i>found, not valid</span><span><i class="v-not-found"></i>not found</span><span><i class="v-not-applicable"></i>not applicable</span><span><i class="v-manual"></i>for a person (in 1B)</span></div>
+  <table>
+    <thead><tr><th>Service</th><th class="hide-s">Recommendations checked automatically</th><th>Valid</th><th class="hide-s">Critical</th><th class="hide-s">Checked</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="5" class="muted">Loading the assessments…</td></tr></tbody>
+  </table>
+
+  <section id="detail" hidden aria-live="polite"></section>
+
+  <h2 id="how">How it works</h2>
+  <p>For each service, <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/assess.py"><code>tools/assess.py</code></a> takes its description from the catalogue and its address. The address is <code>catalogue.checkAddress</code> if the service file gives one, else the origin of <code>catalogue.launchUrl</code>, else the web page.</p>
+  <p>It then runs the catalogue's checker (<a href="https://github.com/surf-ori/eosc-services-catalog/blob/main/tools/spii_check.py"><code>spii_check.py</code></a>), which follows the steps of <a href="https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#9-checking-it-automatically">section 9 of the guidelines</a>. G2.1–G2.5 come from the description in the catalogue itself. A workflow runs this every week and on request.</p>
+  <p>Each report is also written in the report format of the <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">1B alignment tool</a>, with the guidelines as a framework (<a href="data/frameworks/spii-interop-v0.3.json">spii-interop v0.3</a>, generated from the guidelines by <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/build_framework.py"><code>build_framework.py</code></a>). There a person sees every recommendation and assesses those that cannot be checked from outside.</p>
+  <h3>Check another address</h3>
+  <p>Open an issue with the form <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues/new?template=check-request.yml">Check an address</a>. The workflow checks the address, adds the report here and replies on the issue with the link.</p>
+
+  <footer>Part of the <a href="https://surf-ori.github.io/spii-overview/">SPII overview</a>. This page is also deliverable 3B's feedback tracker: <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues/new/choose">give feedback</a> or <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues">browse the tracker</a>; see the <a href="https://surf-ori.github.io/spii-overview/#way-of-working">way of working</a>. A proof of concept, built with AI assistance (Claude). The checks are automatic and can be wrong: treat a result as the start of a conversation, not as a verdict.</footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var VERDICT = { "valid": "found and valid", "invalid": "found, not valid", "not-found": "not found", "not-applicable": "not applicable", "manual": "for a person" };
+  var IDX = null, FW = null, AUTO = [];
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function get(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status + " for " + u); return r.json(); }); }
+
+  Promise.all([get("reports/index.json"), get("data/frameworks/spii-interop-v0.3.json")]).then(function (x) {
+    IDX = x[0]; FW = x[1];
+    FW.sections.forEach(function (s) { s.principles.forEach(function (p) { if (p.automatic) AUTO.push(p.guideline); }); });
+    document.getElementById("meta").textContent = IDX.services.length + " assessed · " + AUTO.length + " of " + count() + " recommendations checked automatically";
+    rows(); route();
+  }).catch(function (e) { document.getElementById("rows").innerHTML = '<tr><td colspan="5" class="err">Could not load the assessments (' + esc(e.message) + ').</td></tr>'; });
+  function count() { return FW.sections.reduce(function (n, s) { return n + s.principles.length; }, 0); }
+
+  function strip(v) { return '<span class="strip" aria-hidden="true">' + AUTO.map(function (g) { var k = v[g] || "not-found"; return '<i class="v-' + k + '" title="' + esc(g + ": " + VERDICT[k]) + '"></i>'; }).join("") + "</span>"; }
+  function bar(sm, total) {
+    return '<span class="bar" role="img" aria-label="' + esc(sm.valid + " valid, " + sm.invalid + " not valid, " + sm["not-found"] + " not found, " + sm["not-applicable"] + " not applicable") + '">' +
+      ["valid", "invalid", "not-found", "not-applicable"].map(function (k) { return '<span class="v-' + k + '" style="width:' + (100 * sm[k] / total).toFixed(1) + '%"></span>'; }).join("") + "</span>";
+  }
+  function rows() {
+    var q = document.getElementById("q").value.trim().toLowerCase();
+    var list = IDX.services.filter(function (s) { return !q || (s.name + " " + s.address).toLowerCase().indexOf(q) >= 0; });
+    document.getElementById("rows").innerHTML = list.map(function (s) {
+      var sc = s.score;
+      return '<tr data-slug="' + esc(s.slug) + '"' + (location.hash.slice(1) === s.slug ? ' class="sel"' : "") + '><td><a class="name" href="#' + esc(s.slug) + '">' + esc(s.name) + '</a><div class="addr">' + esc(s.address) + '</div></td>' +
+        '<td class="hide-s">' + strip(s.verdicts) + '</td><td>' + bar(s.summary, sc.automatic) + '<div class="small muted">' + sc.valid + " of " + sc.checked + '</div></td>' +
+        '<td class="hide-s">' + sc.criticalValid + " of " + sc.critical + '</td><td class="hide-s small muted">' + esc(s.checkedOn.slice(0, 10)) + '</td></tr>';
+    }).join("") || '<tr><td colspan="5" class="muted">No service matches.</td></tr>';
+  }
+  document.getElementById("q").addEventListener("input", rows);
+  document.getElementById("rows").addEventListener("click", function (e) {
+    var tr = e.target.closest("tr[data-slug]"); if (!tr || e.target.closest("a")) return;
+    location.hash = tr.getAttribute("data-slug");
+  });
+  window.addEventListener("hashchange", route);
+
+  function route() {
+    var slug = decodeURIComponent(location.hash.slice(1)), s = IDX && IDX.services.find(function (x) { return x.slug === slug; });
+    var box = document.getElementById("detail");
+    document.querySelectorAll("tr.sel").forEach(function (t) { t.classList.remove("sel"); });
+    if (!s) { box.hidden = true; return; }
+    var tr = document.querySelector('tr[data-slug="' + CSS.escape(slug) + '"]'); if (tr) tr.classList.add("sel");
+    box.hidden = false; box.innerHTML = '<p class="muted">Loading the report…</p>';
+    get(s.report).then(function (r) { show(box, s, r); box.scrollIntoView({ behavior: "smooth", block: "start" }); })
+      .catch(function (e) { box.innerHTML = '<p class="err">Could not load the report (' + esc(e.message) + ').</p>'; });
+  }
+
+  function show(box, s, r) {
+    var sc = r.score, res = r.guidelinesResults;
+    var h = '<div class="d-head"><div><span class="kicker">Assessment</span><h2>' + esc(r.name) + '</h2>' +
+      '<div class="small muted">Checked on ' + esc(r.checkedOn.slice(0, 10)) + ' at <a href="' + esc(r.address) + '">' + esc(r.address) + '</a> (' + esc(r.addressSource) + ') against the guidelines, ' + esc(r.guidelinesVersion) + '.</div></div>' +
+      '<div><div class="score">' + sc.valid + ' <small>of ' + sc.checked + ' valid</small></div><div class="small muted">critical: ' + sc.criticalValid + ' of ' + sc.critical + ' · ' + sc.manual + ' for a person</div></div></div>';
+    if (r.addressSource === "service.webpage") h += '<div class="note">The address checked is the service\'s web page, and the well-known addresses are looked up relative to it. If the tool itself runs elsewhere, give its own address as <code>catalogue.checkAddress</code> in the <a href="https://github.com/surf-ori/eosc-services-catalog/tree/main/services">service file</a> of the catalogue, and the next check uses it.</div>';
+    h += '<div class="actions">' +
+      '<a class="btn btn-primary" href="' + esc(s.alignmentTool) + '">Open in the 1B alignment tool</a>' +
+      (s.principles ? '<a class="btn" href="' + esc(s.principles) + '">Start a principles alignment (1B)</a>' : "") +
+      (s.catalogue ? '<a class="btn" href="' + esc(s.catalogue) + '">See it in the catalogue</a>' : "") +
+      (r.descriptionUrl ? '<a class="btn" href="' + esc(r.descriptionUrl) + '">Description (JSON)</a>' : "") +
+      '<a class="btn" href="' + esc(s.report) + '">Report (JSON)</a></div>';
+    FW.sections.forEach(function (sec) {
+      var ps = sec.principles;
+      var n = ps.filter(function (p) { return res[p.guideline] && res[p.guideline].verdict === "valid"; }).length, auto = ps.filter(function (p) { return res[p.guideline]; }).length;
+      h += '<div class="sec"><h3><a href="' + esc(sec.sourceUrl) + '">' + esc(sec.section) + '</a><span class="small muted">' + (auto ? n + " of " + auto + " valid" : "for a person") + '</span></h3>';
+      ps.forEach(function (p) {
+        var g = res[p.guideline], k = g ? g.verdict : "manual";
+        h += '<div class="rec"><div><span class="badge v-' + k + '">' + esc(VERDICT[k]) + '</span></div><div><a class="t" href="' + esc(p.sourceUrl) + '">' + esc(p.guideline + " " + p.title.replace(/^[^:]+: /, "").replace(/ \([^)]*\)$/, "")) + '</a><span class="lvl">' + esc(p.levels.join(", ")) + (p.effort ? " · effort " + esc(p.effort.replace(/\.$/, "")) : "") + '</span>' +
+          (g ? g.checks.map(function (c) { return '<div class="obs">' + (c.guideline.indexOf(" ") > 0 ? "<b>" + esc(c.guideline.split(" ").slice(1).join(" ")) + "</b>: " + esc(VERDICT[c.verdict]) + ". " : "") + esc(c.observed) + (c.warnings && c.warnings.length ? " · " + esc(c.warnings.join("; ")) : "") + "</div>"; }).join("")
+             : '<div class="obs">Cannot be seen from outside. Assess it in the 1B alignment tool.</div>') + '</div></div>';
+      });
+      h += "</div>";
+    });
+    box.innerHTML = h;
+  }
+})();
+</script>
 </body>
 </html>
