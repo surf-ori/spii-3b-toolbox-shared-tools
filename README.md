@@ -34,7 +34,10 @@ The [catalogue](https://github.com/surf-ori/eosc-services-catalog) does so for i
 ```bash
 pip install pyyaml jsonschema pytest && pytest test                                   # the checks
 npm install --no-save playwright@1.63.0 && npx playwright install chromium && node test/compare.mjs   # checker.js gives the same verdicts
+node test/test-xss.mjs                                                                # the page with hostile data
 ```
+
+**Security.** A report holds what other sites said, so the page treats it as untrusted: text is escaped, numbers are numbers, verdicts come from the known set, and links are used only when they are http(s). `test/test-xss.mjs` serves the page a hostile weekly report and lets it check a hostile site in the browser; it fails if anything runs. The checker (`spii_check`) fetches only public http(s) addresses, also after a redirect, so a site cannot point it into the network of the machine that runs it, and reads at most 5 MB of an answer.
 
 ## Feedback
 

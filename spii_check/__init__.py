@@ -18,21 +18,24 @@ Well-known addresses are resolved against the address as given (pass the host ro
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import re
+import socket
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urljoin
-from urllib.request import Request, urlopen
+from urllib.parse import urljoin, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener, getproxies
 
 HERE = Path(__file__).resolve().parent
 GUIDELINES = "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/"
 ODCS_SCHEMA = HERE / "schemas" / "odcs-json-schema-v3.2.0.json"
 CARD_SCHEMA = HERE / "schemas" / "server-card.schema.json"
 CARD_TYPE = "application/mcp-server-card+json"
+MAX_BYTES = 5_000_000  # read at most this much of an answer
 MCP_VERSION = "2026-07-28"
 STAGES = {"conceptualise", "plan", "fund", "collect", "process", "analyse", "store", "publish",
           "preserve", "share", "access", "transform", "assessment"}  # SPII 2A: MaLDReTH M01-M12 and S13
@@ -64,13 +67,46 @@ class Response:
         return json.loads(self.text)
 
 
+def public(url: str) -> str:
+    """The url, if it is http(s) to a public address; raises ValueError otherwise.
+
+    A site that is checked names further addresses itself (in its API catalogue, Server Card, robots.txt ...),
+    so every request is checked, also after a redirect: never file: or another scheme, never into the network
+    of the machine that runs the check (localhost, private and link-local addresses such as cloud metadata).
+    Behind a proxy that resolves names itself, only addresses given as IP literals can be checked here.
+    """
+    u = urlsplit(url)
+    if u.scheme not in ("http", "https") or not u.hostname:
+        raise ValueError("not an http(s) address")
+    host = u.hostname.strip("[]")
+    if host == "localhost" or host.endswith((".localhost", ".local", ".internal")):
+        raise ValueError("not a public address")
+    try:
+        addresses = [ipaddress.ip_address(host)]
+    except ValueError:
+        try:
+            addresses = [ipaddress.ip_address(i[4][0].split("%")[0]) for i in socket.getaddrinfo(host, u.port or 443)]
+        except OSError:
+            if getproxies().get(u.scheme):
+                return url  # the proxy resolves the name and connects
+            raise ValueError("the name does not resolve") from None
+    if not all(a.is_global for a in addresses):
+        raise ValueError("not a public address")
+    return url
+
+
+class _Redirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return super().redirect_request(req, fp, code, msg, headers, public(newurl))
+
+
 def http_fetch(url: str, body: dict | None = None, headers: dict | None = None) -> Response:
-    """GET, or POST of a JSON body (for the MCP probe of G4.1)."""
+    """GET, or POST of a JSON body (for the MCP probe of G4.1), to a public http(s) address only (see `public`)."""
     data = json.dumps(body).encode() if body is not None else None
     h = {"User-Agent": "spii-check", **({"Content-Type": "application/json"} if data else {}), **(headers or {})}
     try:
-        with urlopen(Request(url, data=data, headers=h), timeout=10) as r:
-            return Response(url, r.status, r.headers.get("content-type", ""), r.read().decode("utf-8", "replace"),
+        with build_opener(_Redirect).open(Request(public(url), data=data, headers=h), timeout=10) as r:
+            return Response(url, r.status, r.headers.get("content-type", ""), r.read(MAX_BYTES).decode("utf-8", "replace"),
                             r.headers.get("access-control-allow-origin", ""))
     except HTTPError as e:
         return Response(url, e.code, e.headers.get("content-type", ""), cors=e.headers.get("access-control-allow-origin", ""))

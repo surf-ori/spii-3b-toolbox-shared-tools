@@ -45,6 +45,10 @@ Interoperability Guidelines. Three SPII tools flow into each other:
   - `node test/compare.mjs`: `checker.js` in Chromium on the same variants must give the same verdict as
     `spii_check` per guideline, or `not-checked` where the browser may not read a file. Change the checks in
     both, and run both tests.
+- Security: a report holds what other sites said. In `index.html`, text goes through `esc`, numbers through
+  `num`, verdicts through `kind` and links through `href` (http(s) and blob only); `node test/test-xss.mjs`
+  checks this with a hostile report and a hostile site. `spii_check.public` keeps every request on public http(s)
+  addresses, also after redirects; keep it so when adding checks.
 - `index.html` is the tool: the services with their results, a detail view per service (`#<slug>`), and links
   to 1B (`?report=`) and to the catalogue.
 

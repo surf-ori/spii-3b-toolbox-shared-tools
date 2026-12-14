@@ -63,3 +63,22 @@ def test_an_unreachable_api_is_not_met():
     assert v["A1"] == "invalid" and v["G2.6"] == "invalid"  # listed, but they do not answer
     assert v["G4.1"] == v["G4.2"] == v["G4.3"] == "not-found"
     assert all(v[g] == "valid" for g in ["G1.1", "G1.2", "G1.8", "G2.1", "G3.1", "G3.2", "G4.5"])
+
+
+@pytest.mark.parametrize("url", ["file:///etc/passwd", "ftp://example.org/", "http://127.0.0.1:8000/", "http://localhost/",
+                                 "http://[::1]/", "http://10.0.0.1/", "http://192.168.1.1/", "http://169.254.169.254/latest/meta-data/",
+                                 "http://metadata.google.internal/", "javascript:alert(1)"])
+def test_no_requests_outside_public_http(url):
+    """A checked site names further addresses itself; none may lead into the checking machine's network."""
+    import spii_check
+    r = spii_check.http_fetch(url)
+    assert r.status == 0 and r.text in ("not an http(s) address", "not a public address")
+
+
+def test_no_redirect_into_our_own_network():
+    import urllib.request
+
+    import spii_check
+    req = urllib.request.Request("https://example.org/")
+    with pytest.raises(ValueError):
+        spii_check._Redirect().redirect_request(req, None, 302, "Found", {}, "http://169.254.169.254/")
