@@ -1,6 +1,6 @@
 {
  "_readme": "Index of the SPII 3B interoperability assessments, one entry per service of the SURF EOSC Node catalogue (and per address checked on request).",
- "generatedOn": "2026-12-14T22:45:22+00:00",
+ "generatedOn": "2026-12-14T23:17:49+00:00",
  "framework": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/data/frameworks/spii-interop-v0.3.json",
  "guidelines": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/",
  "services": [
@@ -10,7 +10,7 @@
    "name": "Data Archive",
    "address": "https://www.surf.nl/en/services/storage-data-management/data-archive",
    "addressSource": "service.webpage",
-   "checkedOn": "2026-12-14T22:43:34+00:00",
+   "checkedOn": "2026-12-14T23:16:01+00:00",
    "score": {
     "valid": 3,
     "checked": 20,
@@ -63,7 +63,7 @@
    "name": "dCache",
    "address": "https://www.surf.nl/en/services/storage-data-management/dcache",
    "addressSource": "service.webpage",
-   "checkedOn": "2026-12-14T22:43:40+00:00",
+   "checkedOn": "2026-12-14T23:16:06+00:00",
    "score": {
     "valid": 3,
     "checked": 20,
@@ -116,7 +116,7 @@
    "name": "SURF EOSC Node service catalogue",
    "address": "https://surf-ori.github.io/eosc-services-catalog/",
    "addressSource": "service.webpage",
-   "checkedOn": "2026-12-14T22:43:43+00:00",
+   "checkedOn": "2026-12-14T23:16:09+00:00",
    "score": {
     "valid": 13,
     "checked": 21,
@@ -169,7 +169,7 @@
    "name": "MORIS (pilot)",
    "address": "https://www.surf.nl/en/services/publishing/moris-pilot",
    "addressSource": "service.webpage",
-   "checkedOn": "2026-12-14T22:43:49+00:00",
+   "checkedOn": "2026-12-14T23:16:14+00:00",
    "score": {
     "valid": 3,
     "checked": 20,
@@ -222,7 +222,7 @@
    "name": "Netherlands Research Portal",
    "address": "https://netherlands.openaire.eu/",
    "addressSource": "service.webpage",
-   "checkedOn": "2026-12-14T22:44:19+00:00",
+   "checkedOn": "2026-12-14T23:16:47+00:00",
    "score": {
     "valid": 4,
     "checked": 20,
@@ -275,7 +275,7 @@
    "name": "Object Store",
    "address": "https://www.surf.nl/en/services/storage-data-management/object-store",
    "addressSource": "service.webpage",
-   "checkedOn": "2026-12-14T22:44:25+00:00",
+   "checkedOn": "2026-12-14T23:16:53+00:00",
    "score": {
     "valid": 3,
     "checked": 20,
@@ -328,7 +328,7 @@
    "name": "Persistent Identifiers",
    "address": "https://www.surf.nl/en/services/publishing/persistent-identifiers",
    "addressSource": "service.webpage",
-   "checkedOn": "2026-12-14T22:44:31+00:00",
+   "checkedOn": "2026-12-14T23:16:58+00:00",
    "score": {
     "valid": 3,
     "checked": 20,
@@ -381,7 +381,7 @@
    "name": "Research Activity Identifier (RAiD)",
    "address": "https://www.surf.nl/en/services/publishing/raid",
    "addressSource": "service.webpage",
-   "checkedOn": "2026-12-14T22:44:36+00:00",
+   "checkedOn": "2026-12-14T23:17:04+00:00",
    "score": {
     "valid": 3,
     "checked": 20,
@@ -434,7 +434,7 @@
    "name": "RDM Storage Scale-out",
    "address": "https://www.surf.nl/en/services/storage-data-management/rdm-storage-scale-out",
    "addressSource": "service.webpage",
-   "checkedOn": "2026-12-14T22:44:42+00:00",
+   "checkedOn": "2026-12-14T23:17:09+00:00",
    "score": {
     "valid": 3,
     "checked": 20,
@@ -487,7 +487,7 @@
    "name": "Research Drive",
    "address": "https://www.surf.nl/en/services/storage-data-management/research-drive",
    "addressSource": "service.webpage",
-   "checkedOn": "2026-12-14T22:44:48+00:00",
+   "checkedOn": "2026-12-14T23:17:15+00:00",
    "score": {
     "valid": 4,
     "checked": 20,
@@ -540,7 +540,7 @@
    "name": "Snellius",
    "address": "https://www.surf.nl/en/services/compute/snellius-the-national-supercomputer",
    "addressSource": "service.webpage",
-   "checkedOn": "2026-12-14T22:44:53+00:00",
+   "checkedOn": "2026-12-14T23:17:21+00:00",
    "score": {
     "valid": 3,
     "checked": 20,
@@ -593,7 +593,7 @@
    "name": "SURF Data Repository",
    "address": "https://www.surf.nl/en/services/publishing/surf-data-repository",
    "addressSource": "service.webpage",
-   "checkedOn": "2026-12-14T22:44:59+00:00",
+   "checkedOn": "2026-12-14T23:17:26+00:00",
    "score": {
     "valid": 3,
     "checked": 20,
@@ -646,7 +646,7 @@
    "name": "SURF Research Cloud",
    "address": "https://eosc.nl/",
    "addressSource": "service.webpage",
-   "checkedOn": "2026-12-14T22:45:05+00:00",
+   "checkedOn": "2026-12-14T23:17:32+00:00",
    "score": {
     "valid": 5,
     "checked": 21,
@@ -699,7 +699,7 @@
    "name": "SURFfilesender",
    "address": "https://www.surf.nl/en/services/storage-data-management/surffilesender",
    "addressSource": "service.webpage",
-   "checkedOn": "2026-12-14T22:45:10+00:00",
+   "checkedOn": "2026-12-14T23:17:37+00:00",
    "score": {
     "valid": 4,
     "checked": 20,
@@ -752,7 +752,7 @@
    "name": "SURFsharekit",
    "address": "https://surfsharekit.nl/",
    "addressSource": "origin of catalogue.launchUrl",
-   "checkedOn": "2026-12-14T22:45:16+00:00",
+   "checkedOn": "2026-12-14T23:17:44+00:00",
    "score": {
     "valid": 4,
     "checked": 21,
@@ -805,7 +805,7 @@
    "name": "Yoda Hosting",
    "address": "https://www.surf.nl/en/services/storage-data-management/yoda-hosting",
    "addressSource": "service.webpage",
-   "checkedOn": "2026-12-14T22:45:22+00:00",
+   "checkedOn": "2026-12-14T23:17:49+00:00",
    "score": {
     "valid": 3,
     "checked": 20,
