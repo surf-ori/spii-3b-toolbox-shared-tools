@@ -46,6 +46,8 @@
   .name{font-weight:600;} .addr{font-size:12px; color:var(--text-muted); overflow-wrap:anywhere;}
   .strip{display:flex; gap:2px;} .strip i{display:block; width:10px; height:16px; border-radius:2px;}
   .v-valid{background:var(--ok);} .v-invalid{background:var(--warn);} .v-not-found{background:var(--bad);} .v-not-applicable{background:var(--na);} .v-manual{background:var(--manual);}
+  .v-not-checked{background:repeating-linear-gradient(135deg, var(--na) 0 3px, transparent 3px 6px); box-shadow:inset 0 0 0 1px var(--na);}
+  .badge.v-not-checked{color:var(--text); background:transparent; border:1px solid var(--na);}
   .bar{display:flex; height:10px; border-radius:5px; overflow:hidden; background:var(--manual); min-width:110px;}
   .bar span{display:block; height:100%;}
   .legend{display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; color:var(--text-muted); margin:6px 0 10px;}
@@ -88,7 +90,7 @@
 
   <h2 id="services">Services in the catalogue</h2>
   <div class="svc-tools"><input id="q" type="search" placeholder="Search a service" aria-label="Search a service"><span class="small muted" id="meta"></span></div>
-  <div class="legend" aria-label="Legend"><span><i class="v-valid"></i>found and valid</span><span><i class="v-invalid"></i>found, not valid</span><span><i class="v-not-found"></i>not found</span><span><i class="v-not-applicable"></i>not applicable</span><span><i class="v-manual"></i>for a person (in 1B)</span></div>
+  <div class="legend" aria-label="Legend"><span><i class="v-valid"></i>found and valid</span><span><i class="v-invalid"></i>found, not valid</span><span><i class="v-not-found"></i>not found</span><span><i class="v-not-checked"></i>not checked: the site refused the checker</span><span><i class="v-not-applicable"></i>not applicable</span><span><i class="v-manual"></i>for a person (in 1B)</span></div>
   <table>
     <thead><tr><th>Service</th><th class="hide-s">Recommendations checked automatically</th><th>Valid</th><th class="hide-s">Critical</th><th class="hide-s">Checked</th></tr></thead>
     <tbody id="rows"><tr><td colspan="5" class="muted">Loading the assessments…</td></tr></tbody>
@@ -108,7 +110,7 @@
 <script>
 (function () {
   "use strict";
-  var VERDICT = { "valid": "found and valid", "invalid": "found, not valid", "not-found": "not found", "not-applicable": "not applicable", "manual": "for a person" };
+  var VERDICT = { "valid": "found and valid", "invalid": "found, not valid", "not-found": "not found", "not-checked": "not checked", "not-applicable": "not applicable", "manual": "for a person" };
   var IDX = null, FW = null, AUTO = [];
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function get(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status + " for " + u); return r.json(); }); }
@@ -123,15 +125,15 @@
 
   function strip(v) { return '<span class="strip" aria-hidden="true">' + AUTO.map(function (g) { var k = v[g] || "not-found"; return '<i class="v-' + k + '" title="' + esc(g + ": " + VERDICT[k]) + '"></i>'; }).join("") + "</span>"; }
   function bar(sm, total) {
-    return '<span class="bar" role="img" aria-label="' + esc(sm.valid + " valid, " + sm.invalid + " not valid, " + sm["not-found"] + " not found, " + sm["not-applicable"] + " not applicable") + '">' +
-      ["valid", "invalid", "not-found", "not-applicable"].map(function (k) { return '<span class="v-' + k + '" style="width:' + (100 * sm[k] / total).toFixed(1) + '%"></span>'; }).join("") + "</span>";
+    return '<span class="bar" role="img" aria-label="' + esc(sm.valid + " valid, " + sm.invalid + " not valid, " + sm["not-found"] + " not found, " + (sm["not-checked"] || 0) + " not checked, " + sm["not-applicable"] + " not applicable") + '">' +
+      ["valid", "invalid", "not-found", "not-checked", "not-applicable"].map(function (k) { return '<span class="v-' + k + '" style="width:' + (100 * (sm[k] || 0) / total).toFixed(1) + '%"></span>'; }).join("") + "</span>";
   }
   function rows() {
     var q = document.getElementById("q").value.trim().toLowerCase();
     var list = IDX.services.filter(function (s) { return !q || (s.name + " " + s.address).toLowerCase().indexOf(q) >= 0; });
     document.getElementById("rows").innerHTML = list.map(function (s) {
       var sc = s.score;
-      return '<tr data-slug="' + esc(s.slug) + '"' + (location.hash.slice(1) === s.slug ? ' class="sel"' : "") + '><td><a class="name" href="#' + esc(s.slug) + '">' + esc(s.name) + '</a><div class="addr">' + esc(s.address) + '</div></td>' +
+      return '<tr data-slug="' + esc(s.slug) + '"' + (location.hash.slice(1) === s.slug ? ' class="sel"' : "") + '><td><a class="name" href="#' + esc(s.slug) + '">' + esc(s.name) + '</a><div class="addr">' + esc(s.address) + (s.reachable === false ? " · refused the checker (HTTP " + esc(s.homeStatus) + ")" : "") + '</div></td>' +
         '<td class="hide-s">' + strip(s.verdicts) + '</td><td>' + bar(s.summary, sc.automatic) + '<div class="small muted">' + sc.valid + " of " + sc.checked + '</div></td>' +
         '<td class="hide-s">' + sc.criticalValid + " of " + sc.critical + '</td><td class="hide-s small muted">' + esc(s.checkedOn.slice(0, 10)) + '</td></tr>';
     }).join("") || '<tr><td colspan="5" class="muted">No service matches.</td></tr>';
@@ -159,6 +161,7 @@
     var h = '<div class="d-head"><div><span class="kicker">Assessment</span><h2>' + esc(r.name) + '</h2>' +
       '<div class="small muted">Checked on ' + esc(r.checkedOn.slice(0, 10)) + ' at <a href="' + esc(r.address) + '">' + esc(r.address) + '</a> (' + esc(r.addressSource) + ') against the guidelines, ' + esc(r.guidelinesVersion) + '.</div></div>' +
       '<div><div class="score">' + sc.valid + ' <small>of ' + sc.checked + ' valid</small></div><div class="small muted">critical: ' + sc.criticalValid + ' of ' + sc.critical + ' · ' + sc.manual + ' for a person</div></div></div>';
+    if (r.reachable === false) h += '<div class="note"><b>The site refused the automatic checker</b> (HTTP ' + esc(r.homeStatus) + '), so what could not be fetched is marked “not checked”, not “not found”. The results from the description in the catalogue (G2) still count. 3B does not try to get around such a refusal; ask the provider to allow the checker, or to give <code>catalogue.checkAddress</code> for the tool itself.</div>';
     if (r.addressSource === "service.webpage") h += '<div class="note">The address checked is the service\'s web page, and the well-known addresses are looked up relative to it. If the tool itself runs elsewhere, give its own address as <code>catalogue.checkAddress</code> in the <a href="https://github.com/surf-ori/eosc-services-catalog/tree/main/services">service file</a> of the catalogue, and the next check uses it.</div>';
     h += '<div class="actions">' +
       '<a class="btn btn-primary" href="' + esc(s.alignmentTool) + '">Open in the 1B alignment tool</a>' +

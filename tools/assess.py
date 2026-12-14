@@ -31,8 +31,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/"
 CATALOGUE_SITE = "https://surf-ori.github.io/eosc-services-catalog/"
 TOOL_1B = "https://surf-ori.github.io/spii-1b-principles-alignment-tool/"
-STATUS = {"valid": "compliant", "invalid": "progress", "not-found": "non-compliant", "not-applicable": "not-applicable"}
-RANK = ["invalid", "valid", "not-found", "not-applicable"]  # how sub-results of one guideline combine (first wins)
+STATUS = {"valid": "compliant", "invalid": "progress", "not-found": "non-compliant", "not-applicable": "not-applicable", "not-checked": None}
+RANK = ["invalid", "valid", "not-found", "not-checked", "not-applicable"]  # how sub-results of one guideline combine (first wins)
+REFUSED = (401, 403, 429)  # the site answered, but refused the automatic checker: nothing can be concluded
 
 
 def load_framework() -> dict:
@@ -67,9 +68,10 @@ def describe(bundle: dict, desc_url: str, sc) -> list[dict]:
     cats = [c.get("category", "") for c in service.get("categories", [])]
     out.append(sc.result("G2.2", "critical", "Service classification",
                          "valid" if cats and all(c.startswith("service_classification-") for c in cats) else "invalid", desc_url, ", ".join(cats)))
-    stages = own.get("landscape", [])
+    stages, derived = own.get("landscape", []), own.get("_landscapeDerived", False)
     out.append(sc.result("G2.3", "important", "Place on the landscape", "not-found" if not stages else "valid" if set(stages) <= sc.STAGES else "invalid",
-                         desc_url, f"stages: {stages or 'not given (the catalogue derives them from the EOSC categories)'}; research object types: {own.get('researchObjectTypes', 'not given')}"))
+                         desc_url, f"stages{' (derived by the catalogue from the EOSC categories)' if derived else ''}: {stages or 'not given'}; "
+                                   f"research object types: {own.get('researchObjectTypes', 'not given')}"))
     iface = own.get("interfaces", {})
     out.append(sc.result("G2.4", "important", "Machine interfaces in the description", "valid" if iface.get("apiCatalog") else "not-found", desc_url,
                          json.dumps(iface) if iface else "no catalogue.interfaces (API catalogue, contracts, MCP server)"))
@@ -106,7 +108,14 @@ def notes(g: dict) -> str:
 
 
 def assess(slug: str, bundle: dict, address: str, source: str, sc, fw: dict) -> dict:
+    home = sc.http_fetch(address)
     report = sc.check(address)
+    refused = home.status in REFUSED
+    if refused:  # a refusal says nothing about what the site offers
+        for r in report["results"]:
+            if r["verdict"] in ("not-found", "not-applicable"):
+                r["verdict"] = "not-checked"
+                r["observed"] = f"The site refused the automatic checker (HTTP {home.status}); not checked. " + r["observed"]
     desc_url = f"{CATALOGUE_SITE}services/{slug}.json" if slug else ""
     results = [r for r in report["results"] if r["guideline"] not in ("G2.1", "G2.2", "G2.3", "G2.4") or not bundle]
     if bundle:
@@ -114,8 +123,8 @@ def assess(slug: str, bundle: dict, address: str, source: str, sc, fw: dict) -> 
     by = combine(results)
     principles = [p for s in fw["sections"] for p in s["principles"]]
     auto = [p["guideline"] for p in principles if p["guideline"] in by]
-    counted = [g for g in auto if by[g]["verdict"] != "not-applicable"]
-    summary = {v: sum(1 for g in auto if by[g]["verdict"] == v) for v in ("valid", "invalid", "not-found", "not-applicable")}
+    counted = [g for g in auto if by[g]["verdict"] not in ("not-applicable", "not-checked")]
+    summary = {v: sum(1 for g in auto if by[g]["verdict"] == v) for v in ("valid", "invalid", "not-found", "not-checked", "not-applicable")}
     crit = [p["guideline"] for p in principles if "critical" in p["levels"] and p["guideline"] in counted]
     name = bundle["service"]["name"] if bundle else address
     out = {
@@ -123,6 +132,7 @@ def assess(slug: str, bundle: dict, address: str, source: str, sc, fw: dict) -> 
                    "Open it in the SPII 1B tool with the link in links.alignmentTool to see it per recommendation and to assess the rest.",
         "name": name, "slug": slug or None, "serviceId": bundle.get("id") if bundle else None,
         "address": address, "addressSource": source, "descriptionUrl": desc_url or None,
+        "reachable": not refused, "homeStatus": home.status,
         "checkedOn": report["checkedOn"], "guidelines": report["guidelines"], "guidelinesVersion": report["guidelinesVersion"],
         "framework": fw["id"] + "-v" + fw["version"],
         "score": {"valid": summary["valid"], "checked": len(counted), "automatic": len(auto), "manual": len(principles) - len(auto),
@@ -141,7 +151,7 @@ def order(gid: str, principles: list[dict]) -> int:
 
 def to_1b(r: dict, bundle: dict, fw: dict) -> dict:
     """The same assessment in the report format of the SPII 1B tool, with the guidelines as its framework."""
-    entries = {"spii-" + gid.lower().replace(".", "-"): {"status": STATUS[g["verdict"]], "notes": notes(g)}
+    entries = {"spii-" + gid.lower().replace(".", "-"): ({"status": STATUS[g["verdict"]]} if STATUS[g["verdict"]] else {}) | {"notes": notes(g)}
                for gid, g in r["guidelinesResults"].items()}
     desc = bundle["service"].get("description", "") if bundle else ""
     return {
@@ -190,8 +200,17 @@ def main(args):
     files = sorted((cat_dir / "services").glob("*.json"))
     if rest:
         files = [f for f in files if f.stem in rest]
+    published = {}  # catalogue.json: what the catalogue publishes, with the stages it derives (tools/bundle.py)
+    try:
+        published = {b["id"]: b for b in json.loads((cat_dir / "catalogue.json").read_text(encoding="utf-8"))}
+    except (OSError, ValueError, TypeError, KeyError):
+        pass
     for f in files:
         bundle = json.loads(f.read_text(encoding="utf-8"))
+        pub = published.get(bundle["id"], {}).get("catalogue", {})
+        if not bundle.get("catalogue", {}).get("landscape") and pub.get("landscape"):
+            bundle.setdefault("catalogue", {})["landscape"] = pub["landscape"]
+            bundle["catalogue"]["_landscapeDerived"] = True
         address, source = address_for(bundle)
         r = assess(f.stem, bundle, address, source, sc, fw)
         write(out_dir / f"{f.stem}.json", r)
@@ -211,7 +230,7 @@ def write_index(out_dir: Path, fw: dict):
         report_url = SITE + "reports/" + f.name
         services.append({
             "slug": slug, "serviceId": r.get("serviceId"), "name": r["name"], "address": r["address"], "addressSource": r["addressSource"],
-            "checkedOn": r["checkedOn"], "score": r["score"], "summary": r["summary"],
+            "checkedOn": r["checkedOn"], "score": r["score"], "summary": r["summary"], "reachable": r.get("reachable", True), "homeStatus": r.get("homeStatus"),
             "verdicts": {gid: g["verdict"] for gid, g in r["guidelinesResults"].items()},
             "report": report_url,
             "assessment": SITE + "#" + slug,
