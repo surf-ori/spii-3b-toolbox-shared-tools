@@ -35,6 +35,10 @@
     "status": "not-applicable",
     "notes": "Checked automatically by SPII 3B. resourcesync: not-applicable. HTTP 403 (a 404 means the function is not offered) (https://www.surf.nl/en/services/storage-data-management/dcache/.well-known/resourcesync) | void: not-applicable. HTTP 403 (a 404 means the function is not offered) (https://www.surf.nl/en/services/storage-data-management/dcache/.well-known/void) | openid-configuration: not-applicable. HTTP 403 (a 404 means the function is not offered) (https://www.surf.nl/en/services/storage-data-management/dcache/.well-known/openid-configuration) | oauth-protected-resource: not-applicable. HTTP 403 (a 404 means the function is not offered) (https://www.surf.nl/en/services/storage-data-management/dcache/.well-known/oauth-protected-resource) | security.txt: not-applicable. HTTP 403 (a 404 means the function is not offered) (https://www.surf.nl/en/services/storage-data-management/dcache/.well-known/security.txt) | eosc-federation/node: not-applicable. HTTP 403: not an EOSC Node (https://www.surf.nl/en/services/storage-data-management/dcache/.well-known/eosc-federation/node)"
    },
+   "spii-g1-8": {
+    "status": "non-compliant",
+    "notes": "Checked automatically by SPII 3B. not-found. files with Access-Control-Allow-Origin for another site: 0 of 0 (https://www.surf.nl/en/services/storage-data-management/dcache/.well-known/api-catalog)"
+   },
    "spii-g2-1": {
     "status": "compliant",
     "notes": "Checked automatically by SPII 3B. valid. required fields missing: none; validates against the EEN model v2.0.0 (https://surf-ori.github.io/eosc-services-catalog/services/dcache.json)"
@@ -95,7 +99,7 @@
    "title": "SPII Interoperability v0.3 – FAIR metadata and the hand-over between tools",
    "shortName": "SPII Interop",
    "version": "0.3",
-   "description": "The 35 recommendations of the SPII Practical Interoperability Guidelines (deliverable 3A, draft 0.3): FAIR metadata for every infrastructure (Part B) and the hand-over between tools (Part C, G1-G4). 20 of them are checked automatically by the SPII Interoperability Assessment Tool (3B); the others are assessed by a person.",
+   "description": "The 36 recommendations of the SPII Practical Interoperability Guidelines (deliverable 3A, draft 0.3): FAIR metadata for every infrastructure (Part B) and the hand-over between tools (Part C, G1-G4). 21 of them are checked automatically by the SPII Interoperability Assessment Tool (3B); the others are assessed by a person.",
    "aboutHtml": "<p>Generated from the <a href=\"https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/\">SPII Practical Interoperability Guidelines</a>, draft 0.3, by <a href=\"https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/build_framework.py\">tools/build_framework.py</a> of the <a href=\"https://surf-ori.github.io/spii-3b-toolbox-shared-tools/\">Interoperability Assessment Tool (3B)</a>. Compliant means found and valid, making progress means found but not valid, not compliant means not found.</p>",
    "draft": true,
    "sections": [
@@ -408,6 +412,25 @@
        "check": "fetch each address; a 404 is fine when the tool does not offer the function.",
        "automatic": true,
        "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-7"
+      },
+      {
+       "id": "spii-g1-8",
+       "title": "G1.8: Readable from the browser (useful)",
+       "text": "The public files of G1 to G4 (the API catalogue, the service description, data contracts, the MCP Server Card, ard.json, the RSL file and the registered well-known files of G1.7) are served with the header Access-Control-Allow-Origin: . This is the CORS protocol of the Fetch Standard (WHATWG). Without that header a browser does not let a web page on another site read them, so browser-based tools (such as the assessment tool, 3B), catalogues and agents that run in a browser cannot use them. The header suits public, read-only files without sign-in; do not combine it with credentials. GitHub Pages sends it already.",
+       "criteria": {
+        "compliant": "Found and valid (checked automatically from the address and the service description). Check: fetch the files with an Origin header and read Access-Control-Allow-Origin in the answer.",
+        "progress": "Found, but not (yet) valid or complete. Check: fetch the files with an Origin header and read Access-Control-Allow-Origin in the answer.",
+        "non-compliant": "Not found."
+       },
+       "improvementAction": "Follow G1.8 of the SPII Interoperability Guidelines; easiest route: ③ (one line in the server configuration), or none on hosts that send it already..",
+       "guideline": "G1.8",
+       "levels": [
+        "useful"
+       ],
+       "effort": "③ (one line in the server configuration), or none on hosts that send it already.",
+       "check": "fetch the files with an Origin header and read Access-Control-Allow-Origin in the answer.",
+       "automatic": true,
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-8"
       }
      ]
     },

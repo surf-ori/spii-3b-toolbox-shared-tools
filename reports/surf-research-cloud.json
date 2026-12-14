@@ -8,14 +8,14 @@
  "descriptionUrl": "https://surf-ori.github.io/eosc-services-catalog/services/surf-research-cloud.json",
  "reachable": true,
  "homeStatus": 200,
- "checkedOn": "2026-12-14T12:07:36+00:00",
+ "checkedOn": "2026-12-14T21:29:21+00:00",
  "guidelines": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/",
  "guidelinesVersion": "draft 0.3",
  "framework": "spii-interop-v0.3",
  "score": {
   "valid": 5,
-  "checked": 20,
-  "automatic": 20,
+  "checked": 21,
+  "automatic": 21,
   "manual": 15,
   "criticalValid": 2,
   "critical": 6
@@ -23,7 +23,7 @@
  "summary": {
   "valid": 5,
   "invalid": 2,
-  "not-found": 13,
+  "not-found": 14,
   "not-checked": 0,
   "not-applicable": 0
  },
@@ -189,6 +189,24 @@
      "url": "https://eosc.nl/.well-known/eosc-federation/node",
      "observed": "Expecting value: line 1 column 1 (char 0)",
      "warnings": []
+    }
+   ]
+  },
+  "G1.8": {
+   "verdict": "not-found",
+   "level": "useful",
+   "title": "Readable from the browser (CORS)",
+   "checks": [
+    {
+     "guideline": "G1.8",
+     "level": "useful",
+     "title": "Readable from the browser (CORS)",
+     "verdict": "not-found",
+     "url": "https://eosc.nl/.well-known/api-catalog",
+     "observed": "files with Access-Control-Allow-Origin for another site: 0 of 1",
+     "warnings": [
+      "no CORS header: https://eosc.nl/.well-known/api-catalog"
+     ]
     }
    ]
   },

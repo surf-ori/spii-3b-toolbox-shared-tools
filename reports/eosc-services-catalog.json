@@ -8,20 +8,20 @@
  "descriptionUrl": "https://surf-ori.github.io/eosc-services-catalog/services/eosc-services-catalog.json",
  "reachable": true,
  "homeStatus": 200,
- "checkedOn": "2026-12-14T12:06:25+00:00",
+ "checkedOn": "2026-12-14T21:28:30+00:00",
  "guidelines": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/",
  "guidelinesVersion": "draft 0.3",
  "framework": "spii-interop-v0.3",
  "score": {
-  "valid": 12,
-  "checked": 20,
-  "automatic": 20,
+  "valid": 13,
+  "checked": 21,
+  "automatic": 21,
   "manual": 15,
   "criticalValid": 6,
   "critical": 6
  },
  "summary": {
-  "valid": 12,
+  "valid": 13,
   "invalid": 3,
   "not-found": 5,
   "not-checked": 0,
@@ -192,6 +192,22 @@
       "https://services.eosc.nl/api: HTTP 0",
       "https://services.eosc.nl/api/dcat: HTTP 0"
      ]
+    }
+   ]
+  },
+  "G1.8": {
+   "verdict": "valid",
+   "level": "useful",
+   "title": "Readable from the browser (CORS)",
+   "checks": [
+    {
+     "guideline": "G1.8",
+     "level": "useful",
+     "title": "Readable from the browser (CORS)",
+     "verdict": "valid",
+     "url": "https://surf-ori.github.io/eosc-services-catalog/.well-known/api-catalog",
+     "observed": "files with Access-Control-Allow-Origin for another site: 4 of 4",
+     "warnings": []
     }
    ]
   },

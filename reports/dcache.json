@@ -8,14 +8,14 @@
  "descriptionUrl": "https://surf-ori.github.io/eosc-services-catalog/services/dcache.json",
  "reachable": true,
  "homeStatus": 200,
- "checkedOn": "2026-12-14T12:06:23+00:00",
+ "checkedOn": "2026-12-14T21:28:28+00:00",
  "guidelines": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/",
  "guidelinesVersion": "draft 0.3",
  "framework": "spii-interop-v0.3",
  "score": {
   "valid": 3,
-  "checked": 19,
-  "automatic": 20,
+  "checked": 20,
+  "automatic": 21,
   "manual": 15,
   "criticalValid": 2,
   "critical": 6
@@ -23,7 +23,7 @@
  "summary": {
   "valid": 3,
   "invalid": 1,
-  "not-found": 15,
+  "not-found": 16,
   "not-checked": 0,
   "not-applicable": 1
  },
@@ -188,6 +188,22 @@
      "verdict": "not-applicable",
      "url": "https://www.surf.nl/en/services/storage-data-management/dcache/.well-known/eosc-federation/node",
      "observed": "HTTP 403: not an EOSC Node",
+     "warnings": []
+    }
+   ]
+  },
+  "G1.8": {
+   "verdict": "not-found",
+   "level": "useful",
+   "title": "Readable from the browser (CORS)",
+   "checks": [
+    {
+     "guideline": "G1.8",
+     "level": "useful",
+     "title": "Readable from the browser (CORS)",
+     "verdict": "not-found",
+     "url": "https://www.surf.nl/en/services/storage-data-management/dcache/.well-known/api-catalog",
+     "observed": "files with Access-Control-Allow-Origin for another site: 0 of 0",
      "warnings": []
     }
    ]
