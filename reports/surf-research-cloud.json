@@ -6,12 +6,14 @@
  "address": "https://eosc.nl/",
  "addressSource": "service.webpage",
  "descriptionUrl": "https://surf-ori.github.io/eosc-services-catalog/services/surf-research-cloud.json",
- "checkedOn": "2026-12-14T12:02:34+00:00",
+ "reachable": true,
+ "homeStatus": 200,
+ "checkedOn": "2026-12-14T12:07:36+00:00",
  "guidelines": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/",
  "guidelinesVersion": "draft 0.3",
  "framework": "spii-interop-v0.3",
  "score": {
-  "valid": 4,
+  "valid": 5,
   "checked": 20,
   "automatic": 20,
   "manual": 15,
@@ -19,9 +21,10 @@
   "critical": 6
  },
  "summary": {
-  "valid": 4,
+  "valid": 5,
   "invalid": 2,
-  "not-found": 14,
+  "not-found": 13,
+  "not-checked": 0,
   "not-applicable": 0
  },
  "guidelinesResults": {
@@ -222,7 +225,7 @@
    ]
   },
   "G2.3": {
-   "verdict": "not-found",
+   "verdict": "valid",
    "level": "important",
    "title": "Place on the landscape",
    "checks": [
@@ -230,9 +233,9 @@
      "guideline": "G2.3",
      "level": "important",
      "title": "Place on the landscape",
-     "verdict": "not-found",
+     "verdict": "valid",
      "url": "https://surf-ori.github.io/eosc-services-catalog/services/surf-research-cloud.json",
-     "observed": "stages: not given (the catalogue derives them from the EOSC categories); research object types: not given",
+     "observed": "stages (derived by the catalogue from the EOSC categories): ['analyse', 'process']; research object types: not given",
      "warnings": []
     }
    ]

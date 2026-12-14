@@ -44,8 +44,8 @@
     "notes": "Checked automatically by SPII 3B. valid. service_classification-storage_services (https://surf-ori.github.io/eosc-services-catalog/services/data-archive.json)"
    },
    "spii-g2-3": {
-    "status": "non-compliant",
-    "notes": "Checked automatically by SPII 3B. not-found. stages: not given (the catalogue derives them from the EOSC categories); research object types: not given (https://surf-ori.github.io/eosc-services-catalog/services/data-archive.json)"
+    "status": "compliant",
+    "notes": "Checked automatically by SPII 3B. valid. stages (derived by the catalogue from the EOSC categories): ['store', 'preserve']; research object types: not given (https://surf-ori.github.io/eosc-services-catalog/services/data-archive.json)"
    },
    "spii-g2-4": {
     "status": "non-compliant",
