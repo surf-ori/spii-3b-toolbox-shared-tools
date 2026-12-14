@@ -1,0 +1,403 @@
+{
+ "_readme": "Interoperability assessment by the SPII Interoperability Assessment Tool (3B), proof of concept. Open it in the SPII 1B tool with the link in links.alignmentTool to see it per recommendation and to assess the rest.",
+ "name": "MORIS (pilot)",
+ "slug": "moris",
+ "serviceId": "surf-node:servicebundle:moris",
+ "address": "https://www.surf.nl/en/services/publishing/moris-pilot",
+ "addressSource": "service.webpage",
+ "descriptionUrl": "https://surf-ori.github.io/eosc-services-catalog/services/moris.json",
+ "checkedOn": "2026-12-14T12:01:30+00:00",
+ "guidelines": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/",
+ "guidelinesVersion": "draft 0.3",
+ "framework": "spii-interop-v0.3",
+ "score": {
+  "valid": 2,
+  "checked": 19,
+  "automatic": 20,
+  "manual": 15,
+  "criticalValid": 2,
+  "critical": 6
+ },
+ "summary": {
+  "valid": 2,
+  "invalid": 1,
+  "not-found": 16,
+  "not-applicable": 1
+ },
+ "guidelinesResults": {
+  "A1": {
+   "verdict": "not-found",
+   "level": "critical",
+   "title": "Metadata retrievable through a documented API",
+   "checks": [
+    {
+     "guideline": "A1",
+     "level": "critical",
+     "title": "Metadata retrievable through a documented API",
+     "verdict": "not-found",
+     "url": "",
+     "observed": "OpenAPI documents that parse: 0 of 0",
+     "warnings": []
+    }
+   ]
+  },
+  "G1.1": {
+   "verdict": "not-found",
+   "level": "critical",
+   "title": "API catalogue",
+   "checks": [
+    {
+     "guideline": "G1.1",
+     "level": "critical",
+     "title": "API catalogue",
+     "verdict": "not-found",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/.well-known/api-catalog",
+     "observed": "HTTP 403",
+     "warnings": []
+    }
+   ]
+  },
+  "G1.2": {
+   "verdict": "not-found",
+   "level": "critical",
+   "title": "Service description linked",
+   "checks": [
+    {
+     "guideline": "G1.2",
+     "level": "critical",
+     "title": "Service description linked",
+     "verdict": "not-found",
+     "url": "",
+     "observed": "from the API catalogue: False; from the home page: False; HTTP 404",
+     "warnings": []
+    }
+   ]
+  },
+  "G1.3": {
+   "verdict": "not-found",
+   "level": "important",
+   "title": "Signposting",
+   "checks": [
+    {
+     "guideline": "G1.3",
+     "level": "important",
+     "title": "Signposting",
+     "verdict": "not-found",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/",
+     "observed": "found: []",
+     "warnings": [
+      "no cite-as",
+      "no describedby",
+      "no item",
+      "no license",
+      "no type",
+      "no author"
+     ]
+    }
+   ]
+  },
+  "G1.4": {
+   "verdict": "not-found",
+   "level": "important",
+   "title": "Data contracts listed",
+   "checks": [
+    {
+     "guideline": "G1.4",
+     "level": "important",
+     "title": "Data contracts listed",
+     "verdict": "not-found",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/.well-known/api-catalog",
+     "observed": "0 contract(s)",
+     "warnings": []
+    }
+   ]
+  },
+  "G1.5": {
+   "verdict": "not-found",
+   "level": "important",
+   "title": "An inbox for notifications",
+   "checks": [
+    {
+     "guideline": "G1.5",
+     "level": "important",
+     "title": "An inbox for notifications",
+     "verdict": "not-found",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/",
+     "observed": "ldp:inbox: none",
+     "warnings": []
+    }
+   ]
+  },
+  "G1.7": {
+   "verdict": "not-applicable",
+   "level": "useful",
+   "title": "Registered well-known addresses",
+   "checks": [
+    {
+     "guideline": "G1.7 resourcesync",
+     "level": "useful",
+     "title": "ResourceSync",
+     "verdict": "not-applicable",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/.well-known/resourcesync",
+     "observed": "HTTP 403 (a 404 means the function is not offered)",
+     "warnings": []
+    },
+    {
+     "guideline": "G1.7 void",
+     "level": "useful",
+     "title": "VoID",
+     "verdict": "not-applicable",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/.well-known/void",
+     "observed": "HTTP 403 (a 404 means the function is not offered)",
+     "warnings": []
+    },
+    {
+     "guideline": "G1.7 openid-configuration",
+     "level": "useful",
+     "title": "OpenID Connect discovery",
+     "verdict": "not-applicable",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/.well-known/openid-configuration",
+     "observed": "HTTP 403 (a 404 means the function is not offered)",
+     "warnings": []
+    },
+    {
+     "guideline": "G1.7 oauth-protected-resource",
+     "level": "useful",
+     "title": "OAuth protected resource metadata",
+     "verdict": "not-applicable",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/.well-known/oauth-protected-resource",
+     "observed": "HTTP 403 (a 404 means the function is not offered)",
+     "warnings": []
+    },
+    {
+     "guideline": "G1.7 security.txt",
+     "level": "useful",
+     "title": "security.txt",
+     "verdict": "not-applicable",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/.well-known/security.txt",
+     "observed": "HTTP 403 (a 404 means the function is not offered)",
+     "warnings": []
+    },
+    {
+     "guideline": "G1.7 eosc-federation/node",
+     "level": "useful",
+     "title": "EOSC Node discovery file",
+     "verdict": "not-applicable",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/.well-known/eosc-federation/node",
+     "observed": "HTTP 403: not an EOSC Node",
+     "warnings": []
+    }
+   ]
+  },
+  "G2.1": {
+   "verdict": "valid",
+   "level": "critical",
+   "title": "EOSC service profile",
+   "checks": [
+    {
+     "guideline": "G2.1",
+     "level": "critical",
+     "title": "EOSC service profile",
+     "verdict": "valid",
+     "url": "https://surf-ori.github.io/eosc-services-catalog/services/moris.json",
+     "observed": "required fields missing: none; validates against the EEN model v2.0.0",
+     "warnings": []
+    }
+   ]
+  },
+  "G2.2": {
+   "verdict": "valid",
+   "level": "critical",
+   "title": "Service classification",
+   "checks": [
+    {
+     "guideline": "G2.2",
+     "level": "critical",
+     "title": "Service classification",
+     "verdict": "valid",
+     "url": "https://surf-ori.github.io/eosc-services-catalog/services/moris.json",
+     "observed": "service_classification-research_assessment_monitoring, service_classification-publishing_discovery",
+     "warnings": []
+    }
+   ]
+  },
+  "G2.3": {
+   "verdict": "not-found",
+   "level": "important",
+   "title": "Place on the landscape",
+   "checks": [
+    {
+     "guideline": "G2.3",
+     "level": "important",
+     "title": "Place on the landscape",
+     "verdict": "not-found",
+     "url": "https://surf-ori.github.io/eosc-services-catalog/services/moris.json",
+     "observed": "stages: not given (the catalogue derives them from the EOSC categories); research object types: not given",
+     "warnings": []
+    }
+   ]
+  },
+  "G2.4": {
+   "verdict": "not-found",
+   "level": "important",
+   "title": "Machine interfaces in the description",
+   "checks": [
+    {
+     "guideline": "G2.4",
+     "level": "important",
+     "title": "Machine interfaces in the description",
+     "verdict": "not-found",
+     "url": "https://surf-ori.github.io/eosc-services-catalog/services/moris.json",
+     "observed": "no catalogue.interfaces (API catalogue, contracts, MCP server)",
+     "warnings": []
+    }
+   ]
+  },
+  "G2.5": {
+   "verdict": "invalid",
+   "level": "important",
+   "title": "Registration",
+   "checks": [
+    {
+     "guideline": "G2.5",
+     "level": "important",
+     "title": "Registration",
+     "verdict": "invalid",
+     "url": "https://surf-ori.github.io/eosc-services-catalog/services/moris.json",
+     "observed": "in the SURF EOSC Node catalogue, but not (yet) in the EOSC Exchange",
+     "warnings": []
+    }
+   ]
+  },
+  "G2.6": {
+   "verdict": "not-found",
+   "level": "important",
+   "title": "DCAT for services, CodeMeta for software",
+   "checks": [
+    {
+     "guideline": "G2.6",
+     "level": "important",
+     "title": "DCAT for services, CodeMeta for software",
+     "verdict": "not-found",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/.well-known/api-catalog",
+     "observed": "no DCAT catalogue among the interfaces; CodeMeta: not found",
+     "warnings": []
+    }
+   ]
+  },
+  "G3.1": {
+   "verdict": "not-found",
+   "level": "critical",
+   "title": "Data contract (ODCS)",
+   "checks": [
+    {
+     "guideline": "G3.1",
+     "level": "critical",
+     "title": "Data contract (ODCS)",
+     "verdict": "not-found",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/.well-known/api-catalog",
+     "observed": "",
+     "warnings": []
+    }
+   ]
+  },
+  "G3.2": {
+   "verdict": "not-found",
+   "level": "critical",
+   "title": "Contract contents",
+   "checks": [
+    {
+     "guideline": "G3.2",
+     "level": "critical",
+     "title": "Contract contents",
+     "verdict": "not-found",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/.well-known/api-catalog",
+     "observed": "",
+     "warnings": []
+    }
+   ]
+  },
+  "G4.1": {
+   "verdict": "not-found",
+   "level": "useful",
+   "title": "An MCP server",
+   "checks": [
+    {
+     "guideline": "G4.1",
+     "level": "useful",
+     "title": "An MCP server",
+     "verdict": "not-found",
+     "url": "",
+     "observed": "server/discover: no answer; tools: []",
+     "warnings": []
+    }
+   ]
+  },
+  "G4.2": {
+   "verdict": "not-found",
+   "level": "useful",
+   "title": "Agent access pointed to",
+   "checks": [
+    {
+     "guideline": "G4.2",
+     "level": "useful",
+     "title": "Agent access pointed to",
+     "verdict": "not-found",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/.well-known/api-catalog",
+     "observed": "Server Card from the API catalogue: False; from ard.json: False; schema errors: ['no MCP Server Card']",
+     "warnings": [
+      "no ARD entry (/.well-known/ard.json or rel=ard)"
+     ]
+    }
+   ]
+  },
+  "G4.3": {
+   "verdict": "not-found",
+   "level": "useful",
+   "title": "Contracts behind the tools",
+   "checks": [
+    {
+     "guideline": "G4.3",
+     "level": "useful",
+     "title": "Contracts behind the tools",
+     "verdict": "not-found",
+     "url": "",
+     "observed": "tool _meta <prefix>/dataContract: no tools",
+     "warnings": []
+    }
+   ]
+  },
+  "G4.4": {
+   "verdict": "not-found",
+   "level": "useful",
+   "title": "Access and limits",
+   "checks": [
+    {
+     "guideline": "G4.4",
+     "level": "useful",
+     "title": "Access and limits",
+     "verdict": "not-found",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/.well-known/oauth-protected-resource",
+     "observed": "HTTP 403",
+     "warnings": []
+    }
+   ]
+  },
+  "G4.5": {
+   "verdict": "not-found",
+   "level": "useful",
+   "title": "Terms for AI use (RSL)",
+   "checks": [
+    {
+     "guideline": "G4.5",
+     "level": "useful",
+     "title": "Terms for AI use (RSL)",
+     "verdict": "not-found",
+     "url": "https://www.surf.nl/en/services/publishing/moris-pilot/robots.txt",
+     "observed": "no License: line in robots.txt and no RSL license link",
+     "warnings": []
+    }
+   ]
+  }
+ }
+}

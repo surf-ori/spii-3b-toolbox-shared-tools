@@ -1,0 +1,9 @@
+{
+ "_readme": "A principles alignment for the SPII 1B tool, started from the service's description in the SURF EOSC Node catalogue.",
+ "name": "Netherlands Research Portal",
+ "description": "A comprehensive collection of Dutch open research information, covering publications, research data sets, and research software items from Dutch repositories and CRIS systems, linked to research grants and research-performing organisations across the Netherlands.",
+ "url": "https://netherlands.openaire.eu/",
+ "assessedOn": "2026-12-14",
+ "activities": [],
+ "frameworks": {}
+}

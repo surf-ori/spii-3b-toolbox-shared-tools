@@ -1,0 +1,9 @@
+{
+ "_readme": "A principles alignment for the SPII 1B tool, started from the service's description in the SURF EOSC Node catalogue.",
+ "name": "Object Store",
+ "description": "Object Store is an online storage service for storing large amounts of research data. This service is ideal for storing different types of data. Your storage space can grow indefinitely, while keeping your data quickly and easily accessible.",
+ "url": "https://www.surf.nl/en/services/storage-data-management/object-store",
+ "assessedOn": "2026-12-14",
+ "activities": [],
+ "frameworks": {}
+}

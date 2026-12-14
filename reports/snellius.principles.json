@@ -1,0 +1,9 @@
+{
+ "_readme": "A principles alignment for the SPII 1B tool, started from the service's description in the SURF EOSC Node catalogue.",
+ "name": "Snellius",
+ "description": "Snellius is the Dutch national supercomputer. It is ideally suited for large-scale experiments, such as simulations and modelling, with many fast AMD CPUs, GPGPUs and high-memory nodes linked by a fast internal network.",
+ "url": "https://www.surf.nl/en/services/compute/snellius-the-national-supercomputer",
+ "assessedOn": "2026-12-14",
+ "activities": [],
+ "frameworks": {}
+}

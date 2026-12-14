@@ -1,0 +1,9 @@
+{
+ "_readme": "A principles alignment for the SPII 1B tool, started from the service's description in the SURF EOSC Node catalogue.",
+ "name": "SURF Data Repository",
+ "description": "Have you completed your research and want to make the data available to others? SURF Data Repository offers long-term storage of large datasets.",
+ "url": "https://www.surf.nl/en/services/publishing/surf-data-repository",
+ "assessedOn": "2026-12-14",
+ "activities": [],
+ "frameworks": {}
+}

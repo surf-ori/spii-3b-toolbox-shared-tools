@@ -1,0 +1,9 @@
+{
+ "_readme": "A principles alignment for the SPII 1B tool, started from the service's description in the SURF EOSC Node catalogue.",
+ "name": "SURF Research Cloud",
+ "description": "SURF Research Cloud is a portal where you easily build a virtual research environment. You can use preconfigured workspaces and datasets or add them yourself. Institutions, research communities and suppliers can contribute to Research Cloud's functionality and catalogue by integrating their computing and data services.",
+ "url": "https://eosc.nl/",
+ "assessedOn": "2026-12-14",
+ "activities": [],
+ "frameworks": {}
+}
