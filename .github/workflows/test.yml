@@ -30,3 +30,5 @@ jobs:
         run: node test/test-xss.mjs
       - name: Checks in the browser are kept and shown in the table
         run: node test/test-browser-checks.mjs
+      - name: The assessment form (fill in from the check, your own answers kept, saved as you go)
+        run: node test/test-form.mjs

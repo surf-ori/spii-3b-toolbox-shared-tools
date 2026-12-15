@@ -24,15 +24,22 @@ SOURCE = GUIDELINES + "draft.md"
 # What tools/assess.py (with spii_check) decides from an address or a service description.
 AUTO = {"A1", "G1.1", "G1.2", "G1.3", "G1.4", "G1.5", "G1.7", "G1.8", "G2.1", "G2.2", "G2.3", "G2.4", "G2.5", "G2.6",
         "G3.1", "G3.2", "G4.1", "G4.2", "G4.3", "G4.4", "G4.5"}
-SECTIONS = [  # (title, guideline ids by prefix, anchor in the guidelines)
-    ("Part B · Findable", ("F1", "F2", "F3"), "3-findable"),
-    ("Part B · Accessible", ("A1",), "4-accessible"),
-    ("Part B · Interoperable and reusable", ("IR1", "IR2", "IR3", "IR4"), "5-interoperable-and-reusable"),
-    ("G1 · Decentralised tool discovery", ("G1.",), "g1-decentralised-tool-discovery"),
-    ("G2 · Tool and service description", ("G2.",), "g2-tool-and-service-description"),
-    ("G3 · Open data contracts", ("G3.",), "g3-open-data-contracts"),
-    ("G4 · Agent access (AI readiness)", ("G4.",), "g4-agent-access-ai-readiness"),
+SECTIONS = [  # (title, guideline ids by prefix, anchor in the guidelines, part)
+    ("Part B · Findable", ("F1", "F2", "F3"), "3-findable", "B"),
+    ("Part B · Accessible", ("A1",), "4-accessible", "B"),
+    ("Part B · Interoperable and reusable", ("IR1", "IR2", "IR3", "IR4"), "5-interoperable-and-reusable", "B"),
+    ("G1 · Decentralised tool discovery", ("G1.",), "g1-decentralised-tool-discovery", "C"),
+    ("G2 · Tool and service description", ("G2.",), "g2-tool-and-service-description", "C"),
+    ("G3 · Open data contracts", ("G3.",), "g3-open-data-contracts", "C"),
+    ("G4 · Agent access (AI readiness)", ("G4.",), "g4-agent-access-ai-readiness", "C"),
 ]
+# Part B is about the research objects, Part C about the service (guidelines, section 2), with their GORC elements
+PARTS = {
+    "B": {"title": "Part B · Research objects", "about": "The FAIR metadata of the research objects the service holds (publications, data, software).",
+          "gorc": {"primary": ["research-objects", "interoperability", "standards"], "secondary": []}},
+    "C": {"title": "Part C · The service", "about": "How the service is found, described, connected to other tools and used by agents.",
+          "gorc": {"primary": ["services", "interoperability", "standards"], "secondary": ["ict"]}},
+}
 
 
 def plain(md: str) -> str:
@@ -56,7 +63,7 @@ def part_b(md: str) -> list[dict]:
         intro = plain(body.split("\n- ", 1)[0])
         req = "; ".join(plain(i) for i in items if re.match(r"\*\*(Critical|Important|Useful|Recommended)", i))
         out.append({"gid": gid, "title": title, "levels": list(dict.fromkeys(levels)), "text": (intro + " " + req).strip(),
-                    "check": field("Check"), "effort": field("Effort"), "anchor": slug(f"{gid}. {title}")})
+                    "check": field("Check"), "effort": field("Effort"), "todo": field("What to do"), "anchor": slug(f"{gid}. {title}")})
     return out
 
 
@@ -65,11 +72,13 @@ def part_c(md: str) -> list[dict]:
     body = md[md.index("# Part C"):]
     for m in re.finditer(r"^- \*\*(G[1-4]\.[1-9]) (.+?) \((critical|important|useful)\)\.\*\* (.*?)(?=^- \*\*G|^\S|\Z)", body, re.S | re.M):
         gid, title, level, rest = m[1], m[2], m[3], m[4]
-        text = plain(re.split(r"\*Check:\*|\*Effort:\*", rest)[0])
+        rest = re.sub(r"<details>.*?</details>", "", rest, flags=re.S)  # an example (G3.2) is not part of the text
+        text = plain(re.sub(r"\n\s*\|.*\|", "", re.split(r"\*What to do:\*|\*Check:\*|\*Effort:\*", rest)[0]))
+        todo = re.search(r"\*What to do:\*(.*?)(?:\*Check:\*|\*Effort:\*|\n\s*\n|$)", rest, re.S)
         check = re.search(r"\*Check:\*(.*?)(?:\*Effort:\*|$)", rest, re.S)
         effort = re.search(r"\*Effort:\*(.*?)(?:\n\s*\n|$)", rest, re.S)
         out.append({"gid": gid, "title": title, "levels": [level], "text": text, "check": plain(check[1]) if check else "",
-                    "effort": plain(effort[1]) if effort else "", "anchor": gid.lower().replace(".", "-")})
+                    "effort": plain(effort[1]) if effort else "", "todo": plain(todo[1]) if todo else "", "anchor": gid.lower().replace(".", "-")})
     return out
 
 
@@ -86,7 +95,9 @@ def principle(r: dict) -> dict:
             "progress": f"Found, but not (yet) valid or complete. Check: {check}",
             "non-compliant": "Not found.",
         },
-        "improvementAction": f"Follow {r['gid']} of the SPII Interoperability Guidelines; easiest route: {r['effort'] or 'see the guidelines'}.",
+        # What to do: the concrete steps from the guidelines, and the easiest route
+        "improvementAction": (r["todo"][:1].upper() + r["todo"][1:] if r["todo"] else f"Follow {r['gid']} of the SPII Interoperability Guidelines.")
+                             + (f" Easiest route: {r['effort']}" if r["effort"] else ""),
         "guideline": r["gid"], "levels": r["levels"], "effort": r["effort"], "check": r["check"], "automatic": auto,
         "sourceUrl": GUIDELINES + "#" + r["anchor"],
     }
@@ -97,9 +108,9 @@ def main(args):
     version = re.search(r"Draft (\d+\.\d+)", md)[1]
     recs = part_b(md) + part_c(md)
     sections = []
-    for title, prefixes, anchor in SECTIONS:
+    for title, prefixes, anchor, part in SECTIONS:
         ps = [principle(r) for r in recs if r["gid"].startswith(prefixes) and (len(prefixes[0]) > 2 or r["gid"] in prefixes)]
-        sections.append({"section": title, "sourceUrl": GUIDELINES + "#" + anchor, "principles": ps})
+        sections.append({"section": title, "part": part, "sourceUrl": GUIDELINES + "#" + anchor, "principles": ps})
     n = sum(len(s["principles"]) for s in sections)
     fw = {
         "id": "spii-interop",
@@ -115,6 +126,7 @@ def main(args):
                      'of the <a href="https://surf-ori.github.io/spii-3b-toolbox-shared-tools/">Interoperability Assessment Tool (3B)</a>. '
                      'Compliant means found and valid, making progress means found but not valid, not compliant means not found.</p>',
         "draft": True,
+        "parts": PARTS,
         "sections": sections,
     }
     out = ROOT / "data" / "frameworks" / f"spii-interop-v{version}.json"

@@ -74,6 +74,15 @@
   .rec .t{font-weight:600;} .rec .lvl{font-size:12px; color:var(--text-muted); margin-left:6px;}
   .rec .obs{font-size:13px; color:var(--text-muted); overflow-wrap:anywhere; margin-top:2px;}
   @media (max-width:560px){ .rec{grid-template-columns:1fr; gap:2px;} }
+  .answer{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin-top:6px; font-size:13px;}
+  .answer select{font:inherit; padding:3px 6px; border:1px solid var(--border); border-radius:6px; background:var(--surface, #fff); color:var(--text);}
+  .answer textarea{font:inherit; flex:1 1 240px; min-height:30px; padding:4px 6px; border:1px solid var(--border); border-radius:6px; background:var(--surface, #fff); color:var(--text); resize:vertical;}
+  .answer .by{font-size:12px; color:var(--text-muted);}
+  .todo{margin-top:4px; font-size:13px;} .todo summary{cursor:pointer; font-weight:600;} .todo p{margin:4px 0 0;}
+  .part{display:grid; grid-template-columns:150px minmax(0,1fr); gap:14px; align-items:center; margin-top:26px; padding-top:10px; border-top:2px solid var(--border);}
+  .part h3{margin:0 0 4px;} .part p{margin:0;}
+  @media (max-width:560px){ .part{grid-template-columns:90px minmax(0,1fr);} }
+  .progress{font-size:13px; color:var(--text-muted); margin-top:4px;}
   .note{font-size:13px; padding:10px 12px; border-radius:8px; background:var(--bg); border:1px solid var(--border); margin:12px 0;}
   footer{margin-top:56px; font-size:13px; color:var(--text-muted); border-top:1px solid var(--border); padding-top:20px;}
   .err{color:var(--bad);}
@@ -89,7 +98,7 @@
 
   <div class="flow" aria-label="How the tools flow into each other">
     <div><h3><b class="n">1</b>Describe</h3><p>A service is described once, in the <a href="https://surf-ori.github.io/eosc-services-catalog/">service catalogue</a>, as an EOSC service bundle with its place on the research landscape.</p></div>
-    <div><h3><b class="n">2</b>Assess</h3><p>From that description, <b>3B</b> checks interoperability automatically. What cannot be seen from outside is for a person to assess. The principles are assessed in the <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">1B alignment tool</a>.</p></div>
+    <div><h3><b class="n">2</b>Assess</h3><p>From that description, <b>3B</b> checks interoperability automatically. Each recommendation has an answer: <b>Run the checks and fill in the answers</b> fills in what can be checked, and you answer the rest, with the steps under <i>What to do</i>. The principles are assessed in the <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">1B alignment tool</a>.</p></div>
     <div><h3><b class="n">3</b>Feed back</h3><p>The reports go back to the catalogue: each service shows its assessment there, with links to 3B and 1B.</p></div>
   </div>
 
@@ -111,6 +120,8 @@
   <p>For each service, <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/assess.py"><code>tools/assess.py</code></a> takes its description from the catalogue and its address. The address is <code>catalogue.checkAddress</code> if the service file gives one, else the origin of <code>catalogue.launchUrl</code>, else the web page.</p>
   <p>It then runs the checks (<a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/tree/main/spii_check"><code>spii_check</code></a>), which follow the steps of <a href="https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#9-checking-it-automatically">section 9 of the guidelines</a>. G2.1–G2.5 come from the description in the catalogue itself. A workflow runs this every week and on request.</p>
   <p>The recommendations and their levels come from the guidelines as a framework file (<a href="data/frameworks/spii-interop-v0.3.json">spii-interop v0.3</a>, generated from the guidelines by <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/build_framework.py"><code>build_framework.py</code></a>). The interoperability assessment stays here, in 3B; the principles are assessed in 1B.</p>
+  <h3>The assessment form</h3>
+  <p>Open a service (or check an address) and each of the 36 recommendations has an answer: compliant, making progress, not compliant or not applicable, with a note. <b>Run the checks and fill in the answers</b> runs the checks in your browser and fills in every recommendation it could check (found and valid: compliant; found, not valid: making progress; not found: not compliant). <b>Fill in the answers from this report</b> does the same from the report on screen. Your own answers are never overwritten: change a filled-in answer and it is yours. <i>What to do</i> under each recommendation gives the concrete steps from the guidelines. The answers are saved in this browser as you go, per service, and go into the joint summary (Export the summary: Word, PDF, Markdown or JSON), which every SPII tool can import again.</p>
   <h3>Check another address</h3>
   <p>Open an issue with the form <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues/new?template=check-request.yml">Check an address</a>. The workflow checks the address, adds the report here and replies on the issue with the link.</p>
 
@@ -129,7 +140,7 @@
   function href(u) { try { var x = new URL(u, location.href); return /^(https?|blob):$/.test(x.protocol) ? esc(x.href) : "#"; } catch (e) { return "#"; } }
   function get(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status + " for " + u); return r.json(); }); }
 
-  Promise.all([get("reports/index.json"), get("data/frameworks/spii-interop-v0.3.json")]).then(function (x) {
+  Promise.all([get("reports/index.json"), get("data/frameworks/spii-interop-v0.4.json")]).then(function (x) {
     IDX = x[0]; FW = x[1];
     FW.sections.forEach(function (s) { s.principles.forEach(function (p) { if (p.automatic) AUTO.push(p.guideline); }); });
     rows(); route();
@@ -202,6 +213,66 @@
     Object.keys(r.guidelinesResults).forEach(function (g) { v[g] = (r.guidelinesResults[g] || {}).verdict; });
     return { slug: m.slug, name: r.name, address: r.address, verdicts: v, summary: r.summary || {}, score: r.score || {}, checkedOn: r.checkedOn, mine: true };
   }
+  // ---------- the assessment form: a person's answer per recommendation, kept in this browser per service ----------
+  // { [service id]: { name, updated, answers: { "G1.1": { level, note, by: "person"|"check", title } } } }
+  var ANS_KEY = "spii-3b.answers.v1", LEVELS = [["compliant", "Compliant"], ["progress", "Making progress"], ["non-compliant", "Not compliant"], ["na", "Not applicable"]];
+  var FROM = { "valid": "compliant", "invalid": "progress", "not-found": "non-compliant", "not-applicable": "na" }; // a check's verdict as an answer
+  var GID = /^[A-Z]{1,3}\d+(\.\d+)?$/;
+  function allAns() { try { var o = JSON.parse(localStorage.getItem(ANS_KEY)); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
+  function cleanAns(a) {
+    var out = {}; if (!a || typeof a !== "object" || Array.isArray(a)) return out;
+    Object.keys(a).forEach(function (g) {
+      var x = a[g]; if (!GID.test(g) || !x || typeof x !== "object") return;
+      var lv = LEVELS.some(function (l) { return l[0] === x.level; }) ? x.level : "", note = typeof x.note === "string" ? x.note.slice(0, 2000) : "";
+      if (lv || note) out[g] = { level: lv, note: note, by: x.by === "check" ? "check" : "person", title: typeof x.title === "string" ? x.title.slice(0, 200) : "" };
+    });
+    return out;
+  }
+  function answersFor(sid) { var e = allAns()[sid]; return cleanAns(e && e.answers); }
+  function saveAnswers(sid, name, answers) {
+    var all = allAns(); all[sid] = { name: String(name || "").slice(0, 200), updated: new Date().toISOString().slice(0, 10), answers: answers };
+    try { localStorage.setItem(ANS_KEY, JSON.stringify(all)); } catch (e) {}
+    if (X) X.dossier.writePart(sid, "interoperability", { answers: answers }); // for the joint summary, in every SPII tool
+  }
+  // answers given in 1B before the guidelines moved here (1B's framework spii-interop, in the joint summary): taken over where empty
+  function legacy1b(sid, ans) {
+    var n = 0;
+    try {
+      var f = ((((JSON.parse(localStorage.getItem("spii-dossier.parts.v1")) || {})[sid] || {}).principles || {}).report || {}).frameworks || {};
+      Object.keys(f).filter(function (k) { return /^spii-interop/.test(k); }).forEach(function (k) {
+        Object.keys(f[k] || {}).forEach(function (pid) {
+          var m = /^spii-([a-z]+)(\d+)(?:-(\d+))?$/.exec(pid), x = f[k][pid] || {}; if (!m) return;
+          var g = m[1].toUpperCase() + m[2] + (m[3] ? "." + m[3] : "");
+          if (ans[g] || /^Checked (automatically|in the browser) by SPII 3B\./.test(String(x.notes || ""))) return;
+          var one = {}; one[g] = { level: x.status, note: x.notes, by: "person", title: titleOf(g) };
+          var c = cleanAns(one)[g]; if (c) { ans[g] = c; n++; }
+        });
+      });
+    } catch (e) {}
+    return n;
+  }
+  function titleOf(g) { var t = ""; FW.sections.forEach(function (s) { s.principles.forEach(function (p) { if (p.guideline === g) t = p.title.replace(/^[^:]+: /, "").replace(/ \([^)]*\)$/, ""); }); }); return t; }
+  // fill in the answers from a report: what the check found, never over a person's own answer
+  function fillFrom(sid, name, r) {
+    var ans = answersFor(sid), filled = 0, kept = 0, open = 0, on = String(r.checkedOn || "").slice(0, 10);
+    Object.keys(r.guidelinesResults || {}).forEach(function (g) {
+      var res = r.guidelinesResults[g] || {}, lv = FROM[res.verdict];
+      if (!GID.test(g)) return;
+      if (!lv) { open++; return; } // not checked: left for a person
+      if (ans[g] && ans[g].by === "person" && ans[g].level) { kept++; return; }
+      var seen = (res.checks || []).map(function (c) { return String(c.observed || ""); }).filter(Boolean).join("; ").slice(0, 300);
+      ans[g] = { level: lv, note: "Checked automatically by SPII 3B." + (r.inBrowser ? " In the browser" : " Weekly check") + (on ? " on " + on : "") + (seen ? ": " + seen : "."), by: "check", title: titleOf(g) };
+      filled++;
+    });
+    saveAnswers(sid, name, ans);
+    return { filled: filled, kept: kept, open: open };
+  }
+  function fillShown(box) {
+    var st = box._state; if (!st) return;
+    var n = fillFrom(st.sid, st.r.name, st.r);
+    show(box, st.s, st.r);
+    toast(n.filled + " answers filled in from the check" + (n.kept ? "; " + n.kept + " of your own answers kept" : "") + (n.open ? "; " + n.open + " could not be checked here: answer them yourself" : "") + ".");
+  }
   var blob = function (o) { return URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: "application/json" })); };
   function showMine(m, box, fresh) {
     var r = m.report, slug = /^[a-z0-9-]{1,80}$/.test(m.serviceSlug || "") ? m.serviceSlug : "";
@@ -215,15 +286,20 @@
   }
 
   if (X) X.dossier.applier("interoperability", function (part, sid) {
-    var r = part && part.report;
-    if (!r || typeof r !== "object" || !r.guidelinesResults || !/^https?:\/\//i.test(r.address || "")) return false;
+    var r = part && part.report, given = cleanAns(part && part.answers), gk = Object.keys(given);
+    if (gk.length) { // a person's answers from the summary: added where this browser has none for that recommendation
+      var ans = answersFor(sid), added = 0;
+      gk.forEach(function (g) { if (!(ans[g] && ans[g].by === "person" && (ans[g].level || ans[g].note))) { ans[g] = given[g]; added++; } });
+      if (added) saveAnswers(sid, (r && r.name) || "", ans);
+    }
+    if (!r || typeof r !== "object" || !r.guidelinesResults || !/^https?:\/\//i.test(r.address || "")) return gk.length > 0;
     var entry = { slug: mineSlug(r.address, /^address:/.test(sid) ? "" : sid), serviceId: /^address:/.test(sid) ? "" : sid, serviceSlug: "", description: "", report: r };
     keepMine([entry].concat(mine().filter(function (x) { return x.slug !== entry.slug; })));
     if (IDX) rows();
     return true;
   });
 
-  async function live(address, slug) {
+  async function live(address, slug, fill) {
     var box = document.getElementById("detail");
     box.hidden = false; box.innerHTML = '<p class="muted">Checking ' + esc(address) + ' in your browser… (this takes some seconds)</p>';
     box.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -240,6 +316,7 @@
       history.replaceState(null, "", location.pathname + (kept ? "#" + entry.slug : "#check"));
       rows();
       showMine(entry, box, true);
+      if (fill) fillShown(box);
       if (js) JOURNEY.mark("check");
     } catch (e) { box.innerHTML = '<p class="err">The check stopped (' + esc(e.message) + ').</p>'; }
   }
@@ -253,8 +330,25 @@
     if (ex && X) { var sm = document.getElementById("detail")._summary; X.exportMenu(ex, sm.service, sm.given, toast); return; }
     var d = e.target.closest("[data-drop]");
     if (d) { var gone = d.getAttribute("data-drop"); keepMine(mine().filter(function (x) { return x.slug !== gone; })); history.replaceState(null, "", location.pathname); document.getElementById("detail").hidden = true; rows(); return; }
+    var f = e.target.closest("[data-fill]"); if (f) { fillShown(document.getElementById("detail")); return; }
+    var rf = e.target.closest("[data-run-fill]"); if (rf) { var w = rf.getAttribute("data-run-fill").split("|"); live(w[0], w[1] || null, true); return; }
     var b = e.target.closest("[data-live]"); if (!b) return; var v = b.getAttribute("data-live").split("|"); live(v[0], v[1] || null);
   });
+  // a person's answer or note: saved at once, and it is theirs from then on (the fill-in never overwrites it)
+  document.getElementById("detail").addEventListener("change", function (e) {
+    var el = e.target.closest("[data-ans],[data-note]"), box = document.getElementById("detail"), st = box._state; if (!el || !st) return;
+    var g = el.getAttribute("data-ans") || el.getAttribute("data-note"); if (!GID.test(g)) return;
+    var ans = answersFor(st.sid), rec = el.closest(".rec");
+    var level = rec.querySelector("[data-ans]").value, note = rec.querySelector("[data-note]").value.trim();
+    if (!level && !note) delete ans[g]; else ans[g] = { level: level, note: note, by: "person", title: titleOf(g) };
+    saveAnswers(st.sid, st.r.name, ans);
+    var by = rec.querySelector(".by"); if (by) by.textContent = level || note ? "your answer" : "";
+    var pr = box.querySelector(".progress"); if (pr) pr.textContent = progress(ans);
+  });
+  function progress(ans) {
+    var all = count(), done = Object.keys(ans).filter(function (g) { return ans[g].level; }), byCheck = done.filter(function (g) { return ans[g].by === "check"; }).length;
+    return "Answered " + done.length + " of " + all + " · " + byCheck + " filled in from the check, " + (done.length - byCheck) + " by you · saved in this browser as you go";
+  }
 
   function route() {
     var m = /^#check=([^&]*)(?:&service=([A-Za-z0-9._-]+))?$/.exec(location.hash);
@@ -287,7 +381,10 @@
     // for "Export the summary": the service (its catalogue id, else one made from the address) and this report
     var sid = typeof s.serviceId === "string" && /^[A-Za-z0-9][A-Za-z0-9:._-]{0,120}$/.test(s.serviceId) ? s.serviceId : "";
     if (!sid) { try { sid = "address:" + new URL(r.address).hostname.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 80); } catch (e) { sid = "address:unknown"; } }
-    box._summary = { service: { id: sid, name: r.name, address: r.address }, given: { interoperability: { source: r.inBrowser ? "browser" : "weekly", report: r } } };
+    var ans = answersFor(sid);
+    if (legacy1b(sid, ans)) saveAnswers(sid, r.name, ans);
+    box._state = { s: s, r: r, sid: sid };
+    box._summary = { service: { id: sid, name: r.name, address: r.address }, given: { interoperability: { source: r.inBrowser ? "browser" : "weekly", report: r, answers: ans } } };
     var sc = r.score, res = r.guidelinesResults;
     var h = '<div class="d-head"><div><span class="kicker">Assessment</span><h2>' + esc(r.name) + '</h2>' +
       '<div class="small muted">Checked ' + (r.inBrowser ? (s.fresh ? "in your browser just now" : "in this browser on " + esc(String(r.checkedOn || "").slice(0, 10))) : "on " + esc(String(r.checkedOn || "").slice(0, 10))) + ' at <a href="' + href(r.address) + '">' + esc(r.address) + '</a> (' + esc(r.addressSource) + ') against the guidelines, ' + esc(r.guidelinesVersion) + '.</div></div>' +
@@ -295,7 +392,10 @@
     if (r.inBrowser && r.summary["not-checked"]) h += '<div class="note"><b>' + num(r.summary["not-checked"]) + ' recommendation(s) not checked in the browser:</b> this page was not allowed to read the files (the site sends no CORS header, G1.8) or could not reach them. That says nothing about whether they exist. <a href="' + href(fullCheck(r.address)) + '">Ask for the full check</a>.</div>';
     else if (r.reachable === false) h += '<div class="note"><b>The site refused the automatic checker</b> (HTTP ' + esc(r.homeStatus) + '), so what could not be fetched is marked “not checked”, not “not found”. The results from the description in the catalogue (G2) still count. 3B does not try to get around such a refusal; ask the provider to allow the checker, or to give <code>catalogue.checkAddress</code> for the tool itself.</div>';
     if (r.addressSource === "service.webpage") h += '<div class="note">The address checked is the service\'s web page, and the well-known addresses are looked up relative to it. If the tool itself runs elsewhere, give its own address as <code>catalogue.checkAddress</code> in the <a href="https://github.com/surf-ori/eosc-services-catalog/tree/main/services">service file</a> of the catalogue, and the next check uses it.</div>';
+    h += '<div class="progress">' + esc(progress(ans)) + '</div>';
     h += '<div class="actions">' +
+      (s.live ? '<button type="button" class="btn btn-primary" data-run-fill="' + esc(s.live) + '">Run the checks and fill in the answers</button>' : "") +
+      '<button type="button" class="btn" data-fill>Fill in the answers from this report</button>' +
       (s.live ? '<button type="button" class="btn" data-live="' + esc(s.live) + '">' + (r.inBrowser ? "Check again" : "Check again in your browser") + '</button>' : "") +
       (s.principles ? '<a class="btn" href="' + href(s.principles) + '">Start a principles alignment (1B)</a>' : "") +
       (s.catalogue ? '<a class="btn" href="' + href(s.catalogue) + '">See it in the catalogue</a>' : "") +
@@ -304,19 +404,32 @@
       (X ? '<button type="button" class="btn" data-export-summary>Export the summary</button>' : "") +
       (s.mine ? '<button type="button" class="btn" data-drop="' + esc(s.mine) + '">Remove from this browser</button>' : "") + '</div>' +
       (s.mine ? '<p class="small muted">This check is kept in this browser only, in the table above. The weekly check of the catalogue does not change it.</p>' : "");
+    var lastPart = "";
     FW.sections.forEach(function (sec) {
-      var ps = sec.principles;
+      var ps = sec.principles, part = FW.parts && FW.parts[sec.part];
+      if (part && sec.part !== lastPart) {
+        lastPart = sec.part;
+        var tiles = window.SPII && SPII.gorcHoneycomb ? SPII.gorcHoneycomb({ lit: part.gorc.primary, half: part.gorc.secondary, credit: false, label: part.title + ": GORC elements " + part.gorc.primary.concat(part.gorc.secondary).join(", ") }) : "";
+        h += '<div class="part">' + (tiles ? '<div>' + tiles + '</div>' : '<div></div>') + '<div><h3>' + esc(part.title) + '</h3><p class="small muted">' + esc(part.about) + '</p></div></div>';
+      }
       var n = ps.filter(function (p) { return res[p.guideline] && res[p.guideline].verdict === "valid"; }).length, auto = ps.filter(function (p) { return res[p.guideline]; }).length;
       h += '<div class="sec"><h3><a href="' + href(sec.sourceUrl) + '">' + esc(sec.section) + '</a><span class="small muted">' + (auto ? n + " of " + auto + " valid" : "for a person") + '</span></h3>';
       ps.forEach(function (p) {
         var g = res[p.guideline], k = g ? kind(g.verdict) : "manual";
         h += '<div class="rec"><div><span class="badge v-' + k + '">' + esc(VERDICT[k]) + '</span></div><div><a class="t" href="' + href(p.sourceUrl) + '">' + esc(p.guideline + " " + p.title.replace(/^[^:]+: /, "").replace(/ \([^)]*\)$/, "")) + '</a><span class="lvl">' + esc(p.levels.join(", ")) + (p.effort ? " · effort " + esc(p.effort.replace(/\.$/, "")) : "") + '</span>' +
           (g ? g.checks.map(function (c) { return '<div class="obs">' + (c.guideline.indexOf(" ") > 0 ? "<b>" + esc(c.guideline.split(" ").slice(1).join(" ")) + "</b>: " + esc(VERDICT[kind(c.verdict)]) + ". " : "") + esc(c.observed) + (c.warnings && c.warnings.length ? " · " + esc(c.warnings.join("; ")) : "") + "</div>"; }).join("")
-             : '<div class="obs">Cannot be seen from outside: for a person to assess.</div>') + '</div></div>';
+             : '<div class="obs">Cannot be seen from outside: for a person to assess.</div>') + form(p, ans[p.guideline]) + '</div></div>';
       });
       h += "</div>";
     });
     box.innerHTML = h;
+  }
+  function form(p, a) {
+    a = a || {}; var g = p.guideline;
+    return '<div class="answer"><label>Answer <select data-ans="' + esc(g) + '"><option value="">–</option>' + LEVELS.map(function (l) { return '<option value="' + l[0] + '"' + (a.level === l[0] ? " selected" : "") + ">" + esc(l[1]) + "</option>"; }).join("") + '</select></label>' +
+      '<textarea data-note="' + esc(g) + '" rows="1" aria-label="Notes or evidence for ' + esc(g) + '" placeholder="Notes or evidence">' + esc(a.note || "") + '</textarea>' +
+      '<span class="by">' + (a.level || a.note ? (a.by === "check" ? "filled in from the check" : "your answer") : "") + '</span></div>' +
+      (p.improvementAction ? '<details class="todo"><summary>What to do</summary><p>' + esc(p.improvementAction) + '</p></details>' : "");
   }
 })();
 </script>
