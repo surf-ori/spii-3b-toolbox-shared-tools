@@ -49,7 +49,7 @@ check("the count above the table says so", /1 checked in this browser/.test(awai
 await page.reload({ waitUntil: "networkidle" });
 await page.waitForFunction(() => /Checked in this browser on/.test(document.querySelector("#detail").textContent), null, { timeout: 10000 }).catch(() => {});
 check("after a reload: still in the table, and opened again from its address", (await mineRows().count()) === 1 && /Checked in this browser on \d{4}-\d{2}-\d{2}/.test(await page.locator("#detail").innerText()));
-check("opened again: the 1B link, the downloads and Remove are there", (await page.locator('#detail a[href*="spii-1b-principles-alignment-tool"]').count()) === 1 && (await page.locator("#detail a[download]").count()) === 2 && (await page.locator("#detail [data-drop]").count()) === 1);
+check("opened again: the download and Remove are there, and no link that sends the guidelines to 1B", (await page.locator('#detail a[href*="spii-1b-principles-alignment-tool"]').count()) === 0 && (await page.locator("#detail a[download]").count()) === 1 && (await page.locator("#detail [data-drop]").count()) === 1);
 
 await runCheck();
 check("checked again: still one row (the latest per address)", (await mineRows().count()) === 1);

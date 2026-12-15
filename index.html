@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interoperability Assessment Tool</title>
-<meta name="description" content="SPII 3B, proof of concept: checks the services of the SURF EOSC Node catalogue against the SPII Interoperability Guidelines, from their description and their address, and hands the result to the SPII 1B alignment tool.">
+<meta name="description" content="SPII 3B, proof of concept: checks the services of the SURF EOSC Node catalogue against the SPII Interoperability Guidelines, from their description and their address. What cannot be checked from outside is for a person to assess.">
 <link rel="icon" type="image/svg+xml" href="https://surf-ori.github.io/spii-design-system/assets/favicon.svg">
 <link rel="stylesheet" href="https://surf-ori.github.io/spii-design-system/spii.css">
 <script src="https://surf-ori.github.io/spii-design-system/spii-nav.js"></script>
@@ -89,7 +89,7 @@
 
   <div class="flow" aria-label="How the tools flow into each other">
     <div><h3><b class="n">1</b>Describe</h3><p>A service is described once, in the <a href="https://surf-ori.github.io/eosc-services-catalog/">service catalogue</a>, as an EOSC service bundle with its place on the research landscape.</p></div>
-    <div><h3><b class="n">2</b>Assess</h3><p>From that description, <b>3B</b> checks interoperability automatically. The <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">1B alignment tool</a> takes over for the principles and for what a person has to judge.</p></div>
+    <div><h3><b class="n">2</b>Assess</h3><p>From that description, <b>3B</b> checks interoperability automatically. What cannot be seen from outside is for a person to assess. The principles are assessed in the <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">1B alignment tool</a>.</p></div>
     <div><h3><b class="n">3</b>Feed back</h3><p>The reports go back to the catalogue: each service shows its assessment there, with links to 3B and 1B.</p></div>
   </div>
 
@@ -110,7 +110,7 @@
   <h2 id="how">How it works</h2>
   <p>For each service, <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/assess.py"><code>tools/assess.py</code></a> takes its description from the catalogue and its address. The address is <code>catalogue.checkAddress</code> if the service file gives one, else the origin of <code>catalogue.launchUrl</code>, else the web page.</p>
   <p>It then runs the checks (<a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/tree/main/spii_check"><code>spii_check</code></a>), which follow the steps of <a href="https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#9-checking-it-automatically">section 9 of the guidelines</a>. G2.1–G2.5 come from the description in the catalogue itself. A workflow runs this every week and on request.</p>
-  <p>Each report is also written in the report format of the <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">1B alignment tool</a>, with the guidelines as a framework (<a href="data/frameworks/spii-interop-v0.3.json">spii-interop v0.3</a>, generated from the guidelines by <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/build_framework.py"><code>build_framework.py</code></a>). There a person sees every recommendation and assesses those that cannot be checked from outside.</p>
+  <p>The recommendations and their levels come from the guidelines as a framework file (<a href="data/frameworks/spii-interop-v0.3.json">spii-interop v0.3</a>, generated from the guidelines by <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/build_framework.py"><code>build_framework.py</code></a>). The interoperability assessment stays here, in 3B; the principles are assessed in 1B.</p>
   <h3>Check another address</h3>
   <p>Open an issue with the form <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues/new?template=check-request.yml">Check an address</a>. The workflow checks the address, adds the report here and replies on the issue with the link.</p>
 
@@ -161,7 +161,7 @@
   window.addEventListener("hashchange", route);
 
   // ---------- the check in the browser ----------
-  var CAT = "https://surf-ori.github.io/eosc-services-catalog/", TOOL1B = "https://surf-ori.github.io/spii-1b-principles-alignment-tool/";
+  var CAT = "https://surf-ori.github.io/eosc-services-catalog/";
   function fullCheck(a) { return "https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues/new?template=check-request.yml&title=" + encodeURIComponent("Check: " + a) + "&address=" + encodeURIComponent(a); }
   var catalogue = null;
   function published(slug) {
@@ -207,15 +207,11 @@
     var r = m.report, slug = /^[a-z0-9-]{1,80}$/.test(m.serviceSlug || "") ? m.serviceSlug : "";
     var host = ""; try { host = new URL(r.address).hostname.replace(/[^a-z0-9]+/gi, "-"); } catch (e) {}
     var file = (slug || "address-" + host) + "-" + String(r.checkedOn || "").slice(0, 10) + ".json";
-    var oneB = SPIICheck.to1b(r, FW, typeof m.description === "string" ? m.description : "");
-    // the service's catalogue id: 1B finds the same infrastructure again and only fills what is still empty
-    if (typeof m.serviceId === "string" && /^[A-Za-z0-9][A-Za-z0-9:._-]{0,120}$/.test(m.serviceId)) oneB.serviceId = m.serviceId;
-    // after # (never sent to the server), so the whole report fits: 1B reads #framework= and #report=
-    var link1b = TOOL1B + "#framework=" + encodeURIComponent(location.href.split(/[?#]/)[0].replace(/[^/]*$/, "") + "data/frameworks/spii-interop-v" + FW.version + ".json") +
-      "&report=" + encodeURIComponent("data:application/json," + JSON.stringify(oneB).replace(/%/g, "%25").replace(/#/g, "%23"));
-    show(box, { report: blob(r), download: file, download1b: blob(oneB), alignmentTool: link1b, live: r.address + (slug ? "|" + slug : ""),
-                catalogue: slug ? CAT + "#" + slug : null, mine: m.slug, fresh: !!fresh, serviceId: oneB.serviceId || "" }, r);
-    if (JOURNEY && oneB.serviceId && JOURNEY.get() && JOURNEY.get().service.id === oneB.serviceId) JOURNEY.mark("check");
+    // the service's catalogue id, for the journey and the joint summary
+    var sid = typeof m.serviceId === "string" && /^[A-Za-z0-9][A-Za-z0-9:._-]{0,120}$/.test(m.serviceId) ? m.serviceId : "";
+    show(box, { report: blob(r), download: file, live: r.address + (slug ? "|" + slug : ""),
+                catalogue: slug ? CAT + "#" + slug : null, mine: m.slug, fresh: !!fresh, serviceId: sid }, r);
+    if (JOURNEY && sid && JOURNEY.get() && JOURNEY.get().service.id === sid) JOURNEY.mark("check");
   }
 
   if (X) X.dossier.applier("interoperability", function (part, sid) {
@@ -300,13 +296,11 @@
     else if (r.reachable === false) h += '<div class="note"><b>The site refused the automatic checker</b> (HTTP ' + esc(r.homeStatus) + '), so what could not be fetched is marked “not checked”, not “not found”. The results from the description in the catalogue (G2) still count. 3B does not try to get around such a refusal; ask the provider to allow the checker, or to give <code>catalogue.checkAddress</code> for the tool itself.</div>';
     if (r.addressSource === "service.webpage") h += '<div class="note">The address checked is the service\'s web page, and the well-known addresses are looked up relative to it. If the tool itself runs elsewhere, give its own address as <code>catalogue.checkAddress</code> in the <a href="https://github.com/surf-ori/eosc-services-catalog/tree/main/services">service file</a> of the catalogue, and the next check uses it.</div>';
     h += '<div class="actions">' +
-      (s.alignmentTool ? '<a class="btn btn-primary" href="' + href(s.alignmentTool) + '">Open in the 1B alignment tool</a>' : "") +
       (s.live ? '<button type="button" class="btn" data-live="' + esc(s.live) + '">' + (r.inBrowser ? "Check again" : "Check again in your browser") + '</button>' : "") +
       (s.principles ? '<a class="btn" href="' + href(s.principles) + '">Start a principles alignment (1B)</a>' : "") +
       (s.catalogue ? '<a class="btn" href="' + href(s.catalogue) + '">See it in the catalogue</a>' : "") +
       (r.descriptionUrl ? '<a class="btn" href="' + href(r.descriptionUrl) + '">Description (JSON)</a>' : "") +
       '<a class="btn" href="' + href(s.report) + '"' + (s.download ? ' download="' + esc(s.download) + '"' : "") + '>' + (s.download ? "Download the report (JSON)" : "Report (JSON)") + '</a>' +
-      (s.download1b ? '<a class="btn" href="' + href(s.download1b) + '" download="' + esc(s.download.replace(/\.json$/, ".1b.json")) + '">Download for 1B (JSON)</a>' : "") +
       (X ? '<button type="button" class="btn" data-export-summary>Export the summary</button>' : "") +
       (s.mine ? '<button type="button" class="btn" data-drop="' + esc(s.mine) + '">Remove from this browser</button>' : "") + '</div>' +
       (s.mine ? '<p class="small muted">This check is kept in this browser only, in the table above. The weekly check of the catalogue does not change it.</p>' : "");
@@ -318,7 +312,7 @@
         var g = res[p.guideline], k = g ? kind(g.verdict) : "manual";
         h += '<div class="rec"><div><span class="badge v-' + k + '">' + esc(VERDICT[k]) + '</span></div><div><a class="t" href="' + href(p.sourceUrl) + '">' + esc(p.guideline + " " + p.title.replace(/^[^:]+: /, "").replace(/ \([^)]*\)$/, "")) + '</a><span class="lvl">' + esc(p.levels.join(", ")) + (p.effort ? " · effort " + esc(p.effort.replace(/\.$/, "")) : "") + '</span>' +
           (g ? g.checks.map(function (c) { return '<div class="obs">' + (c.guideline.indexOf(" ") > 0 ? "<b>" + esc(c.guideline.split(" ").slice(1).join(" ")) + "</b>: " + esc(VERDICT[kind(c.verdict)]) + ". " : "") + esc(c.observed) + (c.warnings && c.warnings.length ? " · " + esc(c.warnings.join("; ")) : "") + "</div>"; }).join("")
-             : '<div class="obs">Cannot be seen from outside. Assess it in the 1B alignment tool.</div>') + '</div></div>';
+             : '<div class="obs">Cannot be seen from outside: for a person to assess.</div>') + '</div></div>';
       });
       h += "</div>";
     });

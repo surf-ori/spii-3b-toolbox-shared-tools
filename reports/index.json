@@ -53,7 +53,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/data-archive.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#data-archive",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/data-archive.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/data-archive.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#data-archive"
   },
@@ -106,7 +105,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/dcache.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#dcache",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/dcache.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/dcache.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#dcache"
   },
@@ -159,7 +157,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/eosc-services-catalog.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#eosc-services-catalog",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/eosc-services-catalog.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/eosc-services-catalog.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#eosc-services-catalog"
   },
@@ -212,7 +209,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/moris.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#moris",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/moris.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/moris.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#moris"
   },
@@ -265,7 +261,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/nl-research-portal.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#nl-research-portal",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/nl-research-portal.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/nl-research-portal.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#nl-research-portal"
   },
@@ -318,7 +313,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/object-store.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#object-store",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/object-store.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/object-store.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#object-store"
   },
@@ -371,7 +365,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/persistent-identifiers.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#persistent-identifiers",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/persistent-identifiers.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/persistent-identifiers.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#persistent-identifiers"
   },
@@ -424,7 +417,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/raid.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#raid",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/raid.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/raid.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#raid"
   },
@@ -477,7 +469,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/rdm-storage-scale-out.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#rdm-storage-scale-out",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/rdm-storage-scale-out.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/rdm-storage-scale-out.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#rdm-storage-scale-out"
   },
@@ -530,7 +521,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/research-drive.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#research-drive",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/research-drive.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/research-drive.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#research-drive"
   },
@@ -583,7 +573,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/snellius.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#snellius",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/snellius.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/snellius.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#snellius"
   },
@@ -636,7 +625,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/surf-data-repository.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#surf-data-repository",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/surf-data-repository.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/surf-data-repository.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#surf-data-repository"
   },
@@ -689,7 +677,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/surf-research-cloud.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#surf-research-cloud",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/surf-research-cloud.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/surf-research-cloud.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#surf-research-cloud"
   },
@@ -742,7 +729,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/surffilesender.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#surffilesender",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/surffilesender.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/surffilesender.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#surffilesender"
   },
@@ -795,7 +781,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/surfsharekit.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#surfsharekit",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/surfsharekit.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/surfsharekit.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#surfsharekit"
   },
@@ -848,7 +833,6 @@
    },
    "report": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/yoda-hosting.json",
    "assessment": "https://surf-ori.github.io/spii-3b-toolbox-shared-tools/#yoda-hosting",
-   "alignmentTool": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/yoda-hosting.1b.json",
    "principles": "https://surf-ori.github.io/spii-1b-principles-alignment-tool/?report=https://surf-ori.github.io/spii-3b-toolbox-shared-tools/reports/yoda-hosting.principles.json",
    "catalogue": "https://surf-ori.github.io/eosc-services-catalog/#yoda-hosting"
   }

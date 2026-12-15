@@ -129,8 +129,7 @@ def assess(slug: str, bundle: dict, address: str, source: str, sc, fw: dict) -> 
     crit = [p["guideline"] for p in principles if "critical" in p["levels"] and p["guideline"] in counted]
     name = bundle["service"]["name"] if bundle else address
     out = {
-        "_readme": "Interoperability assessment by the SPII Interoperability Assessment Tool (3B), proof of concept. "
-                   "Open it in the SPII 1B tool with the link in links.alignmentTool to see it per recommendation and to assess the rest.",
+        "_readme": "Interoperability assessment by the SPII Interoperability Assessment Tool (3B), proof of concept.",
         "name": name, "slug": slug or None, "serviceId": bundle.get("id") if bundle else None,
         "address": address, "addressSource": source, "descriptionUrl": desc_url or None,
         "reachable": not refused, "homeStatus": home.status,
@@ -242,7 +241,6 @@ def write_index(out_dir: Path, fw: dict):
             "verdicts": {gid: g["verdict"] for gid, g in r["guidelinesResults"].items()},
             "report": report_url,
             "assessment": SITE + "#" + slug,
-            "alignmentTool": TOOL_1B + "?report=" + quote(SITE + "reports/" + slug + ".1b.json", safe=":/"),
             "principles": TOOL_1B + "?report=" + quote(SITE + "reports/" + slug + ".principles.json", safe=":/") if r.get("serviceId") else None,
             "catalogue": CATALOGUE_SITE + "#" + slug if r.get("serviceId") else None,
         })
