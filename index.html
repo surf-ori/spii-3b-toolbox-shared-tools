@@ -8,6 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="https://surf-ori.github.io/spii-design-system/assets/favicon.svg">
 <link rel="stylesheet" href="https://surf-ori.github.io/spii-design-system/spii.css">
 <script src="https://surf-ori.github.io/spii-design-system/spii-nav.js"></script>
+<script src="https://surf-ori.github.io/spii-design-system/spii-journey.js"></script>
 <style>
   :root{
     --bg:#f6f4ec; --surface:#ffffff; --text:#161f18; --text-muted:#4d5850;
@@ -76,6 +77,7 @@
 </style>
 </head>
 <body>
+<div id="journey" hidden></div>
 <main>
   <img class="deliv-hex" src="https://surf-ori.github.io/spii-design-system/assets/hex/3b.svg" alt="" width="54" height="73">
   <span class="kicker">Tool · SPII 3B</span>
@@ -163,6 +165,19 @@
       return (list || []).filter(function (b) { return b.id && b.id.split(":").pop() === slug; })[0] || null;
     });
   }
+  // ---------- the SPII journey (spii-journey.js): Interoperability is done here ----------
+  // #check=<address>&service=<slug> (the journey's step) fills in the address; the check itself starts with a click.
+  var JOURNEY = window.SPIIJourney || null, pending = null;
+  function jslug() { var s = JOURNEY && JOURNEY.get(); return s ? s.service.id.split(":").pop() : ""; }
+  function journeyFor(address, slug) {
+    var s = JOURNEY && JOURNEY.get(); if (!s) return null;
+    return (slug && slug === jslug()) || (address && (address === s.service.address || address === s.service.webpage)) ? s : null;
+  }
+  if (JOURNEY) JOURNEY.bar(document.getElementById("journey"), { step: "check", actions: [{ label: "Check it now", primary: true, run: function (s) {
+    var a = s.service.address || s.service.webpage; if (!a) return;
+    document.getElementById("live-url").value = a; history.replaceState(null, "", location.pathname + "#check"); live(a, jslug());
+  } }] });
+
   async function live(address, slug) {
     var box = document.getElementById("detail");
     box.hidden = false; box.innerHTML = '<p class="muted">Checking ' + esc(address) + ' in your browser… (this takes some seconds)</p>';
@@ -172,32 +187,46 @@
       var raw = await SPIICheck.check(address, bundle ? { bundle: bundle, descUrl: CAT + "services/" + slug + ".json" } : {});
       var r = SPIICheck.summarise(raw, FW, bundle ? { name: bundle.service.name, addressSource: "the address of the weekly check", descriptionUrl: CAT + "services/" + slug + ".json" } : {});
       var file = (slug || "address-" + new URL(r.address).hostname.replace(/[^a-z0-9]+/gi, "-")) + "-" + r.checkedOn.slice(0, 10) + ".json";
+      var js = journeyFor(address, slug);
+      if (js && !bundle && js.service.name) r.name = js.service.name;
       var oneB = SPIICheck.to1b(r, FW, bundle && bundle.service.description);
+      // the service's catalogue id: 1B finds the same infrastructure again and only fills what is still empty
+      var sid = js ? js.service.id : slug ? "surf-node:servicebundle:" + slug : "";
+      if (sid) oneB.serviceId = sid;
       // after # (never sent to the server), so the whole report fits: 1B reads #framework= and #report=
       var link1b = TOOL1B + "#framework=" + encodeURIComponent(location.href.split(/[?#]/)[0].replace(/[^/]*$/, "") + "data/frameworks/spii-interop-v" + FW.version + ".json") +
         "&report=" + encodeURIComponent("data:application/json," + JSON.stringify(oneB).replace(/%/g, "%25").replace(/#/g, "%23"));
       var blob = function (o) { return URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: "application/json" })); };
       show(box, { report: blob(r), download: file, download1b: blob(oneB), alignmentTool: link1b, live: address + (slug ? "|" + slug : ""),
                   catalogue: slug ? CAT + "#" + slug : null }, r);
+      if (js) JOURNEY.mark("check");
     } catch (e) { box.innerHTML = '<p class="err">The check stopped (' + esc(e.message) + ').</p>'; }
   }
   document.getElementById("live").addEventListener("submit", function (e) {
     e.preventDefault(); var a = document.getElementById("live-url").value.trim(); if (!/^https?:\/\//.test(a)) return;
     history.replaceState(null, "", location.pathname + "#check"); document.querySelectorAll("tr.sel").forEach(function (t) { t.classList.remove("sel"); });
-    live(a, null);
+    live(a, pending && pending.address === a ? pending.slug : null);
   });
   document.getElementById("detail").addEventListener("click", function (e) {
     var b = e.target.closest("[data-live]"); if (!b) return; var v = b.getAttribute("data-live").split("|"); live(v[0], v[1] || null);
   });
 
   function route() {
+    var m = /^#check=([^&]*)(?:&service=([A-Za-z0-9._-]+))?$/.exec(location.hash);
+    if (m) {
+      var a = ""; try { a = decodeURIComponent(m[1]); } catch (e) {}
+      if (/^https?:\/\/[^\s"'<>]+$/i.test(a)) { document.getElementById("live-url").value = a; pending = { address: a, slug: m[2] || "" }; }
+      history.replaceState(null, "", location.pathname + "#check");
+      document.getElementById("check").scrollIntoView({ block: "start" }); document.querySelector("#live button").focus();
+      return;
+    }
     var slug = decodeURIComponent(location.hash.slice(1)), s = IDX && IDX.services.find(function (x) { return x.slug === slug; });
     var box = document.getElementById("detail");
     document.querySelectorAll("tr.sel").forEach(function (t) { t.classList.remove("sel"); });
     if (!s) { box.hidden = true; return; }
     var tr = document.querySelector('tr[data-slug="' + CSS.escape(slug) + '"]'); if (tr) tr.classList.add("sel");
     box.hidden = false; box.innerHTML = '<p class="muted">Loading the report…</p>';
-    get(s.report).then(function (r) { show(box, Object.assign({ live: r.address + "|" + s.slug }, s), r); box.scrollIntoView({ behavior: "smooth", block: "start" }); })
+    get(s.report).then(function (r) { show(box, Object.assign({ live: r.address + "|" + s.slug }, s), r); box.scrollIntoView({ behavior: "smooth", block: "start" }); if (JOURNEY && s.slug === jslug()) JOURNEY.mark("check"); })
       .catch(function (e) { box.innerHTML = '<p class="err">Could not load the report (' + esc(e.message) + ').</p>'; });
   }
 

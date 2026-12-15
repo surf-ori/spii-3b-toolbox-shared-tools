@@ -49,6 +49,7 @@ Interoperability Guidelines. Three SPII tools flow into each other:
   `num`, verdicts through `kind` and links through `href` (http(s) and blob only); `node test/test-xss.mjs`
   checks this with a hostile report and a hostile site. `spii_check.public` keeps every request on public http(s)
   addresses, also after redirects; keep it so when adding checks.
+- The SPII journey (`spii-journey.js` of the design system): `#check=<address>&service=<slug>` fills in the browser check (it starts with a click), the result carries the journey's name, the 1B report carries `serviceId` so 1B adds it to the same infrastructure, and the step is marked done (also when the weekly report of that service is opened). `tools/assess.py` writes `serviceId` (and the stages) into the 1B reports too.
 - `index.html` is the tool: the services with their results, a detail view per service (`#<slug>`), and links
   to 1B (`?report=`) and to the catalogue.
 

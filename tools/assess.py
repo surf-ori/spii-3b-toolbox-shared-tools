@@ -157,6 +157,7 @@ def to_1b(r: dict, bundle: dict, fw: dict) -> dict:
     desc = bundle["service"].get("description", "") if bundle else ""
     return {
         "_readme": "SPII 3B interoperability assessment in the SPII 1B report format. Recommendations without a status are left for a person.",
+        "serviceId": bundle["id"] if bundle else "",  # 1B finds the same infrastructure again by it (the SPII journey)
         "name": r["name"],
         "description": (desc + " " if desc else "") + f"Interoperability checked automatically by SPII 3B on {r['checkedOn'][:10]} at {r['address']} ({r['addressSource']}).",
         "url": bundle["service"].get("webpage", r["address"]) if bundle else r["address"],
@@ -172,7 +173,8 @@ def starter_1b(bundle: dict) -> dict:
     s, own = bundle["service"], bundle.get("catalogue", {})
     who = f" Described in the catalogue by {own['filledInBy']} on {own['filledInOn']}." if own.get("filledInBy") else ""
     return {"_readme": "A principles alignment for the SPII 1B tool, started from the service's description in the SURF EOSC Node catalogue.",
-            "name": s["name"], "description": s.get("description", "") + who, "url": s.get("webpage", ""),
+            "serviceId": bundle["id"], "name": s["name"], "description": s.get("description", "") + who, "url": s.get("webpage", ""),
+            "landscape": own.get("landscape", []),
             "assessedOn": date.today().isoformat(), "activities": [], "frameworks": {}}
 
 
