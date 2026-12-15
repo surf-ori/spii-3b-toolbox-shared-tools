@@ -94,12 +94,12 @@
   <img class="deliv-hex" src="https://surf-ori.github.io/spii-design-system/assets/hex/3b.svg" alt="" width="54" height="73">
   <span class="kicker">Tool · SPII 3B</span>
   <h1>Interoperability Assessment Tool <span class="poc">Proof of concept</span></h1>
-  <p class="muted">Checks infrastructures against the <a href="https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/">SPII Interoperability Guidelines</a> (3A, draft 0.3), from their description and their address, without anyone filling in a form. This proof of concept assesses the services of the <a href="https://surf-ori.github.io/eosc-services-catalog/">SURF EOSC Node catalogue</a>.</p>
+  <p class="muted">Checks infrastructures against the <a href="https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/">SPII Interoperability Guidelines</a> (3A, draft 0.4), from their description and their address, then lets a person answer what cannot be checked from outside, with the concrete steps for each recommendation. This proof of concept assesses the services of the <a href="https://surf-ori.github.io/eosc-services-catalog/">SURF EOSC Node catalogue</a>.</p>
 
   <div class="flow" aria-label="How the tools flow into each other">
     <div><h3><b class="n">1</b>Describe</h3><p>A service is described once, in the <a href="https://surf-ori.github.io/eosc-services-catalog/">service catalogue</a>, as an EOSC service bundle with its place on the research landscape.</p></div>
     <div><h3><b class="n">2</b>Assess</h3><p>From that description, <b>3B</b> checks interoperability automatically. Each recommendation has an answer: <b>Run the checks and fill in the answers</b> fills in what can be checked, and you answer the rest, with the steps under <i>What to do</i>. The principles are assessed in the <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">1B alignment tool</a>.</p></div>
-    <div><h3><b class="n">3</b>Feed back</h3><p>The reports go back to the catalogue: each service shows its assessment there, with links to 3B and 1B.</p></div>
+    <div><h3><b class="n">3</b>Feed back</h3><p>The reports go back to the catalogue: each service shows its assessment there, with a link to its assessment here.</p></div>
   </div>
 
   <h2 id="check">Check an address now</h2>
@@ -108,7 +108,7 @@
 
   <h2 id="services">Assessed services</h2>
   <div class="svc-tools"><input id="q" type="search" placeholder="Search a service" aria-label="Search a service"><span class="small muted" id="meta"></span></div>
-  <div class="legend" aria-label="Legend"><span><i class="v-valid"></i>found and valid</span><span><i class="v-invalid"></i>found, not valid</span><span><i class="v-not-found"></i>not found</span><span><i class="v-not-checked"></i>not checked: the site refused, or the browser may not read it</span><span><i class="v-not-applicable"></i>not applicable</span><span><i class="v-manual"></i>for a person (in 1B)</span></div>
+  <div class="legend" aria-label="Legend"><span><i class="v-valid"></i>found and valid</span><span><i class="v-invalid"></i>found, not valid</span><span><i class="v-not-found"></i>not found</span><span><i class="v-not-checked"></i>not checked: the site refused, or the browser may not read it</span><span><i class="v-not-applicable"></i>not applicable</span><span><i class="v-manual"></i>for a person (in the form)</span></div>
   <table>
     <thead><tr><th>Service</th><th class="hide-s">Recommendations checked automatically</th><th>Valid</th><th class="hide-s">Critical</th><th class="hide-s">Checked</th></tr></thead>
     <tbody id="rows"><tr><td colspan="5" class="muted">Loading the assessments…</td></tr></tbody>
