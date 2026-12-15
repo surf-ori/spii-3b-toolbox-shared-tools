@@ -51,6 +51,7 @@ Interoperability Guidelines. Three SPII tools flow into each other:
   addresses, also after redirects; keep it so when adding checks.
 - The SPII journey (`spii-journey.js` of the design system): `#check=<address>&service=<slug>` fills in the browser check (it starts with a click), the result carries the journey's name, the 1B report carries `serviceId` so 1B adds it to the same infrastructure, and the step is marked done (also when the weekly report of that service is opened). `tools/assess.py` writes `serviceId` (and the stages) into the 1B reports too.
 - Checks run in the browser are kept in this browser (`localStorage` "spii-3b.browser-checks.v1", the latest per service or address, at most 25) and shown at the top of the table, marked "in this browser"; `#mine-<slug>` opens one like a fresh check (1B link with `serviceId`, downloads, Check again, Remove). Stored entries are untrusted: `mine()` keeps only well-formed ones and the page shows them through the same `esc`/`num`/`kind`/`href`. Test: `test/test-browser-checks.mjs`.
+- The joint summary (`spii-export.js` of the design system): "Export the summary" in every detail (the service's catalogue id, or `address:<host>` for a plain address, with the report on screen) and Export and Import in the journey bar, the same as in 2B and 1B. An imported summary's interoperability check becomes a check in this browser (`applier("interoperability")`).
 - `index.html` is the tool: the services with their results, a detail view per service (`#<slug>`), and links
   to 1B (`?report=`) and to the catalogue.
 
