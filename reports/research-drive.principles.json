@@ -1,9 +1,16 @@
 {
  "_readme": "A principles alignment for the SPII 1B tool, started from the service's description in the SURF EOSC Node catalogue.",
+ "serviceId": "surf-node:servicebundle:research-drive",
  "name": "Research Drive",
  "description": "Does your research team need a lot of storage capacity for research data? Are you working with other institutions, industry or international partners? Research Drive allows you to store and share your research data in an online environment.",
  "url": "https://www.surf.nl/en/services/storage-data-management/research-drive",
- "assessedOn": "2026-12-14",
+ "landscape": [
+  "store",
+  "preserve",
+  "plan",
+  "share"
+ ],
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {}
 }

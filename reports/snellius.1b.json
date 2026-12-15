@@ -1,9 +1,10 @@
 {
  "_readme": "SPII 3B interoperability assessment in the SPII 1B report format. Recommendations without a status are left for a person.",
+ "serviceId": "surf-node:servicebundle:snellius",
  "name": "Snellius",
- "description": "Snellius is the Dutch national supercomputer. It is ideally suited for large-scale experiments, such as simulations and modelling, with many fast AMD CPUs, GPGPUs and high-memory nodes linked by a fast internal network. Interoperability checked automatically by SPII 3B on 2026-12-14 at https://www.surf.nl/en/services/compute/snellius-the-national-supercomputer (service.webpage).",
+ "description": "Snellius is the Dutch national supercomputer. It is ideally suited for large-scale experiments, such as simulations and modelling, with many fast AMD CPUs, GPGPUs and high-memory nodes linked by a fast internal network. Interoperability checked automatically by SPII 3B on 2026-12-15 at https://www.surf.nl/en/services/compute/snellius-the-national-supercomputer (service.webpage).",
  "url": "https://www.surf.nl/en/services/compute/snellius-the-national-supercomputer",
- "assessedOn": "2026-12-14",
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {
   "spii-interop": {

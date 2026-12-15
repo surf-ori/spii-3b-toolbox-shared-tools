@@ -1,9 +1,10 @@
 {
  "_readme": "SPII 3B interoperability assessment in the SPII 1B report format. Recommendations without a status are left for a person.",
+ "serviceId": "surf-node:servicebundle:nl-research-portal",
  "name": "Netherlands Research Portal",
- "description": "A comprehensive collection of Dutch open research information, covering publications, research data sets, and research software items from Dutch repositories and CRIS systems, linked to research grants and research-performing organisations across the Netherlands. Interoperability checked automatically by SPII 3B on 2026-12-14 at https://netherlands.openaire.eu/ (service.webpage).",
+ "description": "A comprehensive collection of Dutch open research information, covering publications, research data sets, and research software items from Dutch repositories and CRIS systems, linked to research grants and research-performing organisations across the Netherlands. Interoperability checked automatically by SPII 3B on 2026-12-15 at https://netherlands.openaire.eu/ (service.webpage).",
  "url": "https://netherlands.openaire.eu/",
- "assessedOn": "2026-12-14",
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {
   "spii-interop": {

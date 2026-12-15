@@ -1,9 +1,10 @@
 {
  "_readme": "SPII 3B interoperability assessment in the SPII 1B report format. Recommendations without a status are left for a person.",
+ "serviceId": "surf-node:servicebundle:rdm-storage-scale-out",
  "name": "RDM Storage Scale-out",
- "description": "Do you need extra storage capacity for research data? With the Storage scale-out module for iRODS, you make simple and flexible use of the Data Archive at SURF. For example, for storing large datasets or data that are not actively used. Interoperability checked automatically by SPII 3B on 2026-12-14 at https://www.surf.nl/en/services/storage-data-management/rdm-storage-scale-out (service.webpage).",
+ "description": "Do you need extra storage capacity for research data? With the Storage scale-out module for iRODS, you make simple and flexible use of the Data Archive at SURF. For example, for storing large datasets or data that are not actively used. Interoperability checked automatically by SPII 3B on 2026-12-15 at https://www.surf.nl/en/services/storage-data-management/rdm-storage-scale-out (service.webpage).",
  "url": "https://www.surf.nl/en/services/storage-data-management/rdm-storage-scale-out",
- "assessedOn": "2026-12-14",
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {
   "spii-interop": {

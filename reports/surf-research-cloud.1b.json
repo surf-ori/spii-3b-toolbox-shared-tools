@@ -1,9 +1,10 @@
 {
  "_readme": "SPII 3B interoperability assessment in the SPII 1B report format. Recommendations without a status are left for a person.",
+ "serviceId": "surf-node:servicebundle:surf-research-cloud",
  "name": "SURF Research Cloud",
- "description": "SURF Research Cloud is a portal where you easily build a virtual research environment. You can use preconfigured workspaces and datasets or add them yourself. Institutions, research communities and suppliers can contribute to Research Cloud's functionality and catalogue by integrating their computing and data services. Interoperability checked automatically by SPII 3B on 2026-12-14 at https://eosc.nl/ (service.webpage).",
+ "description": "SURF Research Cloud is a portal where you easily build a virtual research environment. You can use preconfigured workspaces and datasets or add them yourself. Institutions, research communities and suppliers can contribute to Research Cloud's functionality and catalogue by integrating their computing and data services. Interoperability checked automatically by SPII 3B on 2026-12-15 at https://eosc.nl/ (service.webpage).",
  "url": "https://eosc.nl/",
- "assessedOn": "2026-12-14",
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {
   "spii-interop": {

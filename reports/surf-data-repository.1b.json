@@ -1,9 +1,10 @@
 {
  "_readme": "SPII 3B interoperability assessment in the SPII 1B report format. Recommendations without a status are left for a person.",
+ "serviceId": "surf-node:servicebundle:surf-data-repository",
  "name": "SURF Data Repository",
- "description": "Have you completed your research and want to make the data available to others? SURF Data Repository offers long-term storage of large datasets. Interoperability checked automatically by SPII 3B on 2026-12-14 at https://www.surf.nl/en/services/publishing/surf-data-repository (service.webpage).",
+ "description": "Have you completed your research and want to make the data available to others? SURF Data Repository offers long-term storage of large datasets. Interoperability checked automatically by SPII 3B on 2026-12-15 at https://www.surf.nl/en/services/publishing/surf-data-repository (service.webpage).",
  "url": "https://www.surf.nl/en/services/publishing/surf-data-repository",
- "assessedOn": "2026-12-14",
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {
   "spii-interop": {

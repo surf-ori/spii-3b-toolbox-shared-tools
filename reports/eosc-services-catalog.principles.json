@@ -1,9 +1,14 @@
 {
  "_readme": "A principles alignment for the SPII 1B tool, started from the service's description in the SURF EOSC Node catalogue.",
+ "serviceId": "surf-node:servicebundle:eosc-services-catalog",
  "name": "SURF EOSC Node service catalogue",
  "description": "The service catalogue of the Dutch EOSC Node. Researchers find services for each stage of their research, by stage, open science practice or keyword; providers add their own tool. The EOSC EU Node harvests the services of the EOSC Exchange from its API.",
  "url": "https://surf-ori.github.io/eosc-services-catalog/",
- "assessedOn": "2026-12-14",
+ "landscape": [
+  "conceptualise",
+  "plan"
+ ],
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {}
 }

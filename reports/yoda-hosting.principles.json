@@ -1,9 +1,17 @@
 {
  "_readme": "A principles alignment for the SPII 1B tool, started from the service's description in the SURF EOSC Node catalogue.",
+ "serviceId": "surf-node:servicebundle:yoda-hosting",
  "name": "Yoda Hosting",
  "description": "With Yoda, you can securely store, add metadata to, analyse, publish and archive data. You can also collaborate easily, even outside your institution. By having Yoda hosted at SURF, you do not need to know as much about the technology behind it, and you can use our data storage solutions.",
  "url": "https://www.surf.nl/en/services/storage-data-management/yoda-hosting",
- "assessedOn": "2026-12-14",
+ "landscape": [
+  "plan",
+  "preserve",
+  "store",
+  "publish",
+  "share"
+ ],
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {}
 }

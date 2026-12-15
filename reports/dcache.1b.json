@@ -1,9 +1,10 @@
 {
  "_readme": "SPII 3B interoperability assessment in the SPII 1B report format. Recommendations without a status are left for a person.",
+ "serviceId": "surf-node:servicebundle:dcache",
  "name": "dCache",
- "description": "dCache is an online storage platform ideally suited for large data sets from projects that use high-throughput data processing. Such as data from sensors, DNA sequences, telescopes and satellites. Interoperability checked automatically by SPII 3B on 2026-12-14 at https://www.surf.nl/en/services/storage-data-management/dcache (service.webpage).",
+ "description": "dCache is an online storage platform ideally suited for large data sets from projects that use high-throughput data processing. Such as data from sensors, DNA sequences, telescopes and satellites. Interoperability checked automatically by SPII 3B on 2026-12-15 at https://www.surf.nl/en/services/storage-data-management/dcache (service.webpage).",
  "url": "https://www.surf.nl/en/services/storage-data-management/dcache",
- "assessedOn": "2026-12-14",
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {
   "spii-interop": {

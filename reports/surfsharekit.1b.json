@@ -1,9 +1,10 @@
 {
  "_readme": "SPII 3B interoperability assessment in the SPII 1B report format. Recommendations without a status are left for a person.",
+ "serviceId": "surf-node:servicebundle:surfsharekit",
  "name": "SURFsharekit",
- "description": "Upload your research publications, theses and educational resources sustainably and share them open access or with a specific group via SURFsharekit. Interoperability checked automatically by SPII 3B on 2026-12-14 at https://surfsharekit.nl/ (origin of catalogue.launchUrl).",
+ "description": "Upload your research publications, theses and educational resources sustainably and share them open access or with a specific group via SURFsharekit. Interoperability checked automatically by SPII 3B on 2026-12-15 at https://surfsharekit.nl/ (origin of catalogue.launchUrl).",
  "url": "https://www.surf.nl/en/services/publishing/surfsharekit",
- "assessedOn": "2026-12-14",
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {
   "spii-interop": {

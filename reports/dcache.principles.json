@@ -1,9 +1,14 @@
 {
  "_readme": "A principles alignment for the SPII 1B tool, started from the service's description in the SURF EOSC Node catalogue.",
+ "serviceId": "surf-node:servicebundle:dcache",
  "name": "dCache",
  "description": "dCache is an online storage platform ideally suited for large data sets from projects that use high-throughput data processing. Such as data from sensors, DNA sequences, telescopes and satellites.",
  "url": "https://www.surf.nl/en/services/storage-data-management/dcache",
- "assessedOn": "2026-12-14",
+ "landscape": [
+  "store",
+  "preserve"
+ ],
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {}
 }

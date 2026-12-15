@@ -1,9 +1,10 @@
 {
  "_readme": "SPII 3B interoperability assessment in the SPII 1B report format. Recommendations without a status are left for a person.",
+ "serviceId": "surf-node:servicebundle:surffilesender",
  "name": "SURFfilesender",
- "description": "Send files securely and encrypted. With SURFfilesender, you send large files, such as research data, with confidence. The files are stored in the Netherlands. Encryption offers extra security. Interoperability checked automatically by SPII 3B on 2026-12-14 at https://www.surf.nl/en/services/storage-data-management/surffilesender (service.webpage).",
+ "description": "Send files securely and encrypted. With SURFfilesender, you send large files, such as research data, with confidence. The files are stored in the Netherlands. Encryption offers extra security. Interoperability checked automatically by SPII 3B on 2026-12-15 at https://www.surf.nl/en/services/storage-data-management/surffilesender (service.webpage).",
  "url": "https://www.surf.nl/en/services/storage-data-management/surffilesender",
- "assessedOn": "2026-12-14",
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {
   "spii-interop": {

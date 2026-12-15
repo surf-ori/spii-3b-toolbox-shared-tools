@@ -1,9 +1,10 @@
 {
  "_readme": "SPII 3B interoperability assessment in the SPII 1B report format. Recommendations without a status are left for a person.",
+ "serviceId": "surf-node:servicebundle:object-store",
  "name": "Object Store",
- "description": "Object Store is an online storage service for storing large amounts of research data. This service is ideal for storing different types of data. Your storage space can grow indefinitely, while keeping your data quickly and easily accessible. Interoperability checked automatically by SPII 3B on 2026-12-14 at https://www.surf.nl/en/services/storage-data-management/object-store (service.webpage).",
+ "description": "Object Store is an online storage service for storing large amounts of research data. This service is ideal for storing different types of data. Your storage space can grow indefinitely, while keeping your data quickly and easily accessible. Interoperability checked automatically by SPII 3B on 2026-12-15 at https://www.surf.nl/en/services/storage-data-management/object-store (service.webpage).",
  "url": "https://www.surf.nl/en/services/storage-data-management/object-store",
- "assessedOn": "2026-12-14",
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {
   "spii-interop": {

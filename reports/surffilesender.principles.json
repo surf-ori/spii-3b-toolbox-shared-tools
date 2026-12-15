@@ -1,9 +1,14 @@
 {
  "_readme": "A principles alignment for the SPII 1B tool, started from the service's description in the SURF EOSC Node catalogue.",
+ "serviceId": "surf-node:servicebundle:surffilesender",
  "name": "SURFfilesender",
  "description": "Send files securely and encrypted. With SURFfilesender, you send large files, such as research data, with confidence. The files are stored in the Netherlands. Encryption offers extra security.",
  "url": "https://www.surf.nl/en/services/storage-data-management/surffilesender",
- "assessedOn": "2026-12-14",
+ "landscape": [
+  "share",
+  "access"
+ ],
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {}
 }

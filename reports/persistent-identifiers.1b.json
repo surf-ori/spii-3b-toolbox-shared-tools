@@ -1,9 +1,10 @@
 {
  "_readme": "SPII 3B interoperability assessment in the SPII 1B report format. Recommendations without a status are left for a person.",
+ "serviceId": "surf-node:servicebundle:persistent-identifiers",
  "name": "Persistent Identifiers",
- "description": "Persistent Identifiers (PIDs) ensure that your objects, such as research data, can always be found and remain so. PIDs can be compared to an ISBN number for books. Even if the location or underlying infrastructure changes, the reference remains intact. Interoperability checked automatically by SPII 3B on 2026-12-14 at https://www.surf.nl/en/services/publishing/persistent-identifiers (service.webpage).",
+ "description": "Persistent Identifiers (PIDs) ensure that your objects, such as research data, can always be found and remain so. PIDs can be compared to an ISBN number for books. Even if the location or underlying infrastructure changes, the reference remains intact. Interoperability checked automatically by SPII 3B on 2026-12-15 at https://www.surf.nl/en/services/publishing/persistent-identifiers (service.webpage).",
  "url": "https://www.surf.nl/en/services/publishing/persistent-identifiers",
- "assessedOn": "2026-12-14",
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {
   "spii-interop": {

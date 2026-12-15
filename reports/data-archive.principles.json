@@ -1,9 +1,14 @@
 {
  "_readme": "A principles alignment for the SPII 1B tool, started from the service's description in the SURF EOSC Node catalogue.",
+ "serviceId": "surf-node:servicebundle:data-archive",
  "name": "Data Archive",
  "description": "Want to store your data safely and for a long time? The Data Archive is the perfect place for that, even if it involves petabytes. From the archive, you also have quick access to our computing services.",
  "url": "https://www.surf.nl/en/services/storage-data-management/data-archive",
- "assessedOn": "2026-12-14",
+ "landscape": [
+  "store",
+  "preserve"
+ ],
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {}
 }

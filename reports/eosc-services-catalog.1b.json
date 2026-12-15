@@ -1,9 +1,10 @@
 {
  "_readme": "SPII 3B interoperability assessment in the SPII 1B report format. Recommendations without a status are left for a person.",
+ "serviceId": "surf-node:servicebundle:eosc-services-catalog",
  "name": "SURF EOSC Node service catalogue",
- "description": "The service catalogue of the Dutch EOSC Node. Researchers find services for each stage of their research, by stage, open science practice or keyword; providers add their own tool. The EOSC EU Node harvests the services of the EOSC Exchange from its API. Interoperability checked automatically by SPII 3B on 2026-12-14 at https://surf-ori.github.io/eosc-services-catalog/ (service.webpage).",
+ "description": "The service catalogue of the Dutch EOSC Node. Researchers find services for each stage of their research, by stage, open science practice or keyword; providers add their own tool. The EOSC EU Node harvests the services of the EOSC Exchange from its API. Interoperability checked automatically by SPII 3B on 2026-12-15 at https://surf-ori.github.io/eosc-services-catalog/ (service.webpage).",
  "url": "https://surf-ori.github.io/eosc-services-catalog/",
- "assessedOn": "2026-12-14",
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {
   "spii-interop": {

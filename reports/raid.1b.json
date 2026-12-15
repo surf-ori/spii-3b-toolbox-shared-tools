@@ -1,9 +1,10 @@
 {
  "_readme": "SPII 3B interoperability assessment in the SPII 1B report format. Recommendations without a status are left for a person.",
+ "serviceId": "surf-node:servicebundle:raid",
  "name": "Research Activity Identifier (RAiD)",
- "description": "RAiD, the persistent identifier for research projects, helps you keep your information about resources, funding and contributors updated and connected. Interoperability checked automatically by SPII 3B on 2026-12-14 at https://www.surf.nl/en/services/publishing/raid (service.webpage).",
+ "description": "RAiD, the persistent identifier for research projects, helps you keep your information about resources, funding and contributors updated and connected. Interoperability checked automatically by SPII 3B on 2026-12-15 at https://www.surf.nl/en/services/publishing/raid (service.webpage).",
  "url": "https://www.surf.nl/en/services/publishing/raid",
- "assessedOn": "2026-12-14",
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {
   "spii-interop": {

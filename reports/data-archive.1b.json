@@ -1,9 +1,10 @@
 {
  "_readme": "SPII 3B interoperability assessment in the SPII 1B report format. Recommendations without a status are left for a person.",
+ "serviceId": "surf-node:servicebundle:data-archive",
  "name": "Data Archive",
- "description": "Want to store your data safely and for a long time? The Data Archive is the perfect place for that, even if it involves petabytes. From the archive, you also have quick access to our computing services. Interoperability checked automatically by SPII 3B on 2026-12-14 at https://www.surf.nl/en/services/storage-data-management/data-archive (service.webpage).",
+ "description": "Want to store your data safely and for a long time? The Data Archive is the perfect place for that, even if it involves petabytes. From the archive, you also have quick access to our computing services. Interoperability checked automatically by SPII 3B on 2026-12-15 at https://www.surf.nl/en/services/storage-data-management/data-archive (service.webpage).",
  "url": "https://www.surf.nl/en/services/storage-data-management/data-archive",
- "assessedOn": "2026-12-14",
+ "assessedOn": "2026-12-15",
  "activities": [],
  "frameworks": {
   "spii-interop": {
