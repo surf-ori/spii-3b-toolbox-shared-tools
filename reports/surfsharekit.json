@@ -1,5 +1,5 @@
 {
- "_readme": "Interoperability assessment by the SPII Interoperability Assessment Tool (3B), proof of concept. Open it in the SPII 1B tool with the link in links.alignmentTool to see it per recommendation and to assess the rest.",
+ "_readme": "Interoperability assessment by the SPII Interoperability Assessment Tool (3B), proof of concept.",
  "name": "SURFsharekit",
  "slug": "surfsharekit",
  "serviceId": "surf-node:servicebundle:surfsharekit",
