@@ -524,7 +524,7 @@
       "progress": "Found, but not (yet) valid or complete. Check: see the guidelines",
       "non-compliant": "Not found."
      },
-     "improvementAction": "Describe in the contract the research object you deliver, with at least the FAIR elements of Part B (the table above), and add the interaction type, the research activities, quality, owner and change policy.",
+     "improvementAction": "Describe in the contract the research object you deliver, with at least the FAIR elements of Part B (F1–F3, A1, IR1–IR4: see the table in G3.2), and add the interaction type, the research activities, quality, owner and change policy.",
      "guideline": "G3.2",
      "levels": [
       "critical"
