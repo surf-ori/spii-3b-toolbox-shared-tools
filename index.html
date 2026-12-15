@@ -44,6 +44,7 @@
   th{font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted); font-weight:600;}
   tbody tr{cursor:pointer;} tbody tr:hover{background:var(--surface);}
   tr.sel{background:var(--surface); box-shadow:inset 3px 0 0 var(--accent);}
+  .mine-tag{display:inline-block; margin-left:6px; padding:0 7px; border-radius:999px; font-size:11px; font-weight:600; vertical-align:1px; background:var(--surface, #eeebdf); color:var(--text-muted); border:1px solid var(--border);}
   .name{font-weight:600;} .addr{font-size:12px; color:var(--text-muted); overflow-wrap:anywhere;}
   .strip{display:flex; gap:2px;} .strip i{display:block; width:10px; height:16px; border-radius:2px;}
   .v-valid{background:var(--ok);} .v-invalid{background:var(--warn);} .v-not-found{background:var(--bad);} .v-not-applicable{background:var(--na);} .v-manual{background:var(--manual);}
@@ -92,9 +93,9 @@
 
   <h2 id="check">Check an address now</h2>
   <form id="live" class="svc-tools" autocomplete="off"><input id="live-url" type="url" required placeholder="https://example.org/" aria-label="Address to check" style="flex:1 1 320px"><button class="btn btn-primary" type="submit">Check in my browser</button></form>
-  <p class="small muted">This runs the checks in your browser (<a href="checker.js">checker.js</a>, the same checks as the full one). A browser may only read another site's files when that site allows it with CORS (<a href="https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-8">G1.8</a>); what it may not read is marked “not checked”. Nothing is stored or sent anywhere. For the full check, without that limit, use the form <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues/new?template=check-request.yml">Check an address</a>.</p>
+  <p class="small muted">This runs the checks in your browser (<a href="checker.js">checker.js</a>, the same checks as the full one). A browser may only read another site's files when that site allows it with CORS (<a href="https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-8">G1.8</a>); what it may not read is marked “not checked”. Nothing is sent anywhere: the result is kept in this browser only, at the top of the table below. For the full check, without that limit, use the form <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues/new?template=check-request.yml">Check an address</a>.</p>
 
-  <h2 id="services">Services in the catalogue</h2>
+  <h2 id="services">Assessed services</h2>
   <div class="svc-tools"><input id="q" type="search" placeholder="Search a service" aria-label="Search a service"><span class="small muted" id="meta"></span></div>
   <div class="legend" aria-label="Legend"><span><i class="v-valid"></i>found and valid</span><span><i class="v-invalid"></i>found, not valid</span><span><i class="v-not-found"></i>not found</span><span><i class="v-not-checked"></i>not checked: the site refused, or the browser may not read it</span><span><i class="v-not-applicable"></i>not applicable</span><span><i class="v-manual"></i>for a person (in 1B)</span></div>
   <table>
@@ -129,7 +130,6 @@
   Promise.all([get("reports/index.json"), get("data/frameworks/spii-interop-v0.3.json")]).then(function (x) {
     IDX = x[0]; FW = x[1];
     FW.sections.forEach(function (s) { s.principles.forEach(function (p) { if (p.automatic) AUTO.push(p.guideline); }); });
-    document.getElementById("meta").textContent = IDX.services.length + " assessed · " + AUTO.length + " of " + count() + " recommendations checked automatically";
     rows(); route();
   }).catch(function (e) { document.getElementById("rows").innerHTML = '<tr><td colspan="5" class="err">Could not load the assessments (' + esc(e.message) + ').</td></tr>'; });
   function count() { return FW.sections.reduce(function (n, s) { return n + s.principles.length; }, 0); }
@@ -141,10 +141,12 @@
   }
   function rows() {
     var q = document.getElementById("q").value.trim().toLowerCase();
-    var list = IDX.services.filter(function (s) { return !q || (s.name + " " + s.address).toLowerCase().indexOf(q) >= 0; });
+    var own = mine().map(asRow);
+    document.getElementById("meta").textContent = IDX.services.length + " assessed" + (own.length ? " · " + own.length + " checked in this browser" : "") + " · " + AUTO.length + " of " + count() + " recommendations checked automatically";
+    var list = own.concat(IDX.services).filter(function (s) { return !q || (s.name + " " + s.address).toLowerCase().indexOf(q) >= 0; });
     document.getElementById("rows").innerHTML = list.map(function (s) {
       var sc = s.score;
-      return '<tr data-slug="' + esc(s.slug) + '"' + (location.hash.slice(1) === s.slug ? ' class="sel"' : "") + '><td><a class="name" href="#' + esc(s.slug) + '">' + esc(s.name) + '</a><div class="addr">' + esc(s.address) + (s.reachable === false ? " · refused the checker (HTTP " + esc(s.homeStatus) + ")" : "") + '</div></td>' +
+      return '<tr data-slug="' + esc(s.slug) + '"' + (location.hash.slice(1) === s.slug ? ' class="sel"' : "") + '><td><a class="name" href="#' + esc(s.slug) + '">' + esc(s.name) + '</a>' + (s.mine ? '<span class="mine-tag" title="Checked in this browser, kept here only">in this browser</span>' : "") + '<div class="addr">' + esc(s.address) + (s.reachable === false ? " · refused the checker (HTTP " + esc(s.homeStatus) + ")" : "") + '</div></td>' +
         '<td class="hide-s">' + strip(s.verdicts) + '</td><td>' + bar(s.summary, sc.automatic) + '<div class="small muted">' + num(sc.valid) + " of " + num(sc.checked) + '</div></td>' +
         '<td class="hide-s">' + num(sc.criticalValid) + " of " + num(sc.critical) + '</td><td class="hide-s small muted">' + esc(String(s.checkedOn || "").slice(0, 10)) + '</td></tr>';
     }).join("") || '<tr><td colspan="5" class="muted">No service matches.</td></tr>';
@@ -178,6 +180,40 @@
     document.getElementById("live-url").value = a; history.replaceState(null, "", location.pathname + "#check"); live(a, jslug());
   } }] });
 
+  // ---------- checks run in this browser: kept here (localStorage, the latest per service or address), shown in the table ----------
+  var MINE_KEY = "spii-3b.browser-checks.v1", MINE_MAX = 25;
+  function mine() {
+    try {
+      var l = JSON.parse(localStorage.getItem(MINE_KEY));
+      return Array.isArray(l) ? l.filter(function (m) { return m && typeof m.slug === "string" && /^mine-[a-z0-9-]{1,60}$/.test(m.slug) && m.report && typeof m.report === "object" && m.report.guidelinesResults && typeof m.report.guidelinesResults === "object"; }) : [];
+    } catch (e) { return []; }
+  }
+  function keepMine(l) { try { localStorage.setItem(MINE_KEY, JSON.stringify(l.slice(0, MINE_MAX))); return true; } catch (e) { return false; } }
+  function mineSlug(address, sid) {
+    var base = sid ? sid.split(":").pop() : address.replace(/^https?:\/\//i, "");
+    return "mine-" + (String(base).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 55) || "check");
+  }
+  function asRow(m) {
+    var r = m.report, v = {};
+    Object.keys(r.guidelinesResults).forEach(function (g) { v[g] = (r.guidelinesResults[g] || {}).verdict; });
+    return { slug: m.slug, name: r.name, address: r.address, verdicts: v, summary: r.summary || {}, score: r.score || {}, checkedOn: r.checkedOn, mine: true };
+  }
+  var blob = function (o) { return URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: "application/json" })); };
+  function showMine(m, box, fresh) {
+    var r = m.report, slug = /^[a-z0-9-]{1,80}$/.test(m.serviceSlug || "") ? m.serviceSlug : "";
+    var host = ""; try { host = new URL(r.address).hostname.replace(/[^a-z0-9]+/gi, "-"); } catch (e) {}
+    var file = (slug || "address-" + host) + "-" + String(r.checkedOn || "").slice(0, 10) + ".json";
+    var oneB = SPIICheck.to1b(r, FW, typeof m.description === "string" ? m.description : "");
+    // the service's catalogue id: 1B finds the same infrastructure again and only fills what is still empty
+    if (typeof m.serviceId === "string" && /^[A-Za-z0-9][A-Za-z0-9:._-]{0,120}$/.test(m.serviceId)) oneB.serviceId = m.serviceId;
+    // after # (never sent to the server), so the whole report fits: 1B reads #framework= and #report=
+    var link1b = TOOL1B + "#framework=" + encodeURIComponent(location.href.split(/[?#]/)[0].replace(/[^/]*$/, "") + "data/frameworks/spii-interop-v" + FW.version + ".json") +
+      "&report=" + encodeURIComponent("data:application/json," + JSON.stringify(oneB).replace(/%/g, "%25").replace(/#/g, "%23"));
+    show(box, { report: blob(r), download: file, download1b: blob(oneB), alignmentTool: link1b, live: r.address + (slug ? "|" + slug : ""),
+                catalogue: slug ? CAT + "#" + slug : null, mine: m.slug, fresh: !!fresh }, r);
+    if (JOURNEY && oneB.serviceId && JOURNEY.get() && JOURNEY.get().service.id === oneB.serviceId) JOURNEY.mark("check");
+  }
+
   async function live(address, slug) {
     var box = document.getElementById("detail");
     box.hidden = false; box.innerHTML = '<p class="muted">Checking ' + esc(address) + ' in your browser… (this takes some seconds)</p>';
@@ -186,19 +222,15 @@
       var bundle = slug ? await published(slug) : null;
       var raw = await SPIICheck.check(address, bundle ? { bundle: bundle, descUrl: CAT + "services/" + slug + ".json" } : {});
       var r = SPIICheck.summarise(raw, FW, bundle ? { name: bundle.service.name, addressSource: "the address of the weekly check", descriptionUrl: CAT + "services/" + slug + ".json" } : {});
-      var file = (slug || "address-" + new URL(r.address).hostname.replace(/[^a-z0-9]+/gi, "-")) + "-" + r.checkedOn.slice(0, 10) + ".json";
       var js = journeyFor(address, slug);
       if (js && !bundle && js.service.name) r.name = js.service.name;
-      var oneB = SPIICheck.to1b(r, FW, bundle && bundle.service.description);
-      // the service's catalogue id: 1B finds the same infrastructure again and only fills what is still empty
       var sid = js ? js.service.id : slug ? "surf-node:servicebundle:" + slug : "";
-      if (sid) oneB.serviceId = sid;
-      // after # (never sent to the server), so the whole report fits: 1B reads #framework= and #report=
-      var link1b = TOOL1B + "#framework=" + encodeURIComponent(location.href.split(/[?#]/)[0].replace(/[^/]*$/, "") + "data/frameworks/spii-interop-v" + FW.version + ".json") +
-        "&report=" + encodeURIComponent("data:application/json," + JSON.stringify(oneB).replace(/%/g, "%25").replace(/#/g, "%23"));
-      var blob = function (o) { return URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: "application/json" })); };
-      show(box, { report: blob(r), download: file, download1b: blob(oneB), alignmentTool: link1b, live: address + (slug ? "|" + slug : ""),
-                  catalogue: slug ? CAT + "#" + slug : null }, r);
+      // kept in this browser, the latest per service (or address), and shown in the table
+      var entry = { slug: mineSlug(address, sid), serviceId: sid, serviceSlug: slug || "", description: (bundle && bundle.service.description) || "", report: r };
+      var kept = keepMine([entry].concat(mine().filter(function (x) { return x.slug !== entry.slug; })));
+      history.replaceState(null, "", location.pathname + (kept ? "#" + entry.slug : "#check"));
+      rows();
+      showMine(entry, box, true);
       if (js) JOURNEY.mark("check");
     } catch (e) { box.innerHTML = '<p class="err">The check stopped (' + esc(e.message) + ').</p>'; }
   }
@@ -208,6 +240,8 @@
     live(a, pending && pending.address === a ? pending.slug : null);
   });
   document.getElementById("detail").addEventListener("click", function (e) {
+    var d = e.target.closest("[data-drop]");
+    if (d) { var gone = d.getAttribute("data-drop"); keepMine(mine().filter(function (x) { return x.slug !== gone; })); history.replaceState(null, "", location.pathname); document.getElementById("detail").hidden = true; rows(); return; }
     var b = e.target.closest("[data-live]"); if (!b) return; var v = b.getAttribute("data-live").split("|"); live(v[0], v[1] || null);
   });
 
@@ -218,6 +252,14 @@
       if (/^https?:\/\/[^\s"'<>]+$/i.test(a)) { document.getElementById("live-url").value = a; pending = { address: a, slug: m[2] || "" }; }
       history.replaceState(null, "", location.pathname + "#check");
       document.getElementById("check").scrollIntoView({ block: "start" }); document.querySelector("#live button").focus();
+      return;
+    }
+    if (/^#mine-/.test(location.hash)) {
+      var own = mine().filter(function (x) { return "#" + x.slug === location.hash; })[0], b = document.getElementById("detail");
+      document.querySelectorAll("tr.sel").forEach(function (t) { t.classList.remove("sel"); });
+      if (!own) { b.hidden = true; return; }
+      var row = document.querySelector('tr[data-slug="' + CSS.escape(own.slug) + '"]'); if (row) row.classList.add("sel");
+      b.hidden = false; showMine(own, b, false); b.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
     var slug = decodeURIComponent(location.hash.slice(1)), s = IDX && IDX.services.find(function (x) { return x.slug === slug; });
@@ -233,7 +275,7 @@
   function show(box, s, r) {
     var sc = r.score, res = r.guidelinesResults;
     var h = '<div class="d-head"><div><span class="kicker">Assessment</span><h2>' + esc(r.name) + '</h2>' +
-      '<div class="small muted">Checked ' + (r.inBrowser ? "in your browser just now" : "on " + esc(String(r.checkedOn || "").slice(0, 10))) + ' at <a href="' + href(r.address) + '">' + esc(r.address) + '</a> (' + esc(r.addressSource) + ') against the guidelines, ' + esc(r.guidelinesVersion) + '.</div></div>' +
+      '<div class="small muted">Checked ' + (r.inBrowser ? (s.fresh ? "in your browser just now" : "in this browser on " + esc(String(r.checkedOn || "").slice(0, 10))) : "on " + esc(String(r.checkedOn || "").slice(0, 10))) + ' at <a href="' + href(r.address) + '">' + esc(r.address) + '</a> (' + esc(r.addressSource) + ') against the guidelines, ' + esc(r.guidelinesVersion) + '.</div></div>' +
       '<div><div class="score">' + num(sc.valid) + ' <small>of ' + num(sc.checked) + ' valid</small></div><div class="small muted">critical: ' + num(sc.criticalValid) + ' of ' + num(sc.critical) + ' · ' + num(sc.manual) + ' for a person</div></div></div>';
     if (r.inBrowser && r.summary["not-checked"]) h += '<div class="note"><b>' + num(r.summary["not-checked"]) + ' recommendation(s) not checked in the browser:</b> this page was not allowed to read the files (the site sends no CORS header, G1.8) or could not reach them. That says nothing about whether they exist. <a href="' + href(fullCheck(r.address)) + '">Ask for the full check</a>.</div>';
     else if (r.reachable === false) h += '<div class="note"><b>The site refused the automatic checker</b> (HTTP ' + esc(r.homeStatus) + '), so what could not be fetched is marked “not checked”, not “not found”. The results from the description in the catalogue (G2) still count. 3B does not try to get around such a refusal; ask the provider to allow the checker, or to give <code>catalogue.checkAddress</code> for the tool itself.</div>';
@@ -245,7 +287,9 @@
       (s.catalogue ? '<a class="btn" href="' + href(s.catalogue) + '">See it in the catalogue</a>' : "") +
       (r.descriptionUrl ? '<a class="btn" href="' + href(r.descriptionUrl) + '">Description (JSON)</a>' : "") +
       '<a class="btn" href="' + href(s.report) + '"' + (s.download ? ' download="' + esc(s.download) + '"' : "") + '>' + (s.download ? "Download the report (JSON)" : "Report (JSON)") + '</a>' +
-      (s.download1b ? '<a class="btn" href="' + href(s.download1b) + '" download="' + esc(s.download.replace(/\.json$/, ".1b.json")) + '">Download for 1B (JSON)</a>' : "") + '</div>';
+      (s.download1b ? '<a class="btn" href="' + href(s.download1b) + '" download="' + esc(s.download.replace(/\.json$/, ".1b.json")) + '">Download for 1B (JSON)</a>' : "") +
+      (s.mine ? '<button type="button" class="btn" data-drop="' + esc(s.mine) + '">Remove from this browser</button>' : "") + '</div>' +
+      (s.mine ? '<p class="small muted">This check is kept in this browser only, in the table above. The weekly check of the catalogue does not change it.</p>' : "");
     FW.sections.forEach(function (sec) {
       var ps = sec.principles;
       var n = ps.filter(function (p) { return res[p.guideline] && res[p.guideline].verdict === "valid"; }).length, auto = ps.filter(function (p) { return res[p.guideline]; }).length;

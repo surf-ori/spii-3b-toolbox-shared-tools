@@ -28,3 +28,5 @@ jobs:
         run: node test/compare.mjs
       - name: The page with hostile data
         run: node test/test-xss.mjs
+      - name: Checks in the browser are kept and shown in the table
+        run: node test/test-browser-checks.mjs
