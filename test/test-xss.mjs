@@ -51,7 +51,7 @@ await page.route("**/*", (route) => {
   if (u === SITE + "reports/index.json") return route.fulfill({ contentType: "application/json", body: json(index) });
   if (u === SITE + "reports/evil.json") return route.fulfill({ contentType: "application/json", body: json(report) });
   if (u.startsWith(SITE)) {
-    const path = ROOT + (decodeURIComponent(new URL(u).pathname.slice("/spii-3b-toolbox-shared-tools/".length)) || "index.html");
+    const path = ROOT + ((decodeURIComponent(new URL(u).pathname.slice("/spii-3b-toolbox-shared-tools/".length)) || "index.html").replace(/\/$/, "/index.html"));
     if (!existsSync(path)) return route.fulfill({ status: 404, body: "" });
     return route.fulfill({ body: readFileSync(path), contentType: path.endsWith(".html") ? "text/html" : path.endsWith(".js") ? "text/javascript" : "application/json" });
   }
@@ -79,7 +79,7 @@ const scan = async (what) => {
   if (f.srcs.length) fail(`${what}: javascript: or data: sources: ${f.srcs.join(", ")}`);
 };
 
-await page.goto(SITE + "#evil", { waitUntil: "networkidle" });
+await page.goto(SITE + "checks/#evil", { waitUntil: "networkidle" });
 await page.waitForFunction(() => /Assessment/.test(document.querySelector("#detail").textContent), null, { timeout: 10000 }).catch(() => fail("the weekly report did not open"));
 await scan("weekly report");
 

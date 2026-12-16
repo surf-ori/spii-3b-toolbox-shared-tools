@@ -19,7 +19,7 @@ const ctx = await browser.newContext();
 await ctx.route("**/*", (route) => {
   const u = route.request().url();
   if (u.startsWith(SITE)) {
-    const path = ROOT + (decodeURIComponent(new URL(u).pathname.slice("/spii-3b-toolbox-shared-tools/".length)) || "index.html");
+    const path = ROOT + ((decodeURIComponent(new URL(u).pathname.slice("/spii-3b-toolbox-shared-tools/".length)) || "index.html").replace(/\/$/, "/index.html"));
     if (!existsSync(path)) return route.fulfill({ status: 404, body: "" });
     return route.fulfill({ body: readFileSync(path), contentType: path.endsWith(".html") ? "text/html" : path.endsWith(".js") ? "text/javascript" : "application/json" });
   }
@@ -38,7 +38,7 @@ const runCheck = async () => {
   await page.waitForFunction(() => /Checked in your browser just now/.test(document.querySelector("#detail").textContent), null, { timeout: 20000 });
 };
 
-await page.goto(SITE, { waitUntil: "networkidle" });
+await page.goto(SITE + "checks/", { waitUntil: "networkidle" });
 const weekly = await page.locator("#rows tr").count();
 check("no browser checks yet: only the weekly ones", (await mineRows().count()) === 0 && weekly >= 16, String(weekly));
 await runCheck();
@@ -64,7 +64,7 @@ await page.evaluate((X) => localStorage.setItem("spii-3b.browser-checks.v1", JSO
   { slug: '"><img src=x onerror="window.__x=3">', report: { name: "bad id", guidelinesResults: {} } },
   "not an entry", null,
 ])), X);
-await page.goto(SITE + "#mine-hostile", { waitUntil: "networkidle" });
+await page.goto(SITE + "checks/#mine-hostile", { waitUntil: "networkidle" });
 await page.reload({ waitUntil: "networkidle" }); // only the # changed: no new page load
 await page.waitForTimeout(500);
 for (const el of await page.locator("#rows tr:has(.mine-tag), #detail a, #detail .obs").all()) await el.hover({ timeout: 300 }).catch(() => {});
