@@ -30,7 +30,7 @@ jobs:
         run: node test/test-xss.mjs
       - name: Checks in the browser are kept and shown in the table
         run: node test/test-browser-checks.mjs
-      # the assessment tool is SPII 1B's app in this jacket: test it with 1B and the design system as they are on main
+      # the assessment tool is SPII 1B's app in this jacket: test it with 1B, the design system and the catalogue as they are on main
       - uses: actions/checkout@v4
         with:
           repository: surf-ori/spii-1b-principles-alignment-tool
@@ -39,5 +39,9 @@ jobs:
         with:
           repository: surf-ori/spii-design-system
           path: _ds
-      - name: The assessment tool (1B's app with the guidelines, the automatic checks, the journey)
-        run: B1_DIR=_1b DS_DIR=_ds node test/test-tool.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: surf-ori/eosc-services-catalog
+          path: _cat
+      - name: The assessment tool (1B's one app with the guidelines, the automatic checks, the catalogue as Overview)
+        run: B1_DIR=_1b DS_DIR=_ds CAT_DIR=_cat node test/test-tool.mjs

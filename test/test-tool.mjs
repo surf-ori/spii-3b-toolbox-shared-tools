@@ -1,7 +1,7 @@
 // The Interoperability Assessment Tool: SPII 1B's assessment tool in its 3B jacket (index.html), with the
 // interoperability guidelines as its framework and 3B's automatic checks; the weekly checks on checks/.
 // The sites come from local checkouts: this one, ../spii-1b-principles-alignment-tool (B1_DIR) and
-// ../spii-design-system (DS_DIR).
+// ../spii-design-system (DS_DIR) and ../eosc-services-catalog (CAT_DIR, the catalogue the one app shows as its Overview).
 //
 //   node test/test-tool.mjs
 import { readFileSync, existsSync, statSync } from "node:fs";
@@ -12,7 +12,7 @@ import path from "node:path";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const HERE = fileURLToPath(new URL("..", import.meta.url));
 const dir = (env, name) => path.resolve(process.env[env] || path.join(HERE, "..", name)) + "/";
-const SITES = { "spii-3b-toolbox-shared-tools": HERE, "spii-1b-principles-alignment-tool": dir("B1_DIR", "spii-1b-principles-alignment-tool"), "spii-design-system": dir("DS_DIR", "spii-design-system") };
+const SITES = { "spii-3b-toolbox-shared-tools": HERE, "spii-1b-principles-alignment-tool": dir("B1_DIR", "spii-1b-principles-alignment-tool"), "spii-design-system": dir("DS_DIR", "spii-design-system"), "eosc-services-catalog": dir("CAT_DIR", "eosc-services-catalog") };
 const GH = "https://surf-ori.github.io/", T3B = GH + "spii-3b-toolbox-shared-tools/", T1B = GH + "spii-1b-principles-alignment-tool/";
 const OTHER = "https://tool.example.test/";
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
@@ -32,7 +32,6 @@ await ctx.route("**/*", (route) => {
       if (existsSync(f) && statSync(f).isDirectory()) f = path.join(f, "index.html");
       return existsSync(f) ? route.fulfill({ body: readFileSync(f), contentType: TYPES[path.extname(f)] || "application/octet-stream" }) : route.fulfill({ status: 404, body: "" });
     }
-    if (site === "eosc-services-catalog") return route.fulfill({ status: 404, body: "" }); // no description: the checks run from the address alone
     return route.continue(); // the 2A taxonomy
   }
   if (u.origin + "/" === OTHER) // a tool with an API catalogue that lists nothing, readable from the browser
@@ -60,7 +59,7 @@ let d = await db();
 const inf = () => d.infras.find((i) => i.serviceId === SID);
 check("the journey's link opens that infrastructure, its address filled in", d.infras.length === 1 && inf() && inf().checkAddress === OTHER && (await page.locator("#i-check-addr").inputValue()) === OTHER, JSON.stringify(d.infras));
 check("answers from 3B's earlier form are taken over (a bad id is dropped)", inf().alignments["spii-interop"]["spii-f1"].level === "progress" && Object.keys(inf().alignments["spii-interop"]).length === 1);
-check("the journey bar is on the step Interoperability and offers the next step", (await page.locator('#journey [aria-current="step"]').innerText()).includes("Interoperability") && /Next: Principles \(1B\)/.test(await page.locator("#journey .spii-journey__next").innerText()));
+check("the step bar is on Interoperability, Describe done (the journey's service)", (await page.locator('.i-step[aria-current="step"]').innerText()).includes("Interoperability") && (await page.locator('.i-step[data-step="describe"].done').count()) === 1 && (await page.locator('.i-step[data-step="principles"].done').count()) === 0, await page.locator(".i-stepbar").innerText());
 
 // run the checks: they fill in what they can see, the person's answers stay
 await page.locator('.p-row').first().waitFor();
@@ -90,7 +89,7 @@ await page.evaluate(() => { location.hash = ""; });
 const one = await db();
 check("1B shows the same infrastructure, on POSI, its interoperability answers kept apart", one.infras.length === 1 && one.activeFw === "posi" && one.activeFw3b === "spii-interop" && one.infras[0].alignments["spii-interop"]["spii-f1"].level === "progress");
 await page.click("#btn-framework");
-check("1B's framework list has no interoperability framework", !(await page.locator("#fw-select .fw-opt").evaluateAll((os) => os.map((o) => o.dataset.id))).some((id) => /^spii-interop/.test(id)));
+check("1B's Overview: the principle frameworks, no interoperability framework", !(await page.locator("#fw-select .fw-opt").evaluateAll((os) => os.map((o) => o.dataset.id))).some((id) => /^spii-interop/.test(id)));
 
 // the weekly checks page: the check in this browser on top, a link to assess it in the tool
 await page.goto(T3B + "checks/", { waitUntil: "networkidle" });
@@ -100,10 +99,14 @@ const href = await page.locator('#detail a.btn-primary').getAttribute("href");
 check("its detail links to the assessment tool for that infrastructure", /\/spii-3b-toolbox-shared-tools\/#check=https%3A%2F%2Ftool\.example\.test%2F&service=example-tool$/.test(href), href);
 check("the weekly page no longer has its own answer form", (await page.locator("#detail [data-ans], #detail [data-fill]").count()) === 0);
 
-// an empty browser: the 3B welcome
+// an empty browser: the one app's Overview, the service catalogue; + Add infrastructure: the three steps, a new one on Interoperability
 await page.evaluate(() => localStorage.clear());
-await page.goto(T3B, { waitUntil: "networkidle" }); await page.waitForSelector("#view > *");
-check("an empty browser: the 3B welcome, without POSI's tour or examples", /Assess how frictionless/.test(await page.locator(".welcome h1").innerText()) && !(await page.locator("#w-examples, #w-tour").count()) && await page.locator("#btn-tour").isHidden());
+await page.goto(T3B, { waitUntil: "networkidle" }); await page.waitForSelector("#view #catalogue-app #cards article", { timeout: 15000 });
+check("an empty browser: the Overview is the service catalogue, without POSI's tour", (await page.locator(".tab").count()) === 2 && await page.locator("#btn-tour").isHidden());
+await page.click(".tab.add"); await page.waitForSelector(".routes .route");
+check("+ Add infrastructure: the three steps, without POSI's examples", (await page.locator(".routes .route").count()) === 3 && (await page.locator("#a-examples").count()) === 0);
+await page.click('[data-new="interop"]'); await page.waitForSelector("#i-check-run");
+check("Assess a new infrastructure: its Interoperability step", /\/interoperability$/.test(new URL(page.url()).hash) && /SPII Interop/.test(await page.locator("#i-fw").innerText()), page.url());
 check("nothing ran from stored values", (await page.evaluate(() => window.__x)) === undefined);
 check("no page errors", errors.length === 0, errors.join(" | "));
 await browser.close();
