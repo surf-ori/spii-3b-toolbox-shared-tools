@@ -240,7 +240,7 @@ def write_index(out_dir: Path, fw: dict):
             "checkedOn": r["checkedOn"], "score": r["score"], "summary": r["summary"], "reachable": r.get("reachable", True), "homeStatus": r.get("homeStatus"),
             "verdicts": {gid: g["verdict"] for gid, g in r["guidelinesResults"].items()},
             "report": report_url,
-            "assessment": SITE + "#" + slug,
+            "assessment": SITE + "checks/#" + slug,
             "principles": TOOL_1B + "?report=" + quote(SITE + "reports/" + slug + ".principles.json", safe=":/") if r.get("serviceId") else None,
             "catalogue": CATALOGUE_SITE + "#" + slug if r.get("serviceId") else None,
         })
