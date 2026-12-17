@@ -95,6 +95,130 @@ QUESTIONS = {
         ("useful", "detailed provenance (PROV-O)"),
         ("useful", "contributor roles with CRediT")]),
 }
+# The same for Part C (G1.1-G4.7): the elements each recommendation names, from its text in the guidelines.
+# Each element carries the recommendation's own level; "?" marks what applies only where the tool offers it
+# ("where available", "may", "where …"). Questions whose choices all depend on that leave the level to the person.
+QUESTIONS.update({
+    "G1.1": ("What does the API catalogue of your service offer?", [
+        ("critical", "a catalogue of its machine interfaces at /.well-known/api-catalog"),
+        ("critical", "served as a Link Set (application/linkset+json, RFC 9264)"),
+        ("critical", "per interface: human-readable documentation (service-doc)"),
+        ("critical", "per interface: a machine-readable description, such as an OpenAPI document (service-desc)"),
+        ("critical?", "per interface: a status or metadata endpoint (service-meta), where available")]),
+    "G1.2": ("Where is the service description of your service published and linked?", [
+        ("critical", "at a stable address"),
+        ("critical", "linked from the API catalogue"),
+        ("critical", "linked from the home page with describedby")]),
+    "G1.3": ("Which FAIR Signposting links do the landing pages of the research objects in your service carry?", [
+        ("important", "cite-as"), ("important", "describedby"), ("important", "item"), ("important", "license"),
+        ("important", "type"), ("important", "author"), ("important", "a linkset (level 2)")]),
+    "G1.4": ("What does your service list next to its own interfaces?", [
+        ("important", "the data contracts it offers"),
+        ("important", "the data contracts it consumes"),
+        ("important", "the tools at the other end")]),
+    "G1.5": ("If your service takes part in hand-overs by notification: how can its inbox be found?", [
+        ("important", "a Linked Data Notifications (LDN) inbox"),
+        ("important", "a link with relation http://www.w3.org/ns/ldp#inbox on the home page or landing pages"),
+        ("important", "a link with relation https://eventnotifications.net/profile naming the community profile, such as COAR Notify"),
+        ("important", "the inbox and its service description listed in the API catalogue")]),
+    "G1.6": ("How does your service keep track of compatible services?", [
+        ("useful", "a table of compatible services, harvested from its partners' catalogues"),
+        ("useful", "a link to its own catalogue when it starts using another tool's contract"),
+        ("useful?", "a notification announcing the new relation (Announce; COAR Notify Announce Relationship)")]),
+    "G1.7": ("Which registered well-known addresses does your service publish, for the functions it offers?", [
+        ("useful?", "/.well-known/resourcesync: a ResourceSync Source Description"),
+        ("useful?", "/.well-known/void: a VoID description of a Linked Data set or SPARQL endpoint"),
+        ("useful?", "/.well-known/openid-configuration, for sign-in"),
+        ("useful?", "/.well-known/oauth-protected-resource (RFC 9728), for protected APIs"),
+        ("useful?", "/.well-known/security.txt (RFC 9116): whom to tell about a security problem")]),
+    "G1.8": ("Which public files of your service are served with Access-Control-Allow-Origin: *?", [
+        ("useful", "the API catalogue"), ("useful", "the service description"), ("useful", "the data contracts"),
+        ("useful?", "the MCP Server Card"), ("useful?", "ard.json"), ("useful?", "the RSL file"),
+        ("useful?", "the registered well-known files (G1.7)")]),
+    "G2.1": ("Which required fields does the service description (EOSC Service Bundle) of your service have?", [
+        ("critical", "id"), ("critical", "name"), ("critical", "webpage"), ("critical", "description"),
+        ("critical", "scientific domains"), ("critical", "categories"), ("critical", "target users"),
+        ("critical", "language availabilities"), ("critical", "technology readiness level"), ("critical", "order type")]),
+    "G2.2": ("How does the description classify your service?", [
+        ("critical", "with the EOSC service classification")]),
+    "G2.3": ("What does the description say about the place of your service on the landscape?", [
+        ("important", "the research object types it serves, with the ids of the 2A taxonomy"),
+        ("important", "the research activities it supports, with the ids of the 2A taxonomy")]),
+    "G2.4": ("What does the description of your service link?", [
+        ("important", "the API catalogue (G1.1)"),
+        ("important?", "the data contracts (G3)"),
+        ("important?", "an MCP server (G4)")]),
+    "G2.5": ("Where is your service registered?", [
+        ("important", "in the catalogue of an EOSC Node"),
+        ("important", "harvested from there by the EOSC EU Node")]),
+    "G2.6": ("How are the endpoints and the software of your service described?", [
+        ("important", "each endpoint in the API catalogue as a dcat:DataService (DCAT 3)"),
+        ("important", "with its endpoint URL"),
+        ("important", "with its endpoint description (the OpenAPI document)"),
+        ("important", "with the datasets it serves"),
+        ("important", "the software behind the tool with CodeMeta (version and licence)")]),
+    "G3.1": ("What does your service do for every exchange it offers?", [
+        ("critical", "a data contract in the Open Data Contract Standard (ODCS v3.2.0)"),
+        ("critical", "published"),
+        ("critical", "linked from the API catalogue (G1.4)")]),
+    "G3.2": ("What do the data contracts of your service state?", [
+        ("critical", "the research object it delivers"),
+        ("critical", "at least the FAIR elements of Part B for that object"),
+        ("critical", "the research object type (2A id)"),
+        ("critical", "the interaction type (PRISM)"),
+        ("critical", "the research activities before and after (2A ids)"),
+        ("critical", "quality, completeness and freshness"),
+        ("critical", "owner and contact"),
+        ("critical", "version and change policy")]),
+    "G3.3": ("How were the data contracts of your service designed?", [
+        ("important", "with the tools that consume them")]),
+    "G3.4": ("How can the data contracts of your service be tested?", [
+        ("important", "automatically, for example with the Data Contract CLI"),
+        ("important?", "where the schema is an RDF application profile: the contract links its SHACL or LinkML shapes")]),
+    "G3.5": ("Which community standards do the data contracts of your service point to, where they exist?", [
+        ("important?", "OpenAPI for the endpoint and its schema"),
+        ("important?", "ODRL for conditions that go beyond a licence (IR3)"),
+        ("important?", "the RDA DMP Common Standard for machine-actionable DMPs"),
+        ("important?", "RO-Crate for packaging"),
+        ("important?", "DataCite relation types for links between research objects")]),
+    "G3.6": ("If a hand-over of your service is a request or an announcement: how does the contract describe it?", [
+        ("important", "Linked Data Notifications that carry Activity Streams 2.0 messages"),
+        ("important", "the pattern: one-way (Announce; Create, Update, Remove) or request and response (Offer, Accept or Reject; Undo)"),
+        ("important", "the community profile, such as COAR Notify"),
+        ("important", "the inbox (G1.5)"),
+        ("important", "notifications link to the research object and the service result, rather than carrying their metadata")]),
+    "G3.7": ("If the two sides of an exchange use different schemas or vocabularies: how is the mapping given?", [
+        ("important", "the contract links the mapping"),
+        ("important", "simple correspondences in SSSOM, with SKOS mapping relations"),
+        ("important?", "crosswalks that transform records, described with the FAIR mappings metadata model"),
+        ("important", "mappings and the elements they map have unique, persistent identifiers"),
+        ("important?", "published in a mapping registry, once the EOSC Federation offers one")]),
+    "G4.1": ("Does your service offer an MCP server?", [
+        ("useful", "an MCP server for the interfaces of its data contracts, as code or as a running service")]),
+    "G4.2": ("Where does your service point agents to its MCP server?", [
+        ("useful", "in its API catalogue (G1.1), with its server.json"),
+        ("useful", "in its service description (G2.4)"),
+        ("useful?", "from a landing page, with Signposting"),
+        ("useful?", "an Agentic Resource Discovery document at /.well-known/ard.json"),
+        ("useful?", "for an agent of its own: an A2A agent card at /.well-known/agent-card.json")]),
+    "G4.3": ("What do the MCP tools of your service say about their exchange?", [
+        ("useful", "each MCP tool refers to the data contract (G3) of the exchange it performs")]),
+    "G4.4": ("How do agents get access to the MCP server of your service?", [
+        ("useful", "OAuth 2.1 for authorisation"),
+        ("useful", "protected resource metadata at /.well-known/oauth-protected-resource (RFC 9728)"),
+        ("useful?", "agents are asked to sign in, with limits set")]),
+    "G4.5": ("How does your service state what AI systems may do with its content?", [
+        ("useful", "a license.xml file in Really Simple Licensing (RSL 1.0)"),
+        ("useful", "it permits or prohibits uses such as ai-train, ai-input, ai-all and search"),
+        ("useful", "pointed to by a License: line in robots.txt, or a <link rel=\"license\" type=\"application/rsl+xml\">"),
+        ("useful?", "it refers to an open licence such as Creative Commons")]),
+    "G4.6": ("If your service holds datasets meant for machine learning: how are they described?", [
+        ("useful", "a Croissant description in JSON-LD (MLCommons, version 1.0)"),
+        ("useful", "with their files, record sets, fields and how they relate")]),
+    "G4.7": ("When an agent works for your service: what does the result record?", [
+        ("useful", "which tool or model made it"), ("useful", "from which inputs"), ("useful", "in which version"),
+        ("useful", "whether a person reviewed it"), ("useful?", "recorded with PROV-O")]),
+})
 
 # Where the one app (1B, 2B and 3B) does a step for you: added to "What to do" of these recommendations.
 IN_THE_TOOL = {
