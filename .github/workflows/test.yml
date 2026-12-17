@@ -1,6 +1,7 @@
 name: Test the checks
 
-# spii_check on a recorded site, and checker.js (in Chromium) against it: they must give the same verdicts.
+# spii_check on a recorded site, and checker.js (in Chromium) against it: they must give the same verdicts; the checks
+# API (checks_api/) and its container.
 on:
   push:
     branches: [main]
@@ -17,9 +18,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml jsonschema pytest
-      - name: The checks (spii_check)
+      - run: pip install -r checks_api/requirements.txt pytest httpx
+      - name: The checks (spii_check) and the checks API (checks_api)
         run: pytest -q test
+      - name: The checks API's container builds and answers
+        run: |
+          docker build -t spii-3b-checks .
+          docker run -d --name checks -p 8001:8000 spii-3b-checks
+          for i in $(seq 1 20); do curl -fs localhost:8001/healthz && break; sleep 1; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8001/api/check -H 'content-type: application/json' -d '{"address":"http://127.0.0.1/"}')" = 422
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

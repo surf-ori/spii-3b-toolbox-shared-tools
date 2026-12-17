@@ -108,9 +108,12 @@ def notes(g: dict) -> str:
     return "Checked automatically by SPII 3B. " + " | ".join(parts)
 
 
-def assess(slug: str, bundle: dict, address: str, source: str, sc, fw: dict) -> dict:
-    home = sc.http_fetch(address)
-    report = sc.check(address, een_model=EEN_MODEL)
+def assess(slug: str, bundle: dict, address: str, source: str, sc, fw: dict, fetch=None) -> dict:
+    """The report of one service (or address). `fetch` defaults to spii_check's own (public addresses only); the
+    checks API (checks_api/) passes one that also keeps to a time limit."""
+    fetch = fetch or sc.http_fetch
+    home = fetch(address)
+    report = sc.check(address, fetch=fetch, een_model=EEN_MODEL)
     refused = home.status in REFUSED
     if refused:  # a refusal says nothing about what the site offers
         for r in report["results"]:
