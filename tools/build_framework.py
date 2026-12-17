@@ -25,22 +25,91 @@ SOURCE = GUIDELINES + "draft.md"
 AUTO = {"A1", "G1.1", "G1.2", "G1.3", "G1.4", "G1.5", "G1.7", "G1.8", "G2.1", "G2.2", "G2.3", "G2.4", "G2.5", "G2.6",
         "G3.1", "G3.2", "G4.1", "G4.2", "G4.3", "G4.4", "G4.5"}
 SECTIONS = [  # (title, guideline ids by prefix, anchor in the guidelines, part)
-    ("Part B · Findable", ("F1", "F2", "F3"), "3-findable", "B"),
-    ("Part B · Accessible", ("A1",), "4-accessible", "B"),
-    ("Part B · Interoperable and reusable", ("IR1", "IR2", "IR3", "IR4"), "5-interoperable-and-reusable", "B"),
-    ("G1 · Decentralised tool discovery", ("G1.",), "g1-decentralised-tool-discovery", "C"),
-    ("G2 · Tool and service description", ("G2.",), "g2-tool-and-service-description", "C"),
-    ("G3 · Open data contracts", ("G3.",), "g3-open-data-contracts", "C"),
-    ("G4 · Agent access (AI readiness)", ("G4.",), "g4-agent-access-ai-readiness", "C"),
+    ("Findable", ("F1", "F2", "F3"), "3-findable", "B"),
+    ("Accessible", ("A1",), "4-accessible", "B"),
+    ("Interoperable and reusable", ("IR1", "IR2", "IR3", "IR4"), "5-interoperable-and-reusable", "B"),
+    ("Decentralised tool discovery (G1)", ("G1.",), "g1-decentralised-tool-discovery", "C"),
+    ("Tool and service description (G2)", ("G2.",), "g2-tool-and-service-description", "C"),
+    ("Open data contracts (G3)", ("G3.",), "g3-open-data-contracts", "C"),
+    ("Agent access, AI readiness (G4)", ("G4.",), "g4-agent-access-ai-readiness", "C"),
 ]
-# Part B is about the research objects, Part C about the service (guidelines, section 2), with their GORC elements
+# The two kinds of interoperability (guidelines, section 2), named by what they are about rather than by the
+# guidelines' part letters, with their GORC elements. The assessment shows them above their sections.
 PARTS = {
-    "B": {"title": "Part B · Research objects", "about": "The FAIR metadata of the research objects the service holds (publications, data, software).",
+    "B": {"title": "Interoperability of the research objects in your service",
+          "about": "Can the research objects in your service (publications, data, software) be found, accessed and read "
+                   "for reuse, by people and by machines? These are the FAIR metadata recommendations (Part B of the guidelines).",
           "gorc": {"primary": ["research-objects", "interoperability", "standards"], "secondary": []}},
-    "C": {"title": "Part C · The service", "about": "How the service is found, described, connected to other tools and used by agents.",
+    "C": {"title": "Interoperability of the service",
+          "about": "Can your service talk with the other services in the ecosystem and exchange research objects with them: "
+                   "be found, describe itself, promise its data exchanges in open data contracts, and be reachable for AI "
+                   "agents? These are the recommendations for the hand-over between tools (Part C of the guidelines).",
           "gorc": {"primary": ["services", "interoperability", "standards"], "secondary": ["ict"]}},
 }
+# A concrete question per Part B recommendation, answered by ticking what the records have. The choices follow the
+# lists of the guidelines (draft.md, Part B); each carries the level the guidelines give it ("?": if applicable).
+# All choices of the highest level (critical, then recommended, important, useful) ticked means compliant, some of
+# them making progress, none not compliant; choices marked "if applicable" do not count for that.
+QUESTIONS = {
+    "F1": ("Which persistent identifiers do the records of the research objects in your service carry?", [
+        ("critical", "publications and datasets: a DOI (or a Handle for publications)"),
+        ("critical", "software: a DOI or a SWHID"),
+        ("critical", "people: ORCID or ISNI"),
+        ("critical", "affiliations: ROR"),
+        ("important", "funding: the funder's ROR with a grant DOI, or with the grant number"),
+        ("important", "versions: each version its own PID, related to the earlier one"),
+        ("important", "RAiD for research projects"),
+        ("useful", "PIDINST for instruments"),
+        ("useful", "IGSN for samples")]),
+    "F2": ("Which of these elements are in the records of the research objects in your service?", [
+        ("critical", "resource type"), ("critical", "name or title"), ("critical", "creator"), ("critical", "creation date"),
+        ("critical", "date of open availability"), ("critical", "version"),
+        ("important?", "publisher (if applicable)")]),
+    "F3": ("In which format and schemas does your service exchange the metadata of its research objects?", [
+        ("recommended", "JSON-LD as the serialisation"),
+        ("recommended", "a recommended schema for each kind of object it holds: DCAT for research data, CodeMeta (or schema.org) for research software, the OpenAIRE Guidelines for publications"),
+        ("recommended?", "RO-Crate, where a set of related resources is exchanged as one package"),
+        ("important", "schema.org in JSON-LD for discovery, for example embedded in the landing page")]),
+    "A1": ("Through which routes can machines retrieve the metadata of the research objects in your service?", [
+        ("recommended", "JSON-LD embedded in, or linked from, the landing page of each resource"),
+        ("recommended", "a sitemap that lists the landing pages"),
+        ("recommended", "FAIR Signposting on the landing pages"),
+        ("useful", "OAI-PMH, to harvest a collection"),
+        ("useful", "an API endpoint documented with OpenAPI"),
+        ("useful", "a SPARQL endpoint"),
+        ("useful", "COAR Notify, for notifications about new or changed resources"),
+        ("useful", "FAIRiCat, to advertise the available interfaces"),
+        ("useful", "a bulk download in an open, documented format such as Apache Parquet")]),
+    "IR1": ("Which vocabularies do the records of the research objects in your service use?", [
+        ("important", "COAR Resource Types for the resource type"),
+        ("important", "COAR Access Rights for the access status"),
+        ("useful", "IRI-identified controlled vocabularies chosen by the domain")]),
+    "IR2": ("What do the records of the research objects in your service say about access and reuse?", [
+        ("critical", "the access status in every record: open, embargoed, restricted or metadata only (COAR Access Rights)"),
+        ("critical", "the licence as an IRI (SPDX or Creative Commons)")]),
+    "IR3": ("If access to some research objects is restricted: how are the conditions stated?", [
+        ("useful", "machine-readable conditions in ODRL, linked from the record")]),
+    "IR4": ("Which provenance, attribution and credit do the records of the research objects in your service carry?", [
+        ("important", "RAiD for research projects"),
+        ("important", "relations to source output and versions (for example IsDerivedFrom, IsNewVersionOf, IsSupplementTo)"),
+        ("useful", "detailed provenance (PROV-O)"),
+        ("useful", "contributor roles with CRediT")]),
+}
 
+# Where the one app (1B, 2B and 3B) does a step for you: added to "What to do" of these recommendations.
+IN_THE_TOOL = {
+    "G1.1": "In this tool: fill in the machine interfaces in the Describe step; under “Files for your web server” it makes "
+            "this api-catalog file for you to download.",
+    "G1.2": "In this tool: the Describe step makes eosc-service.json, the api-catalog that lists it, and the <link> for your "
+            "home page, under “Files for your web server”.",
+    "G2.1": "In this tool: what you fill in in the Describe step is this EOSC Service Bundle. Download it as eosc-service.json "
+            "under “Files for your web server”, put it on your server at the address shown, and put the api-catalog file there "
+            "too, so that machines find it (G1.1, G1.2).",
+    "G3.1": "In this tool: the Describe step makes a first data contract (ODCS) from your description and your answers on the "
+            "research objects, under “Files for your web server”. Complete it, publish it, and list it in your API catalogue.",
+    "G3.2": "In this tool: the first data contract that the Describe step makes already has the FAIR elements, marked required "
+            "where your records have them.",
+}
 
 def plain(md: str) -> str:
     """Markdown to plain text: links to their text, no emphasis or code marks, one line."""
@@ -97,10 +166,20 @@ def principle(r: dict) -> dict:
         },
         # What to do: the concrete steps from the guidelines, and the easiest route
         "improvementAction": (r["todo"][:1].upper() + r["todo"][1:] if r["todo"] else f"Follow {r['gid']} of the SPII Interoperability Guidelines.")
-                             + (f" Easiest route: {r['effort']}" if r["effort"] else ""),
+                             + (f" Easiest route: {r['effort']}" if r["effort"] else "")
+                             + (" " + IN_THE_TOOL[r["gid"]] if r["gid"] in IN_THE_TOOL else ""),
         "guideline": r["gid"], "levels": r["levels"], "effort": r["effort"], "check": r["check"], "automatic": auto,
         "sourceUrl": GUIDELINES + "#" + r["anchor"],
+        **question(r["gid"]),
     }
+
+
+def question(gid: str) -> dict:
+    if gid not in QUESTIONS:
+        return {}
+    q, choices = QUESTIONS[gid]
+    return {"question": q, "choices": [dict({"id": slug(label)[:40], "label": label, "level": level.rstrip("?")},
+                                            **({"ifApplicable": True} if level.endswith("?") else {})) for level, label in choices]}
 
 
 def main(args):
