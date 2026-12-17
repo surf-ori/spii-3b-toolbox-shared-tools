@@ -64,12 +64,12 @@ check("the step bar is on Interoperability, Describe done (the journey's service
 // run the checks: they fill in what they can see, the person's answers stay
 await page.locator('.p-row').first().waitFor();
 await page.click("#i-check-run");
-await page.waitForFunction(() => /answers filled in from the checks/.test([...document.querySelectorAll(".toast")].map((t) => t.textContent).join(" ")), null, { timeout: 30000 });
+await page.waitForFunction(() => /Checked (in your browser|by SPII 3B's checks API): /.test([...document.querySelectorAll(".toast")].map((t) => t.textContent).join(" ")), null, { timeout: 30000 });
 d = await db();
 const a = inf().alignments["spii-interop"];
 check("the checks fill in answers, marked as from the checks", a["spii-g1-1"] && a["spii-g1-1"].level === "non-compliant" && /^Checked automatically by SPII 3B\. On \d{4}-\d{2}-\d{2}/.test(a["spii-g1-1"].note), JSON.stringify(a["spii-g1-1"]));
 check("a person's answer stays (F1, not something the checks see)", a["spii-f1"].level === "progress" && a["spii-f1"].note === "DOIs for datasets only");
-check("the status says what happened", /Last checked \d{4}-\d{2}-\d{2} at https:\/\/tool\.example\.test\/: \d+ answers filled in/.test(await page.locator("#i-check-status").innerText()));
+check("the status says what happened", /Last checked \d{4}-\d{2}-\d{2} at https:\/\/tool\.example\.test\/( in your browser| by SPII 3B's checks API)?: \d+ answers filled in/.test(await page.locator("#i-check-status").innerText()));
 const kept = await page.evaluate(() => JSON.parse(localStorage.getItem("spii-3b.browser-checks.v1") || "[]"));
 check("the check is kept for the checks page and the joint summary", kept.length === 1 && kept[0].serviceId === "surf-node:servicebundle:example-tool" && kept[0].report.guidelinesResults["G1.1"]);
 const parts = await page.evaluate((sid) => (JSON.parse(localStorage.getItem("spii-dossier.parts.v1") || "{}")[sid] || {}).interoperability, SID);
@@ -84,12 +84,12 @@ check("a person's answer on a checked recommendation is kept on the next run", i
 check("the journey marks Interoperability done", (await page.evaluate(() => JSON.parse(localStorage.getItem("spii-journey.v1")).done.check)) === true);
 
 // 1B, same browser: the same infrastructure, on the principles, without the interoperability framework
-await page.goto(T1B, { waitUntil: "networkidle" }); await page.waitForSelector("#view > *");
-await page.evaluate(() => { location.hash = ""; });
+await page.goto(T1B, { waitUntil: "networkidle" }); await page.waitForSelector("#i-principles .p-row");
 const one = await db();
-check("1B shows the same infrastructure, on POSI, its interoperability answers kept apart", one.infras.length === 1 && one.activeFw === "posi" && one.activeFw3b === "spii-interop" && one.infras[0].alignments["spii-interop"]["spii-f1"].level === "progress");
+check("1B's address opens the same infrastructure on its Principles step (POSI), its interoperability answers kept apart", /\/principles$/.test(new URL(page.url()).hash) && one.infras.length === 1 && one.activeFw === "posi" && one.activeFw3b === "spii-interop" && one.infras[0].alignments["spii-interop"]["spii-f1"].level === "progress", page.url());
+await page.click("#btn-settings"); await page.check("#st-expert"); await page.keyboard.press("Escape"); // the frameworks are expert mode's
 await page.click("#btn-framework");
-check("1B's Overview: the principle frameworks, no interoperability framework", !(await page.locator("#fw-select .fw-opt").evaluateAll((os) => os.map((o) => o.dataset.id))).some((id) => /^spii-interop/.test(id)));
+check("1B's Principles step: the principle frameworks, no interoperability framework", !(await page.locator("#fw-select .fw-opt").evaluateAll((os) => os.map((o) => o.dataset.id))).some((id) => /^spii-interop/.test(id)));
 
 // the weekly checks page: the check in this browser on top, a link to assess it in the tool
 await page.goto(T3B + "checks/", { waitUntil: "networkidle" });
@@ -99,10 +99,10 @@ const href = await page.locator('#detail a.btn-primary').getAttribute("href");
 check("its detail links to the assessment tool for that infrastructure", /\/spii-3b-toolbox-shared-tools\/#check=https%3A%2F%2Ftool\.example\.test%2F&service=example-tool$/.test(href), href);
 check("the weekly page no longer has its own answer form", (await page.locator("#detail [data-ans], #detail [data-fill]").count()) === 0);
 
-// an empty browser: the one app's Overview, the service catalogue; + Add infrastructure: the three steps, a new one on Interoperability
+// an empty browser: 3B's address opens the assessment itself (December 2026 feedback): Your infrastructure, on Interoperability
 await page.evaluate(() => localStorage.clear());
-await page.goto(T3B, { waitUntil: "networkidle" }); await page.waitForSelector("#view #catalogue-app #cards article", { timeout: 15000 });
-check("an empty browser: the Overview is the service catalogue, without POSI's tour", (await page.locator(".tab").count()) === 2 && await page.locator("#btn-tour").isHidden());
+await page.goto(T3B, { waitUntil: "networkidle" }); await page.waitForSelector("#i-check-run", { timeout: 15000 });
+check("an empty browser: the Interoperability step of “Your infrastructure”, with its scale on, without POSI's tour", new URL(page.url()).hash === "#infrastructure/interoperability" && (await page.locator(".tab.infra").innerText()).trim() === "Your infrastructure" && (await page.isChecked("#i-scale")) && await page.locator("#btn-tour").isHidden(), page.url());
 await page.click(".tab.add"); await page.waitForSelector(".routes .route");
 check("+ Add infrastructure: the three steps, without POSI's examples", (await page.locator(".routes .route").count()) === 3 && (await page.locator("#a-examples").count()) === 0);
 await page.click('[data-new="interop"]'); await page.waitForSelector("#i-check-run");
