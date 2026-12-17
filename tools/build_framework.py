@@ -121,6 +121,19 @@ def main(args):
                        "FAIR metadata for every infrastructure (Part B) and the hand-over between tools (Part C, G1-G4). "
                        f"{sum(p['automatic'] for s in sections for p in s['principles'])} of them are checked automatically by the "
                        "SPII Interoperability Assessment Tool (3B); the others are assessed by a person.",
+        # About: the introduction the assessment app shows at the top of this assessment (plain text; links as [text](url))
+        "about": ("The SPII Practical Interoperability Guidelines (deliverable 3A) describe what makes an infrastructure work smoothly "
+                  "with other tools: FAIR metadata for the research objects it holds (Part B), and the hand-over between tools (Part C): "
+                  "being found, describing itself, open data contracts, and access for AI agents.\n\n"
+                  "This assessment follows those guidelines, one recommendation at a time. The automatic checks look at what machines "
+                  "can see from your infrastructure's address and fill in those answers; for a service in the catalogue, the weekly check "
+                  "of SPII 3B gives a start. You answer the rest, and explain each answer in your reflection.\n\n"
+                  "Each recommendation says what to do to meet it. Use the assessment to see where your infrastructure already connects "
+                  "well, where it does not yet, and what to do first. You can export your findings as a report for discussion and revisit "
+                  "the assessment at any time to track your progress.\n\n"
+                  f"Generated from the [SPII Practical Interoperability Guidelines]({GUIDELINES}), draft {version}, by "
+                  "[tools/build_framework.py](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/build_framework.py). "
+                  "Compliant means found and valid, making progress means found but not valid, not compliant means not found."),
         "aboutHtml": f'<p>Generated from the <a href="{GUIDELINES}">SPII Practical Interoperability Guidelines</a>, draft {version}, '
                      'by <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/build_framework.py">tools/build_framework.py</a> '
                      'of the <a href="https://surf-ori.github.io/spii-3b-toolbox-shared-tools/">Interoperability Assessment Tool (3B)</a>. '
