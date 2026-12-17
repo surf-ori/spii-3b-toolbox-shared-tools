@@ -41,6 +41,14 @@ node test/test-xss.mjs                                                          
 
 **Security.** A report holds what other sites said, so the page treats it as untrusted: text is escaped, numbers are numbers, verdicts come from the known set, and links are used only when they are http(s). `test/test-xss.mjs` serves the page a hostile weekly report and lets it check a hostile site in the browser; it fails if anything runs. The checker (`spii_check`) fetches only public http(s) addresses, also after a redirect, so a site cannot point it into the network of the machine that runs it, and reads at most 5 MB of an answer.
 
+## The checks API
+
+What a browser cannot read (a site that does not send CORS headers) a server can. [`checks_api/`](checks_api/app.py) runs the weekly check for one address on request:
+
+    POST /api/check  {"address": "https://…", "service": "<catalogue slug>"}
+
+The answer is the same report as `reports/<slug>.json` (`tools/assess.py`). SPII's assessment app asks it first when *Run the automatic checks* is pressed, and runs the checks in the browser (`checker.js`) when it cannot be reached. Its safety rules are those of the command line (`spii_check.public`: public http(s) addresses only, also after redirects and for every address a site names itself), with a time limit and a request limit per check, a few checks at a time, a few per minute per client, and CORS only for the sites that use it (`ALLOWED_ORIGINS`). Settings are in the module's docstring. Run it with `uvicorn checks_api.app:app --port 8001`, or as a container (`Dockerfile`); how it is deployed with the catalogue API: [docs/deploy in spii-overview](https://github.com/surf-ori/spii-overview/tree/main/docs/deploy). Tests: `test/test_checks_api.py`.
+
 ## Feedback
 
 This repository is also deliverable 3B's feedback tracker, part of the [SPII overview](https://surf-ori.github.io/spii-overview/). Open an issue to propose a correction, flag a gap, or suggest an addition. See the [way of working](https://surf-ori.github.io/spii-overview/#way-of-working) for how a curator reviews issues and records the outcome (accepted, rejected, or already covered) on the issue.
