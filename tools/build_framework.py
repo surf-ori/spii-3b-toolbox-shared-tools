@@ -1,7 +1,7 @@
 """Turn the SPII 3A Interoperability Guidelines into an alignment framework for the SPII 1B tool.
 
 Reads the guidelines' Markdown source (draft.md) and writes data/frameworks/spii-interop-v0.3.json in the
-framework format of the SPII Principles Alignment Assessment Tool (1B): sections with principles, each with an
+framework format of the SPII Principles Alignment Self-Assessment Tool (1B): sections with principles, each with an
 id, title, text and criteria for its three levels. Every recommendation of Part B (F1-F3, A1, IR1-IR4) and
 Part C (G1.1-G4.7) becomes a principle. The principle keeps the recommendation's level(s), effort, check and
 a link to its place in the guidelines, and says whether this tool can check it automatically.
