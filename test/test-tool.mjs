@@ -102,7 +102,7 @@ check("the weekly page no longer has its own answer form", (await page.locator("
 // an empty browser: 3B's address opens the assessment itself (December 2026 feedback): Your infrastructure, on Interoperability
 await page.evaluate(() => localStorage.clear());
 await page.goto(T3B, { waitUntil: "networkidle" }); await page.waitForSelector("#i-check-run", { timeout: 15000 });
-check("an empty browser: the Interoperability step of “Your infrastructure”, with its scale on, without POSI's tour", new URL(page.url()).hash === "#infrastructure/interoperability" && (await page.locator(".tab.infra").innerText()).trim() === "Your infrastructure" && (await page.isChecked("#i-scale")) && await page.locator("#btn-tour").isHidden(), page.url());
+check("an empty browser: the Interoperability step of “Your infrastructure”, with its scale off by default (as in 1B), without POSI's tour", new URL(page.url()).hash === "#infrastructure/interoperability" && (await page.locator(".tab.infra").innerText()).trim() === "Your infrastructure" && !(await page.isChecked("#i-scale")) && await page.locator("#btn-tour").isHidden(), page.url());
 await page.click(".tab.add"); await page.waitForSelector(".routes .route");
 check("+ Add infrastructure: the three steps, without POSI's examples", (await page.locator(".routes .route").count()) === 3 && (await page.locator("#a-examples").count()) === 0);
 await page.click('[data-new="interop"]'); await page.waitForSelector("#i-check-run");
