@@ -41,17 +41,14 @@ STAGES = {"conceptualise", "plan", "fund", "collect", "process", "analyse", "sto
           "preserve", "share", "access", "transform", "assessment"}  # SPII 2A: MaLDReTH M01-M12 and S13
 EEN_REQUIRED = ["id", "name", "webpage", "description", "scientificDomains", "categories", "targetUsers",
                 "languageAvailabilities", "trl", "orderType"]  # SPII 3A G2.1
-CONTRACT_FIELDS = {  # SPII 3A G3.2 -> where an ODCS contract says it
-    "research object type": lambda c: "spiiResearchObjectType" in custom(c),
-    "interaction type": lambda c: "spiiInteractionType" in custom(c),
-    "research activities": lambda c: "spiiResearchActivities" in custom(c),
-    "format and schema": lambda c: bool(c.get("schema")),
-    "endpoint": lambda c: any(s.get("location") for s in c.get("servers", [])),
-    "access": lambda c: "access" in custom(c),
-    "licence": lambda c: "licence" in custom(c) or "license" in custom(c),
-    "quality and freshness": lambda c: bool(c.get("slaProperties")) or any(s.get("quality") for s in c.get("schema", [])),
-    "owner and contact": lambda c: bool(c.get("team") or c.get("support")),
-    "version and change policy": lambda c: bool(c.get("version")) and "changePolicy" in custom(c),
+CONTRACT_FIELDS = {  # SPII 3A G3.2 (draft 0.5): the core sections of ODCS -> where a contract says them
+    "fundamentals": lambda c: all(c.get(k) for k in ("id", "name", "version", "status")) and bool(desc(c).get("purpose")),
+    "terms of use": lambda c: bool(desc(c).get("usage")),
+    "schema": lambda c: any(isinstance(o, dict) and o.get("properties") for o in c.get("schema") or []),
+    "team": lambda c: bool(c.get("team")),
+    "support": lambda c: any(isinstance(s, dict) and s.get("url") for s in c.get("support") or []),
+    "servers": lambda c: any(isinstance(s, dict) and s.get("location") for s in c.get("servers") or []),
+    "SPII terms": lambda c: {"spiiResearchObjectType", "spiiInteractionType", "spiiResearchActivities"} <= set(custom(c)),
 }
 
 
@@ -129,7 +126,12 @@ class Links(HTMLParser):
 
 
 def custom(contract: dict) -> dict:
-    return {p.get("property"): p.get("value") for p in contract.get("customProperties", [])}
+    return {p.get("property"): p.get("value") for p in contract.get("customProperties") or [] if isinstance(p, dict)}
+
+
+def desc(contract: dict) -> dict:
+    d = contract.get("description")
+    return d if isinstance(d, dict) else {}
 
 
 def result(gid, level, title, verdict, url="", observed="", warnings=()):

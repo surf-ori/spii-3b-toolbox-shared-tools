@@ -54,7 +54,7 @@ await page.evaluate(([sid]) => {
 await page.goto(T3B + "#check=" + encodeURIComponent(OTHER) + "&service=example-tool", { waitUntil: "networkidle" });
 await page.waitForSelector("#i-check-run", { timeout: 15000 });
 check("the 3B jacket runs the assessment tool, named for 3B", /Interoperability/.test(await page.locator(".tool-name .label").innerText()) && /hex\/3b\.svg$/.test(await page.locator(".tool-name img").getAttribute("src")) && (await page.locator(".spii-topbar").count()) === 1);
-check("its framework: the interoperability guidelines, 36 recommendations", (await page.locator(".p-row").count()) === 36 && /SPII Interop/.test(await page.locator("#i-fw").innerText()), await page.locator(".p-row").count() + " " + await page.locator("#i-fw").innerText());
+check("its framework: the interoperability guidelines, 33 recommendations (draft 0.5: G3 cut to four)", (await page.locator(".p-row").count()) === 33 && /SPII Interop/.test(await page.locator("#i-fw").innerText()), await page.locator(".p-row").count() + " " + await page.locator("#i-fw").innerText());
 let d = await db();
 const inf = () => d.infras.find((i) => i.serviceId === SID);
 check("the journey's link opens that infrastructure, its address filled in", d.infras.length === 1 && inf() && inf().checkAddress === OTHER && (await page.locator("#i-check-addr").inputValue()) === OTHER, JSON.stringify(d.infras));
