@@ -1,6 +1,6 @@
 """Turn the SPII 3A Interoperability Guidelines into an alignment framework for the SPII 1B tool.
 
-Reads the guidelines' Markdown source (draft.md) and writes data/frameworks/spii-interop-v0.3.json in the
+Reads the guidelines' Markdown source (draft.md) and writes data/frameworks/spii-interop-v<version>.json in the
 framework format of the SPII Principles Alignment Self-Assessment Tool (1B): sections with principles, each with an
 id, title, text and criteria for its three levels. Every recommendation of Part B (F1-F3, A1, IR1-IR4) and
 Part C (G1.1-G4.7) becomes a principle. The principle keeps the recommendation's level(s), effort, check and
@@ -161,38 +161,44 @@ QUESTIONS.update({
         ("critical", "a data contract in the Open Data Contract Standard (ODCS v3.2.0)"),
         ("critical", "published"),
         ("critical", "linked from the API catalogue (G1.4)")]),
-    "G3.2": ("What do the data contracts of your service state?", [
-        ("critical", "the research object it delivers"),
-        ("critical", "at least the FAIR elements of Part B for that object"),
-        ("critical", "the research object type (2A id)"),
-        ("critical", "the interaction type (PRISM)"),
-        ("critical", "the research activities before and after (2A ids)"),
-        ("critical", "quality, completeness and freshness"),
-        ("critical", "owner and contact"),
-        ("critical", "version and change policy")]),
-    "G3.3": ("How were the data contracts of your service designed?", [
-        ("important", "with the tools that consume them")]),
-    "G3.4": ("How can the data contracts of your service be tested?", [
-        ("important", "automatically, for example with the Data Contract CLI"),
-        ("important?", "where the schema is an RDF application profile: the contract links its SHACL or LinkML shapes")]),
-    "G3.5": ("Which community standards do the data contracts of your service point to, where they exist?", [
-        ("important?", "OpenAPI for the endpoint and its schema"),
-        ("important?", "ODRL for conditions that go beyond a licence (IR3)"),
-        ("important?", "the RDA DMP Common Standard for machine-actionable DMPs"),
-        ("important?", "RO-Crate for packaging"),
-        ("important?", "DataCite relation types for links between research objects")]),
-    "G3.6": ("If a hand-over of your service is a request or an announcement: how does the contract describe it?", [
+    # G3.2 (draft 0.5): a choice per section of ODCS, with what it reuses (a third item) and the guidelines whose
+    # answers the assessment shows next to it (a fourth item)
+    "G3.2": ("Which sections of ODCS do the data contracts of your service fill in?", [
+        ("critical", "Fundamentals: the id, name, version, status and purpose",
+         "the name, description, web page and provider of your description; the principles Living will and Transparent operations", []),
+        ("critical", "Terms of use: the licence of the metadata and of the objects, and the conditions for access",
+         "the terms of use and access policy of your description", ["IR2", "IR3"]),
+        ("critical", "Schema: the community metadata schema, with the FAIR fields as properties and their allowed values",
+         "your answers on the research objects", ["F1", "F3", "IR1", "IR2", "IR4"]),
+        ("critical", "Team: the owner and the data steward",
+         "the provider of your description; the principles Stakeholder governed and Transparent governance", []),
+        ("critical", "Support: the helpdesk and the other channels, with their addresses",
+         "the helpdesk e-mail, security contact and documentation of your description", []),
+        ("critical", "Servers: the endpoint URL and the exchange protocol, one server per route",
+         "the machine interfaces of your description", ["A1"]),
+        ("critical", "Custom properties: the SPII terms (research object type, interaction type, research activities)",
+         "the stages of research of your description (2A)", []),
+        ("recommended", "Data quality: rules a machine runs on every delivery", "your answers at F2 and IR1", ["IR1"]),
+        ("recommended", "Service-level agreement: how often new records come, retention, end of support",
+         "the principles Available and preserved, and Living will", []),
+        ("recommended", "AI context: instructions, verified statements and constraints for AI agents",
+         "your answers at G4.5 and IR3", ["G4.5"]),
+        ("useful?", "Roles: the access roles and who approves them", "your answer at IR3; the access policy", ["IR3"]),
+        ("useful?", "Pricing: the price, if any", "the principle Revenue generated from services, not data", [])]),
+    "G3.3": ("How can a machine check what the data contracts of your service promise?", [
+        ("important", "the schema states the allowed values of the FAIR fields (an enum, a pattern or a vocabulary)",
+         "your answers at F1 and IR1", ["IR1"]),
+        ("important", "quality rules count what breaks them"),
+        ("important", "the contract is tested automatically, for example with the Data Contract CLI in a pipeline"),
+        ("important?", "where the schema is an RDF application profile: the contract links its SHACL or LinkML shapes"),
+        ("important?", "where the two sides use different schemas or vocabularies: the contract links the mapping, in SSSOM with SKOS mapping relations"),
+        ("important?", "mappings and the elements they map have persistent identifiers, in a mapping registry once the EOSC Federation offers one")]),
+    "G3.4": ("If a hand-over of your service is a request or an announcement: how does the contract describe it?", [
         ("important", "Linked Data Notifications that carry Activity Streams 2.0 messages"),
         ("important", "the pattern: one-way (Announce; Create, Update, Remove) or request and response (Offer, Accept or Reject; Undo)"),
-        ("important", "the community profile, such as COAR Notify"),
-        ("important", "the inbox (G1.5)"),
+        ("important", "the community profile, such as COAR Notify", "your answer at A1", ["A1"]),
+        ("important", "the inbox (G1.5), as a server of the contract"),
         ("important", "notifications link to the research object and the service result, rather than carrying their metadata")]),
-    "G3.7": ("If the two sides of an exchange use different schemas or vocabularies: how is the mapping given?", [
-        ("important", "the contract links the mapping"),
-        ("important", "simple correspondences in SSSOM, with SKOS mapping relations"),
-        ("important?", "crosswalks that transform records, described with the FAIR mappings metadata model"),
-        ("important", "mappings and the elements they map have unique, persistent identifiers"),
-        ("important?", "published in a mapping registry, once the EOSC Federation offers one")]),
     "G4.1": ("Does your service offer an MCP server?", [
         ("useful", "an MCP server for the interfaces of its data contracts, as code or as a running service")]),
     "G4.2": ("Where does your service point agents to its MCP server?", [
@@ -231,8 +237,10 @@ IN_THE_TOOL = {
             "too, so that machines find it (G1.1, G1.2).",
     "G3.1": "In this tool: the Describe step makes a first data contract (ODCS) from your description and your answers on the "
             "research objects, under “Files for your web server”. Complete it, publish it, and list it in your API catalogue.",
-    "G3.2": "In this tool: the first data contract that the Describe step makes already has the FAIR elements, marked required "
-            "where your records have them.",
+    "G3.2": "In this tool: the first data contract that the Describe step makes follows these sections, and fills them from "
+            "your description and your answers on the research objects; the lines marked with # are still yours to fill in.",
+    "G3.3": "In this tool: the first data contract already states allowed values for the creators (ORCID) and the access "
+            "status (COAR Access Rights), and a quality rule on the titles.",
 }
 
 def plain(md: str) -> str:
@@ -302,8 +310,17 @@ def question(gid: str) -> dict:
     if gid not in QUESTIONS:
         return {}
     q, choices = QUESTIONS[gid]
-    return {"question": q, "choices": [dict({"id": slug(label)[:40], "label": label, "level": level.rstrip("?")},
-                                            **({"ifApplicable": True} if level.endswith("?") else {})) for level, label in choices]}
+    out = []
+    for level, label, *more in choices:  # (level, label[, what it reuses[, guidelines whose answers it shows]])
+        c = {"id": slug(label)[:40], "label": label, "level": level.rstrip("?")}
+        if level.endswith("?"):
+            c["ifApplicable"] = True
+        if more and more[0]:
+            c["reuses"] = more[0]
+        if len(more) > 1 and more[1]:
+            c["from"] = more[1]
+        out.append(c)
+    return {"question": q, "choices": out}
 
 
 def main(args):

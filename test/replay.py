@@ -62,7 +62,7 @@ BREAK = {  # one fault each, so the verdicts move from valid to invalid
     "GET {a}.well-known/api-catalog": _json(_drop_service_desc),                               # G1.1
     "GET {a}services/eosc-services-catalog.json": _json(lambda d: (d["service"].pop("trl"),    # G2.1
                                                                     d["catalogue"].update(landscape=["somewhere"]))),  # G2.3
-    "GET {a}contracts/een-service-bundles.odcs.yaml": lambda t: t.replace("changePolicy", "x-changePolicy"),  # G3.2
+    "GET {a}contracts/een-service-bundles.odcs.yaml": lambda t: t.replace("spiiInteractionType", "x-spiiInteractionType"),  # G3.2
     "GET https://services.eosc.nl/api/openapi.json": _json(lambda d: d.pop("openapi")),        # A1
     "GET {a}.well-known/eosc-federation/node": _json(lambda d: d.pop("node_endpoint")),        # G1.7 node
     "GET https://services.eosc.nl/mcp/server-card": _json(lambda d: d.pop("version")),         # G4.2

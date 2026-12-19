@@ -113,7 +113,7 @@
   <h2 id="how">How it works</h2>
   <p>For each service, <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/assess.py"><code>tools/assess.py</code></a> takes its description from the catalogue and its address. The address is <code>catalogue.checkAddress</code> if the service file gives one, else the origin of <code>catalogue.launchUrl</code>, else the web page.</p>
   <p>It then runs the checks (<a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/tree/main/spii_check"><code>spii_check</code></a>), which follow the steps of <a href="https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#9-checking-it-automatically">section 9 of the guidelines</a>. G2.1–G2.5 come from the description in the catalogue itself. A workflow runs this every week and on request.</p>
-  <p>The recommendations and their levels come from the guidelines as a framework file (<a href="../data/frameworks/spii-interop-v0.4.json">spii-interop v0.4</a>, generated from the guidelines by <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/build_framework.py"><code>build_framework.py</code></a>). The interoperability assessment stays here, in 3B; the principles are assessed in 1B.</p>
+  <p>The recommendations and their levels come from the guidelines as a framework file (<a href="../data/frameworks/spii-interop-v0.5.json">spii-interop v0.5</a>, generated from the guidelines by <a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/build_framework.py"><code>build_framework.py</code></a>). The interoperability assessment stays here, in 3B; the principles are assessed in 1B.</p>
   <h3>The assessment tool</h3>
   <p>The <a href="../">Interoperability Assessment Tool</a> is the assessment tool of SPII 1B with the guidelines as its framework: each of the 36 recommendations gets an answer, <b>Run the automatic checks</b> fills in what the checks can see, and <i>What to do</i> under each recommendation gives the concrete steps. 1B and 3B keep the infrastructures in the same place in your browser, each with its own answers, and export the same joint summary. A check you run there is also listed here, at the top of the table.</p>
   <h3>Check another address</h3>
@@ -134,7 +134,7 @@
   function href(u) { try { var x = new URL(u, location.href); return /^(https?|blob):$/.test(x.protocol) ? esc(x.href) : "#"; } catch (e) { return "#"; } }
   function get(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status + " for " + u); return r.json(); }); }
 
-  Promise.all([get("../reports/index.json"), get("../data/frameworks/spii-interop-v0.4.json")]).then(function (x) {
+  Promise.all([get("../reports/index.json"), get("../data/frameworks/spii-interop-v0.5.json")]).then(function (x) {
     IDX = x[0]; FW = x[1];
     FW.sections.forEach(function (s) { s.principles.forEach(function (p) { if (p.automatic) AUTO.push(p.guideline); }); });
     rows(); route();

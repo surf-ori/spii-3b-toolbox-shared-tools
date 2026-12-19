@@ -12,10 +12,10 @@
   var STAGES = ["conceptualise", "plan", "fund", "collect", "process", "analyse", "store", "publish", "preserve", "share", "access", "transform", "assessment"];
   var EEN_REQUIRED = ["id", "name", "webpage", "description", "scientificDomains", "categories", "targetUsers", "languageAvailabilities", "trl", "orderType"];
   function prop(name) { return new RegExp("property:\\s*[\"']?(" + name + ")[\"']?\\s*$", "m"); }  // a custom property of an ODCS contract
-  var CONTRACT_MARKS = { "research object type": prop("spiiResearchObjectType"), "interaction type": prop("spiiInteractionType"), "research activities": prop("spiiResearchActivities"),
-    "format and schema": /^schema:/m, "endpoint": /^\s+location:\s*\S/m, "access": prop("access"), "licence": prop("licence|license"),
-    "quality and freshness": /^slaProperties:|^\s+quality:/m, "owner and contact": /^(team|support):/m,
-    "version and change policy": { test: function (t) { return /^version:\s*\S/m.test(t) && prop("changePolicy").test(t); } } };  // as spii_check's CONTRACT_FIELDS
+  var CONTRACT_MARKS = { "fundamentals": { test: function (t) { return /^id:\s*\S/m.test(t) && /^name:\s*\S/m.test(t) && /^version:\s*\S/m.test(t) && /^status:\s*\S/m.test(t) && /^\s+purpose:\s*\S/m.test(t); } },
+    "terms of use": /^\s+usage:\s*\S/m, "schema": { test: function (t) { return /^schema:/m.test(t) && /^\s+properties:/m.test(t); } },
+    "team": /^team:/m, "support": { test: function (t) { return /^support:/m.test(t) && /^\s+(- )?url:\s*\S/m.test(t); } }, "servers": /^\s+location:\s*\S/m,
+    "SPII terms": { test: function (t) { return prop("spiiResearchObjectType").test(t) && prop("spiiInteractionType").test(t) && prop("spiiResearchActivities").test(t); } } };  // as spii_check's CONTRACT_FIELDS (SPII 3A G3.2, draft 0.5: the core sections of ODCS)
   var NOT_READ = "the browser was not allowed to read it (the site sends no CORS header) or could not reach it";
 
   function result(g, level, title, verdict, url, observed, warnings) { return { guideline: g, level: level, title: title, verdict: verdict, url: url || "", observed: observed || "", warnings: warnings || [] }; }
