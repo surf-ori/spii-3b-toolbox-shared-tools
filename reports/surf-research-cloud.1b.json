@@ -2,9 +2,9 @@
  "_readme": "SPII 3B interoperability assessment in the SPII 1B report format. Recommendations without a status are left for a person.",
  "serviceId": "surf-node:servicebundle:surf-research-cloud",
  "name": "SURF Research Cloud",
- "description": "SURF Research Cloud is a portal where you easily build a virtual research environment. You can use preconfigured workspaces and datasets or add them yourself. Institutions, research communities and suppliers can contribute to Research Cloud's functionality and catalogue by integrating their computing and data services. Interoperability checked automatically by SPII 3B on 2026-12-15 at https://eosc.nl/ (service.webpage).",
+ "description": "SURF Research Cloud is a portal where you easily build a virtual research environment. You can use preconfigured workspaces and datasets or add them yourself. Institutions, research communities and suppliers can contribute to Research Cloud's functionality and catalogue by integrating their computing and data services. Interoperability checked automatically by SPII 3B on 2026-12-21 at https://eosc.nl/ (service.webpage).",
  "url": "https://eosc.nl/",
- "assessedOn": "2026-12-15",
+ "assessedOn": "2026-12-21",
  "activities": [],
  "frameworks": {
   "spii-interop": {
@@ -97,27 +97,57 @@
  "customFrameworks": [
   {
    "id": "spii-interop",
-   "title": "SPII Interoperability v0.3 – FAIR metadata and the hand-over between tools",
+   "title": "SPII Interoperability v0.5 – FAIR metadata and the hand-over between tools",
    "shortName": "SPII Interop",
-   "version": "0.3",
-   "description": "The 36 recommendations of the SPII Practical Interoperability Guidelines (deliverable 3A, draft 0.3): FAIR metadata for every infrastructure (Part B) and the hand-over between tools (Part C, G1-G4). 21 of them are checked automatically by the SPII Interoperability Assessment Tool (3B); the others are assessed by a person.",
-   "aboutHtml": "<p>Generated from the <a href=\"https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/\">SPII Practical Interoperability Guidelines</a>, draft 0.3, by <a href=\"https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/build_framework.py\">tools/build_framework.py</a> of the <a href=\"https://surf-ori.github.io/spii-3b-toolbox-shared-tools/\">Interoperability Assessment Tool (3B)</a>. Compliant means found and valid, making progress means found but not valid, not compliant means not found.</p>",
+   "version": "0.5",
+   "description": "The 33 recommendations of the SPII Practical Interoperability Guidelines (deliverable 3A, draft 0.5): FAIR metadata for every infrastructure (Part B) and the hand-over between tools (Part C, G1-G4). 21 of them are checked automatically by the SPII Interoperability Assessment Tool (3B); the others are assessed by a person.",
+   "about": "The SPII Practical Interoperability Guidelines (deliverable 3A) describe what makes an infrastructure work smoothly with other tools: FAIR metadata for the research objects it holds (Part B), and the hand-over between tools (Part C): being found, describing itself, open data contracts, and access for AI agents.\n\nThis assessment follows those guidelines, one recommendation at a time. The automatic checks look at what machines can see from your infrastructure's address and fill in those answers; for a service in the catalogue, the weekly check of SPII 3B gives a start. You answer the rest, and explain each answer in your reflection.\n\nEach recommendation says what to do to meet it. Use the assessment to see where your infrastructure already connects well, where it does not yet, and what to do first. You can export your findings as a report for discussion and revisit the assessment at any time to track your progress.\n\nGenerated from the [SPII Practical Interoperability Guidelines](https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/), draft 0.5, by [tools/build_framework.py](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/build_framework.py). Compliant means found and valid, making progress means found but not valid, not compliant means not found.",
+   "aboutHtml": "<p>Generated from the <a href=\"https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/\">SPII Practical Interoperability Guidelines</a>, draft 0.5, by <a href=\"https://github.com/surf-ori/spii-3b-toolbox-shared-tools/blob/main/tools/build_framework.py\">tools/build_framework.py</a> of the <a href=\"https://surf-ori.github.io/spii-3b-toolbox-shared-tools/\">Interoperability Assessment Tool (3B)</a>. Compliant means found and valid, making progress means found but not valid, not compliant means not found.</p>",
    "draft": true,
+   "parts": {
+    "B": {
+     "title": "Interoperability of the research objects in your service",
+     "about": "Can the research objects in your service (publications, data, software) be found, accessed and read for reuse, by people and by machines? These are the FAIR metadata recommendations (Part B of the guidelines).",
+     "gorc": {
+      "primary": [
+       "research-objects",
+       "interoperability",
+       "standards"
+      ],
+      "secondary": []
+     }
+    },
+    "C": {
+     "title": "Interoperability of the service",
+     "about": "Can your service talk with the other services in the ecosystem and exchange research objects with them: be found, describe itself, promise its data exchanges in open data contracts, and be reachable for AI agents? These are the recommendations for the hand-over between tools (Part C of the guidelines).",
+     "gorc": {
+      "primary": [
+       "services",
+       "interoperability",
+       "standards"
+      ],
+      "secondary": [
+       "ict"
+      ]
+     }
+    }
+   },
    "sections": [
     {
-     "section": "Part B · Findable",
+     "section": "Findable",
+     "part": "B",
      "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#3-findable",
      "principles": [
       {
        "id": "spii-f1",
        "title": "F1: Globally unique and persistent identifiers (critical, important, useful)",
-       "text": "The research resources, and important aspects of them, are assigned globally unique and persistent identifiers. Critical: publications and datasets: a DOI (or a Handle for publications); software: a DOI or a SWHID; people: ORCID or ISNI; affiliations: ROR.; Important: funding: (under discussion) the funder's ROR with a grant DOI, or, where the funder issues no grant DOIs, the funder's ROR with the grant number; versions: where applicable each version has its own PID, and the relation between versions is visible through the PID structure (a concept DOI) or through relations (such as IsNewVersionOf); RAiD for research projects (see IR4).; Useful: PIDINST for instruments; IGSN for samples.",
+       "text": "The research resources, and important aspects of them, are assigned globally unique and persistent identifiers. Critical: publications and datasets: a DOI (or a Handle for publications); software: a DOI or a SWHID; people: ORCID or ISNI; affiliations: ROR.; Important: funding: the funder's ROR with a grant DOI, or, where the funder issues no grant DOIs, the funder's ROR with the grant number; versions: where applicable each version has its own PID, and the relation between versions is visible through the PID structure (a concept DOI) or through relations (such as IsNewVersionOf); RAiD for research projects (see IR4).; Useful: PIDINST for instruments; IGSN for samples.",
        "criteria": {
         "compliant": "Found and valid (assessed by a person). Check: the metadata record (found through F3 or G1.3) contains identifiers of these types, and they resolve (DOI via doi.org, ORCID via orcid.org, ROR via ror.org).",
         "progress": "Found, but not (yet) valid or complete. Check: the metadata record (found through F3 or G1.3) contains identifiers of these types, and they resolve (DOI via doi.org, ORCID via orcid.org, ROR via ror.org).",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow F1 of the SPII Interoperability Guidelines; easiest route: none extra where the repository mints PIDs; otherwise ④..",
+       "improvementAction": "Let your system mint or register a DOI for every publication, dataset and software release (with DataCite or Crossref, often a setting in the repository software); for software, a SWHID from Software Heritage is an alternative. Store people as ORCID IRIs (https://orcid.org/…) and organisations as ROR IRIs (https://ror.org/…) in the metadata record, not only as names. Give each new version its own DOI and relate it to the earlier one (a concept DOI, or IsNewVersionOf). Easiest route: none extra where the repository mints PIDs; otherwise ④.",
        "guideline": "F1",
        "levels": [
         "critical",
@@ -127,7 +157,55 @@
        "effort": "none extra where the repository mints PIDs; otherwise ④.",
        "check": "the metadata record (found through F3 or G1.3) contains identifiers of these types, and they resolve (DOI via doi.org, ORCID via orcid.org, ROR via ror.org).",
        "automatic": false,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#f1-globally-unique-and-persistent-identifiers"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#f1-globally-unique-and-persistent-identifiers",
+       "question": "Which persistent identifiers do the records of the research objects in your service carry?",
+       "choices": [
+        {
+         "id": "publications-and-datasets-a-doi-or-a-han",
+         "label": "publications and datasets: a DOI (or a Handle for publications)",
+         "level": "critical"
+        },
+        {
+         "id": "software-a-doi-or-a-swhid",
+         "label": "software: a DOI or a SWHID",
+         "level": "critical"
+        },
+        {
+         "id": "people-orcid-or-isni",
+         "label": "people: ORCID or ISNI",
+         "level": "critical"
+        },
+        {
+         "id": "affiliations-ror",
+         "label": "affiliations: ROR",
+         "level": "critical"
+        },
+        {
+         "id": "funding-the-funder-s-ror-with-a-grant-do",
+         "label": "funding: the funder's ROR with a grant DOI, or with the grant number",
+         "level": "important"
+        },
+        {
+         "id": "versions-each-version-its-own-pid-relate",
+         "label": "versions: each version its own PID, related to the earlier one",
+         "level": "important"
+        },
+        {
+         "id": "raid-for-research-projects",
+         "label": "RAiD for research projects",
+         "level": "important"
+        },
+        {
+         "id": "pidinst-for-instruments",
+         "label": "PIDINST for instruments",
+         "level": "useful"
+        },
+        {
+         "id": "igsn-for-samples",
+         "label": "IGSN for samples",
+         "level": "useful"
+        }
+       ]
       },
       {
        "id": "spii-f2",
@@ -138,7 +216,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: the record has these elements, with values.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow F2 of the SPII Interoperability Guidelines; easiest route: none extra in most repositories; ② or ④ otherwise..",
+       "improvementAction": "Check that every exported record has the resource type, the title, the creators, the creation date, the date of open availability and the version, each with a value; make these fields required in the deposit form; add the publisher where it applies. Easiest route: none extra in most repositories; ② or ④ otherwise.",
        "guideline": "F2",
        "levels": [
         "critical",
@@ -147,18 +225,57 @@
        "effort": "none extra in most repositories; ② or ④ otherwise.",
        "check": "the record has these elements, with values.",
        "automatic": false,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#f2-a-minimal-set-of-descriptive-metadata-elements"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#f2-a-minimal-set-of-descriptive-metadata-elements",
+       "question": "Which of these elements are in the records of the research objects in your service?",
+       "choices": [
+        {
+         "id": "resource-type",
+         "label": "resource type",
+         "level": "critical"
+        },
+        {
+         "id": "name-or-title",
+         "label": "name or title",
+         "level": "critical"
+        },
+        {
+         "id": "creator",
+         "label": "creator",
+         "level": "critical"
+        },
+        {
+         "id": "creation-date",
+         "label": "creation date",
+         "level": "critical"
+        },
+        {
+         "id": "date-of-open-availability",
+         "label": "date of open availability",
+         "level": "critical"
+        },
+        {
+         "id": "version",
+         "label": "version",
+         "level": "critical"
+        },
+        {
+         "id": "publisher-if-applicable",
+         "label": "publisher (if applicable)",
+         "level": "important",
+         "ifApplicable": true
+        }
+       ]
       },
       {
        "id": "spii-f3",
        "title": "F3: The metadata exchange format (important)",
-       "text": "Recommended format: JSON-LD as the serialisation for exchanging metadata. (under discussion) RO-Crate where a set of related resources is exchanged as one package. This concerns the interface only: an infrastructure need not store its metadata as linked data.; Recommended schemas: DCAT for research data; CodeMeta for software; schema.org may also apply. (under discussion, changed in draft 0.3) For publications, and for every research product that should be findable in EOSC: the OpenAIRE Guidelines, each for its kind of system: - the OpenAIRE Guidelines for Literature Repository Managers, version 4, for literature, institutional and thematic repositories: an application profile based on Dublin Core and DataCite, OAI-PMH metadataPrefix oai_openaire. This is the profile the EOSC EU Node requires (see below); - the OpenAIRE Guidelines for CRIS Managers, version 1.2, for CRIS systems: CERIF XML; - the OpenAIRE Guidelines for Data Archives, for data archives: based on DataCite, alongside DCAT. DataCite remains the basis of the literature and data profiles and of DOI registration.; Important: in addition, schema.org in JSON-LD for discovery, for example embedded in the landing page.",
+       "text": "Recommended format: JSON-LD as the serialisation for exchanging metadata. RO-Crate is recommended where a set of related resources is exchanged as one package. This concerns the interface only: an infrastructure can store its metadata internally in the format most suitable to its needs.; Recommended schemas: - research data: DCAT; - research software: CodeMeta; schema.org may also apply; - publications: CDIF and TF-2026 do not name a single schema for publications. The cross-domain minimal set (F2) applies in any case. For publication-specific metadata, follow the OpenAIRE Guidelines that apply to the type of system. They are the guidelines of the EOSC Federation's resource catalogues, and they lead for literature, data and software that should be findable in EOSC: - literature, institutional and thematic repositories: the OpenAIRE Guidelines for Literature Repository Managers, version 4 (oai_openaire), an application profile based on Dublin Core and DataCite. This is the profile the EOSC EU Node requires for the registration of research product catalogues (see below); - CRIS systems: the OpenAIRE Guidelines for CRIS Managers, version 1.2 (CERIF-XML); - data archives: the OpenAIRE Guidelines for Data Archives, based on DataCite, alongside DCAT. DataCite or Crossref remain the schema for registering the DOI itself, depending on the registration agency used. For exchange with scientific knowledge graphs, TF-2026 recommends SKG-IF. Note that the OpenAIRE profiles are XML-based and harvested via OAI-PMH (see A1); they exist alongside the JSON-LD recommendation above.; Important: in addition, schema.org in JSON-LD for discovery, for example embedded in the landing page.",
        "criteria": {
         "compliant": "Found and valid (assessed by a person). Check: the landing page embeds JSON-LD (schema.org), or links a metadata record with describedby (G1.3) that parses as JSON-LD in one of the recommended schemas.",
         "progress": "Found, but not (yet) valid or complete. Check: the landing page embeds JSON-LD (schema.org), or links a metadata record with describedby (G1.3) that parses as JSON-LD in one of the recommended schemas.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow F3 of the SPII Interoperability Guidelines; easiest route: ② (embedded JSON-LD in the page template) or ① (a JSON-LD file per resource, linked)..",
+       "improvementAction": "Add a <script type=\"application/ld+json\"> block with the schema.org description of the resource to the landing page template, or publish a JSON-LD file per resource and link it with describedby. Use DCAT for datasets and CodeMeta for software. If your system holds publications, or other research products that should be findable in EOSC, offer the OpenAIRE profile for your kind of system over OAI-PMH (oai_openaire for a repository, CERIF-XML for a CRIS) and register the system as a data source in OpenAIRE PROVIDE. Easiest route: ② (embedded JSON-LD in the page template) or ① (a JSON-LD file per resource, linked).",
        "guideline": "F3",
        "levels": [
         "important"
@@ -166,35 +283,109 @@
        "effort": "② (embedded JSON-LD in the page template) or ① (a JSON-LD file per resource, linked).",
        "check": "the landing page embeds JSON-LD (schema.org), or links a metadata record with describedby (G1.3) that parses as JSON-LD in one of the recommended schemas.",
        "automatic": false,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#f3-the-metadata-exchange-format"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#f3-the-metadata-exchange-format",
+       "question": "In which format and schemas does your service exchange the metadata of its research objects?",
+       "choices": [
+        {
+         "id": "json-ld-as-the-serialisation",
+         "label": "JSON-LD as the serialisation",
+         "level": "recommended"
+        },
+        {
+         "id": "a-recommended-schema-for-each-kind-of-ob",
+         "label": "a recommended schema for each kind of object it holds: DCAT for research data, CodeMeta (or schema.org) for research software, the OpenAIRE Guidelines for publications",
+         "level": "recommended"
+        },
+        {
+         "id": "ro-crate-where-a-set-of-related-resource",
+         "label": "RO-Crate, where a set of related resources is exchanged as one package",
+         "level": "recommended",
+         "ifApplicable": true
+        },
+        {
+         "id": "schema-org-in-json-ld-for-discovery-for-",
+         "label": "schema.org in JSON-LD for discovery, for example embedded in the landing page",
+         "level": "important"
+        }
+       ]
       }
      ]
     },
     {
-     "section": "Part B · Accessible",
+     "section": "Accessible",
+     "part": "B",
      "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#4-accessible",
      "principles": [
       {
        "id": "spii-a1",
        "title": "A1: The metadata are retrievable through standardised protocols (no level)",
-       "text": "No single protocol is prescribed, as several common standards are in use. (under discussion) The routes below serve different purposes and complement each other:",
+       "text": "No single protocol is prescribed, as several common standards are in use. Recommended by CDIF, as the basis for every infrastructure: - metadata in JSON-LD embedded in, or linked from, the landing page of each resource (F3); - a sitemap that lists the landing pages, so that aggregators can find and harvest them; - FAIR Signposting, which points machines from the landing page to the metadata, the PID and the content (G1.3).",
        "criteria": {
         "compliant": "Found and valid (checked automatically from the address and the service description). Check: the API catalogue (G1.1) lists at least one of these routes, and it answers: OAI-PMH Identify, an OpenAPI document, a SPARQL endpoint, a sitemap, or Signposting on landing pages.",
         "progress": "Found, but not (yet) valid or complete. Check: the API catalogue (G1.1) lists at least one of these routes, and it answers: OAI-PMH Identify, an OpenAPI document, a SPARQL endpoint, a sitemap, or Signposting on landing pages.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow A1 of the SPII Interoperability Guidelines; easiest route: ① for a sitemap and the API catalogue; ② for Signposting with <link> elements; ④ for OAI-PMH, an API or SPARQL (often already in repository software)..",
+       "improvementAction": "Start with the CDIF basis: JSON-LD in or linked from every landing page (F3), a sitemap.xml with all landing pages (named in robots.txt with a Sitemap: line), and Signposting links on the landing pages (G1.3). Then add the routes your users need: OAI-PMH (needed for OpenAIRE and the EOSC EU Node), an API with an OpenAPI description, SPARQL, COAR Notify or a Parquet dump of all metadata. List every route in your API catalogue (G1.1). Easiest route: ① for a sitemap and the API catalogue; ② for Signposting with <link> elements; ④ for OAI-PMH, an API or SPARQL (often already in repository software).",
        "guideline": "A1",
        "levels": [],
        "effort": "① for a sitemap and the API catalogue; ② for Signposting with <link> elements; ④ for OAI-PMH, an API or SPARQL (often already in repository software).",
        "check": "the API catalogue (G1.1) lists at least one of these routes, and it answers: OAI-PMH Identify, an OpenAPI document, a SPARQL endpoint, a sitemap, or Signposting on landing pages.",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#a1-the-metadata-are-retrievable-through-standardised-protocols"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#a1-the-metadata-are-retrievable-through-standardised-protocols",
+       "question": "Through which routes can machines retrieve the metadata of the research objects in your service?",
+       "choices": [
+        {
+         "id": "json-ld-embedded-in-or-linked-from-the-l",
+         "label": "JSON-LD embedded in, or linked from, the landing page of each resource",
+         "level": "recommended"
+        },
+        {
+         "id": "a-sitemap-that-lists-the-landing-pages",
+         "label": "a sitemap that lists the landing pages",
+         "level": "recommended"
+        },
+        {
+         "id": "fair-signposting-on-the-landing-pages",
+         "label": "FAIR Signposting on the landing pages",
+         "level": "recommended"
+        },
+        {
+         "id": "oai-pmh-to-harvest-a-collection",
+         "label": "OAI-PMH, to harvest a collection",
+         "level": "useful"
+        },
+        {
+         "id": "an-api-endpoint-documented-with-openapi",
+         "label": "an API endpoint documented with OpenAPI",
+         "level": "useful"
+        },
+        {
+         "id": "a-sparql-endpoint",
+         "label": "a SPARQL endpoint",
+         "level": "useful"
+        },
+        {
+         "id": "coar-notify-for-notifications-about-new-",
+         "label": "COAR Notify, for notifications about new or changed resources",
+         "level": "useful"
+        },
+        {
+         "id": "fairicat-to-advertise-the-available-inte",
+         "label": "FAIRiCat, to advertise the available interfaces",
+         "level": "useful"
+        },
+        {
+         "id": "a-bulk-download-in-an-open-documented-fo",
+         "label": "a bulk download in an open, documented format such as Apache Parquet",
+         "level": "useful"
+        }
+       ]
       }
      ]
     },
     {
-     "section": "Part B · Interoperable and reusable",
+     "section": "Interoperable and reusable",
+     "part": "B",
      "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#5-interoperable-and-reusable",
      "principles": [
       {
@@ -206,7 +397,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: resource type and access status are IRIs from the COAR vocabularies.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow IR1 of the SPII Interoperability Guidelines; easiest route: ② or ④ (a mapping in the metadata export)..",
+       "improvementAction": "Map your resource types and access statuses to COAR IRIs in the metadata export (for example a dataset is http://purl.org/coar/resource_type/c_ddb1, open access is http://purl.org/coar/access_right/c_abf2); for domain terms, pick an existing vocabulary whose terms have IRIs. Easiest route: ② or ④ (a mapping in the metadata export).",
        "guideline": "IR1",
        "levels": [
         "important",
@@ -215,7 +406,25 @@
        "effort": "② or ④ (a mapping in the metadata export).",
        "check": "resource type and access status are IRIs from the COAR vocabularies.",
        "automatic": false,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#ir1-semantic-interoperability"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#ir1-semantic-interoperability",
+       "question": "Which vocabularies do the records of the research objects in your service use?",
+       "choices": [
+        {
+         "id": "coar-resource-types-for-the-resource-typ",
+         "label": "COAR Resource Types for the resource type",
+         "level": "important"
+        },
+        {
+         "id": "coar-access-rights-for-the-access-status",
+         "label": "COAR Access Rights for the access status",
+         "level": "important"
+        },
+        {
+         "id": "iri-identified-controlled-vocabularies-c",
+         "label": "IRI-identified controlled vocabularies chosen by the domain",
+         "level": "useful"
+        }
+       ]
       },
       {
        "id": "spii-ir2",
@@ -226,7 +435,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: every record has an access status IRI and a licence IRI; with Signposting, the landing page also has a license link.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow IR2 of the SPII Interoperability Guidelines; easiest route: ② or ④..",
+       "improvementAction": "Add to every record the access status (a COAR Access Rights IRI) and the licence as an IRI (for example https://creativecommons.org/licenses/by/4.0/ or an SPDX licence URL); put the same licence on the landing page with <link rel=\"license\" href=\"…\">. Easiest route: ② or ④.",
        "guideline": "IR2",
        "levels": [
         "critical"
@@ -234,7 +443,20 @@
        "effort": "② or ④.",
        "check": "every record has an access status IRI and a licence IRI; with Signposting, the landing page also has a license link.",
        "automatic": false,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#ir2-access-status-and-licences"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#ir2-access-status-and-licences",
+       "question": "What do the records of the research objects in your service say about access and reuse?",
+       "choices": [
+        {
+         "id": "the-access-status-in-every-record-open-e",
+         "label": "the access status in every record: open, embargoed, restricted or metadata only (COAR Access Rights)",
+         "level": "critical"
+        },
+        {
+         "id": "the-licence-as-an-iri-spdx-or-creative-c",
+         "label": "the licence as an IRI (SPDX or Creative Commons)",
+         "level": "critical"
+        }
+       ]
       },
       {
        "id": "spii-ir3",
@@ -245,7 +467,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: restricted resources link an ODRL policy that parses.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow IR3 of the SPII Interoperability Guidelines; easiest route: ① (an ODRL policy file per kind of condition) to ④..",
+       "improvementAction": "Only if access is restricted: write the conditions as an ODRL policy (a JSON-LD file per kind of condition), link it from the record, and say who decides on access and how to ask for it. Easiest route: ① (an ODRL policy file per kind of condition) to ④.",
        "guideline": "IR3",
        "levels": [
         "useful"
@@ -253,7 +475,15 @@
        "effort": "① (an ODRL policy file per kind of condition) to ④.",
        "check": "restricted resources link an ODRL policy that parses.",
        "automatic": false,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#ir3-access-in-case-of-conditions"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#ir3-access-in-case-of-conditions",
+       "question": "If access to some research objects is restricted: how are the conditions stated?",
+       "choices": [
+        {
+         "id": "machine-readable-conditions-in-odrl-link",
+         "label": "machine-readable conditions in ODRL, linked from the record",
+         "level": "useful"
+        }
+       ]
       },
       {
        "id": "spii-ir4",
@@ -264,7 +494,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: relation types from the DataCite vocabulary are present where versions or sources exist; contributor roles, if given, are CRediT IRIs.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow IR4 of the SPII Interoperability Guidelines; easiest route: ② or ④..",
+       "improvementAction": "Record the relations to versions and sources with DataCite relation types (IsNewVersionOf, IsDerivedFrom, IsSupplementTo); add the RAiD of the project where there is one; if you record contributor roles, use the CRediT IRIs. Easiest route: ② or ④.",
        "guideline": "IR4",
        "levels": [
         "important",
@@ -273,12 +503,36 @@
        "effort": "② or ④.",
        "check": "relation types from the DataCite vocabulary are present where versions or sources exist; contributor roles, if given, are CRediT IRIs.",
        "automatic": false,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#ir4-provenance-attribution-and-credit"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#ir4-provenance-attribution-and-credit",
+       "question": "Which provenance, attribution and credit do the records of the research objects in your service carry?",
+       "choices": [
+        {
+         "id": "raid-for-research-projects",
+         "label": "RAiD for research projects",
+         "level": "important"
+        },
+        {
+         "id": "relations-to-source-output-and-versions-",
+         "label": "relations to source output and versions (for example IsDerivedFrom, IsNewVersionOf, IsSupplementTo)",
+         "level": "important"
+        },
+        {
+         "id": "detailed-provenance-prov-o",
+         "label": "detailed provenance (PROV-O)",
+         "level": "useful"
+        },
+        {
+         "id": "contributor-roles-with-credit",
+         "label": "contributor roles with CRediT",
+         "level": "useful"
+        }
+       ]
       }
      ]
     },
     {
-     "section": "G1 · Decentralised tool discovery",
+     "section": "Decentralised tool discovery (G1)",
+     "part": "C",
      "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-decentralised-tool-discovery",
      "principles": [
       {
@@ -290,7 +544,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: fetch the address and parse the Link Set.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G1.1 of the SPII Interoperability Guidelines; easiest route: ① (some hosts need a setting to serve /.well-known/ with the right content type)..",
+       "improvementAction": "Write a JSON file that lists each of your APIs with a link to its documentation (service-doc) and to its OpenAPI file (service-desc); serve it at /.well-known/api-catalog with the content type application/linkset+json. The service description form of 2B makes this file for you. Easiest route: ① (some hosts need a setting to serve /.well-known/ with the right content type). In this tool: fill in the machine interfaces in the Describe step; under “Files for your web server” it makes this api-catalog file for you to download.",
        "guideline": "G1.1",
        "levels": [
         "critical"
@@ -298,7 +552,36 @@
        "effort": "① (some hosts need a setting to serve /.well-known/ with the right content type).",
        "check": "fetch the address and parse the Link Set.",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-1"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-1",
+       "question": "What does the API catalogue of your service offer?",
+       "choices": [
+        {
+         "id": "a-catalogue-of-its-machine-interfaces-at",
+         "label": "a catalogue of its machine interfaces at /.well-known/api-catalog",
+         "level": "critical"
+        },
+        {
+         "id": "served-as-a-link-set-application-linkset",
+         "label": "served as a Link Set (application/linkset+json, RFC 9264)",
+         "level": "critical"
+        },
+        {
+         "id": "per-interface-human-readable-documentati",
+         "label": "per interface: human-readable documentation (service-doc)",
+         "level": "critical"
+        },
+        {
+         "id": "per-interface-a-machine-readable-descrip",
+         "label": "per interface: a machine-readable description, such as an OpenAPI document (service-desc)",
+         "level": "critical"
+        },
+        {
+         "id": "per-interface-a-status-or-metadata-endpo",
+         "label": "per interface: a status or metadata endpoint (service-meta), where available",
+         "level": "critical",
+         "ifApplicable": true
+        }
+       ]
       },
       {
        "id": "spii-g1-2",
@@ -309,7 +592,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: the link resolves to a valid description.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G1.2 of the SPII Interoperability Guidelines; easiest route: ① and ②..",
+       "improvementAction": "Publish your service description (G2.1) at a stable address, list it in your API catalogue, and add <link rel=\"describedby\" type=\"application/json\" href=\"…\"> to your home page. Easiest route: ① and ②. In this tool: the Describe step makes eosc-service.json, the api-catalog that lists it, and the <link> for your home page, under “Files for your web server”.",
        "guideline": "G1.2",
        "levels": [
         "critical"
@@ -317,7 +600,25 @@
        "effort": "① and ②.",
        "check": "the link resolves to a valid description.",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-2"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-2",
+       "question": "Where is the service description of your service published and linked?",
+       "choices": [
+        {
+         "id": "at-a-stable-address",
+         "label": "at a stable address",
+         "level": "critical"
+        },
+        {
+         "id": "linked-from-the-api-catalogue",
+         "label": "linked from the API catalogue",
+         "level": "critical"
+        },
+        {
+         "id": "linked-from-the-home-page-with-described",
+         "label": "linked from the home page with describedby",
+         "level": "critical"
+        }
+       ]
       },
       {
        "id": "spii-g1-3",
@@ -328,7 +629,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: fetch a landing page and read the links.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G1.3 of the SPII Interoperability Guidelines; easiest route: ② with <link> elements in the page template, or ① with a Link Set file per page; ③ HTTP Link headers are optional..",
+       "improvementAction": "Add <link> elements to the landing page template of your research objects: cite-as (the PID), describedby (the metadata record), item (each file), license, type and author (ORCID). Easiest route: ② with <link> elements in the page template, or ① with a Link Set file per page; ③ HTTP Link headers are optional.",
        "guideline": "G1.3",
        "levels": [
         "important"
@@ -336,7 +637,45 @@
        "effort": "② with <link> elements in the page template, or ① with a Link Set file per page; ③ HTTP Link headers are optional.",
        "check": "fetch a landing page and read the links.",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-3"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-3",
+       "question": "Which FAIR Signposting links do the landing pages of the research objects in your service carry?",
+       "choices": [
+        {
+         "id": "cite-as",
+         "label": "cite-as",
+         "level": "important"
+        },
+        {
+         "id": "describedby",
+         "label": "describedby",
+         "level": "important"
+        },
+        {
+         "id": "item",
+         "label": "item",
+         "level": "important"
+        },
+        {
+         "id": "license",
+         "label": "license",
+         "level": "important"
+        },
+        {
+         "id": "type",
+         "label": "type",
+         "level": "important"
+        },
+        {
+         "id": "author",
+         "label": "author",
+         "level": "important"
+        },
+        {
+         "id": "a-linkset-level-2",
+         "label": "a linkset (level 2)",
+         "level": "important"
+        }
+       ]
       },
       {
        "id": "spii-g1-4",
@@ -347,7 +686,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: follow the links to the partners' catalogues.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G1.4 of the SPII Interoperability Guidelines; easiest route: ①..",
+       "improvementAction": "For each data contract you offer or use, add a link in your API catalogue to the contract (G3.1) and to the API catalogue of the tool at the other end. Easiest route: ①.",
        "guideline": "G1.4",
        "levels": [
         "important"
@@ -355,18 +694,36 @@
        "effort": "①.",
        "check": "follow the links to the partners' catalogues.",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-4"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-4",
+       "question": "What does your service list next to its own interfaces?",
+       "choices": [
+        {
+         "id": "the-data-contracts-it-offers",
+         "label": "the data contracts it offers",
+         "level": "important"
+        },
+        {
+         "id": "the-data-contracts-it-consumes",
+         "label": "the data contracts it consumes",
+         "level": "important"
+        },
+        {
+         "id": "the-tools-at-the-other-end",
+         "label": "the tools at the other end",
+         "level": "important"
+        }
+       ]
       },
       {
        "id": "spii-g1-5",
        "title": "G1.5: An inbox for notifications (important)",
-       "text": "A tool that takes part in hand-overs by notification (G3.6) has a Linked Data Notifications (LDN) inbox, and makes it discoverable as Event Notifications in Value-Adding Networks describes (§7.1): a link with relation http://www.w3.org/ns/ldp#inbox on its home page or landing pages, as a <link> element, an HTTP Link header or in their RDF description. A link with relation https://eventnotifications.net/profile names the community profile the inbox follows, such as COAR Notify (§7.3). The tool also lists the inbox and its service description in its API catalogue, as Event Notifications suggests for service descriptions (§7.4).",
+       "text": "A tool that takes part in hand-overs by notification (G3.4) has a Linked Data Notifications (LDN) inbox, and makes it discoverable as Event Notifications in Value-Adding Networks describes (§7.1): a link with relation http://www.w3.org/ns/ldp#inbox on its home page or landing pages, as a <link> element, an HTTP Link header or in their RDF description. A link with relation https://eventnotifications.net/profile names the community profile the inbox follows, such as COAR Notify (§7.3). The tool also lists the inbox and its service description in its API catalogue, as Event Notifications suggests for service descriptions (§7.4).",
        "criteria": {
         "compliant": "Found and valid (checked automatically from the address and the service description). Check: find the inbox link from the address, and fetch the inbox (an LDN inbox answers a GET with the list of notifications it accepted, or refuses access).",
         "progress": "Found, but not (yet) valid or complete. Check: find the inbox link from the address, and fetch the inbox (an LDN inbox answers a GET with the list of notifications it accepted, or refuses access).",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G1.5 of the SPII Interoperability Guidelines; easiest route: ② for the link; ④ for the inbox itself..",
+       "improvementAction": "If you take part in hand-overs by notification, run an LDN inbox (COAR Notify software has one), point to it from your home page with <link rel=\"http://www.w3.org/ns/ldp#inbox\" href=\"…\">, and list it in your API catalogue. Easiest route: ② for the link; ④ for the inbox itself.",
        "guideline": "G1.5",
        "levels": [
         "important"
@@ -374,7 +731,30 @@
        "effort": "② for the link; ④ for the inbox itself.",
        "check": "find the inbox link from the address, and fetch the inbox (an LDN inbox answers a GET with the list of notifications it accepted, or refuses access).",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-5"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-5",
+       "question": "If your service takes part in hand-overs by notification: how can its inbox be found?",
+       "choices": [
+        {
+         "id": "a-linked-data-notifications-ldn-inbox",
+         "label": "a Linked Data Notifications (LDN) inbox",
+         "level": "important"
+        },
+        {
+         "id": "a-link-with-relation-http-www-w3-org-ns-",
+         "label": "a link with relation http://www.w3.org/ns/ldp#inbox on the home page or landing pages",
+         "level": "important"
+        },
+        {
+         "id": "a-link-with-relation-https-eventnotifica",
+         "label": "a link with relation https://eventnotifications.net/profile naming the community profile, such as COAR Notify",
+         "level": "important"
+        },
+        {
+         "id": "the-inbox-and-its-service-description-li",
+         "label": "the inbox and its service description listed in the API catalogue",
+         "level": "important"
+        }
+       ]
       },
       {
        "id": "spii-g1-6",
@@ -385,7 +765,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: links are found in both directions.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G1.6 of the SPII Interoperability Guidelines; easiest route: ①, with ④ for notifications..",
+       "improvementAction": "When you start using another tool's contract, add that relation to your API catalogue; you may announce it to the partner with a notification. Easiest route: ①, with ④ for notifications.",
        "guideline": "G1.6",
        "levels": [
         "useful"
@@ -393,7 +773,26 @@
        "effort": "①, with ④ for notifications.",
        "check": "links are found in both directions.",
        "automatic": false,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-6"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-6",
+       "question": "How does your service keep track of compatible services?",
+       "choices": [
+        {
+         "id": "a-table-of-compatible-services-harvested",
+         "label": "a table of compatible services, harvested from its partners' catalogues",
+         "level": "useful"
+        },
+        {
+         "id": "a-link-to-its-own-catalogue-when-it-star",
+         "label": "a link to its own catalogue when it starts using another tool's contract",
+         "level": "useful"
+        },
+        {
+         "id": "a-notification-announcing-the-new-relati",
+         "label": "a notification announcing the new relation (Announce; COAR Notify Announce Relationship)",
+         "level": "useful",
+         "ifApplicable": true
+        }
+       ]
       },
       {
        "id": "spii-g1-7",
@@ -404,7 +803,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: fetch each address; a 404 is fine when the tool does not offer the function.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G1.7 of the SPII Interoperability Guidelines; easiest route: ① each..",
+       "improvementAction": "For each of these functions your service offers, publish the file at its registered address; every service can at least publish /.well-known/security.txt with a Contact: line. Easiest route: ① each.",
        "guideline": "G1.7",
        "levels": [
         "useful"
@@ -412,7 +811,40 @@
        "effort": "① each.",
        "check": "fetch each address; a 404 is fine when the tool does not offer the function.",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-7"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-7",
+       "question": "Which registered well-known addresses does your service publish, for the functions it offers?",
+       "choices": [
+        {
+         "id": "well-known-resourcesync-a-resourcesync-s",
+         "label": "/.well-known/resourcesync: a ResourceSync Source Description",
+         "level": "useful",
+         "ifApplicable": true
+        },
+        {
+         "id": "well-known-void-a-void-description-of-a-",
+         "label": "/.well-known/void: a VoID description of a Linked Data set or SPARQL endpoint",
+         "level": "useful",
+         "ifApplicable": true
+        },
+        {
+         "id": "well-known-openid-configuration-for-sign",
+         "label": "/.well-known/openid-configuration, for sign-in",
+         "level": "useful",
+         "ifApplicable": true
+        },
+        {
+         "id": "well-known-oauth-protected-resource-rfc-",
+         "label": "/.well-known/oauth-protected-resource (RFC 9728), for protected APIs",
+         "level": "useful",
+         "ifApplicable": true
+        },
+        {
+         "id": "well-known-security-txt-rfc-9116-whom-to",
+         "label": "/.well-known/security.txt (RFC 9116): whom to tell about a security problem",
+         "level": "useful",
+         "ifApplicable": true
+        }
+       ]
       },
       {
        "id": "spii-g1-8",
@@ -423,7 +855,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: fetch the files with an Origin header and read Access-Control-Allow-Origin in the answer.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G1.8 of the SPII Interoperability Guidelines; easiest route: ③ (one line in the server configuration), or none on hosts that send it already..",
+       "improvementAction": "Add the header Access-Control-Allow-Origin: for the public files of G1 to G4 only (Apache: Header set Access-Control-Allow-Origin \"\"; nginx: add_header Access-Control-Allow-Origin ;). Easiest route: ③ (one line in the server configuration), or none on hosts that send it already.",
        "guideline": "G1.8",
        "levels": [
         "useful"
@@ -431,12 +863,55 @@
        "effort": "③ (one line in the server configuration), or none on hosts that send it already.",
        "check": "fetch the files with an Origin header and read Access-Control-Allow-Origin in the answer.",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-8"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g1-8",
+       "question": "Which public files of your service are served with Access-Control-Allow-Origin: *?",
+       "choices": [
+        {
+         "id": "the-api-catalogue",
+         "label": "the API catalogue",
+         "level": "useful"
+        },
+        {
+         "id": "the-service-description",
+         "label": "the service description",
+         "level": "useful"
+        },
+        {
+         "id": "the-data-contracts",
+         "label": "the data contracts",
+         "level": "useful"
+        },
+        {
+         "id": "the-mcp-server-card",
+         "label": "the MCP Server Card",
+         "level": "useful",
+         "ifApplicable": true
+        },
+        {
+         "id": "ard-json",
+         "label": "ard.json",
+         "level": "useful",
+         "ifApplicable": true
+        },
+        {
+         "id": "the-rsl-file",
+         "label": "the RSL file",
+         "level": "useful",
+         "ifApplicable": true
+        },
+        {
+         "id": "the-registered-well-known-files-g1-7",
+         "label": "the registered well-known files (G1.7)",
+         "level": "useful",
+         "ifApplicable": true
+        }
+       ]
       }
      ]
     },
     {
-     "section": "G2 · Tool and service description",
+     "section": "Tool and service description (G2)",
+     "part": "C",
      "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g2-tool-and-service-description",
      "principles": [
       {
@@ -448,7 +923,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: validate against the specification.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G2.1 of the SPII Interoperability Guidelines; easiest route: ① (a JSON file)..",
+       "improvementAction": "Describe your service in the service description form of 2B, or write the EOSC Service Bundle JSON by hand, with all required fields; publish the JSON at a stable address (G1.2). Easiest route: ① (a JSON file). In this tool: what you fill in in the Describe step is this EOSC Service Bundle. Download it as eosc-service.json under “Files for your web server”, put it on your server at the address shown, and put the api-catalog file there too, so that machines find it (G1.1, G1.2).",
        "guideline": "G2.1",
        "levels": [
         "critical"
@@ -456,7 +931,60 @@
        "effort": "① (a JSON file).",
        "check": "validate against the specification.",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g2-1"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g2-1",
+       "question": "Which required fields does the service description (EOSC Service Bundle) of your service have?",
+       "choices": [
+        {
+         "id": "id",
+         "label": "id",
+         "level": "critical"
+        },
+        {
+         "id": "name",
+         "label": "name",
+         "level": "critical"
+        },
+        {
+         "id": "webpage",
+         "label": "webpage",
+         "level": "critical"
+        },
+        {
+         "id": "description",
+         "label": "description",
+         "level": "critical"
+        },
+        {
+         "id": "scientific-domains",
+         "label": "scientific domains",
+         "level": "critical"
+        },
+        {
+         "id": "categories",
+         "label": "categories",
+         "level": "critical"
+        },
+        {
+         "id": "target-users",
+         "label": "target users",
+         "level": "critical"
+        },
+        {
+         "id": "language-availabilities",
+         "label": "language availabilities",
+         "level": "critical"
+        },
+        {
+         "id": "technology-readiness-level",
+         "label": "technology readiness level",
+         "level": "critical"
+        },
+        {
+         "id": "order-type",
+         "label": "order type",
+         "level": "critical"
+        }
+       ]
       },
       {
        "id": "spii-g2-2",
@@ -467,7 +995,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: see the guidelines",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G2.2 of the SPII Interoperability Guidelines; easiest route: ①..",
+       "improvementAction": "Pick the EOSC service categories that fit your service (in the 2B form). Easiest route: ①.",
        "guideline": "G2.2",
        "levels": [
         "critical"
@@ -475,7 +1003,15 @@
        "effort": "①.",
        "check": "",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g2-2"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g2-2",
+       "question": "How does the description classify your service?",
+       "choices": [
+        {
+         "id": "with-the-eosc-service-classification",
+         "label": "with the EOSC service classification",
+         "level": "critical"
+        }
+       ]
       },
       {
        "id": "spii-g2-3",
@@ -486,7 +1022,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: see the guidelines",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G2.3 of the SPII Interoperability Guidelines; easiest route: ①..",
+       "improvementAction": "Pick the research object types and the research activities (2A taxonomy) your service supports (in the 2B form). Easiest route: ①.",
        "guideline": "G2.3",
        "levels": [
         "important"
@@ -494,7 +1030,20 @@
        "effort": "①.",
        "check": "",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g2-3"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g2-3",
+       "question": "What does the description say about the place of your service on the landscape?",
+       "choices": [
+        {
+         "id": "the-research-object-types-it-serves-with",
+         "label": "the research object types it serves, with the ids of the 2A taxonomy",
+         "level": "important"
+        },
+        {
+         "id": "the-research-activities-it-supports-with",
+         "label": "the research activities it supports, with the ids of the 2A taxonomy",
+         "level": "important"
+        }
+       ]
       },
       {
        "id": "spii-g2-4",
@@ -505,7 +1054,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: see the guidelines",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G2.4 of the SPII Interoperability Guidelines; easiest route: ①..",
+       "improvementAction": "Add the links to your API catalogue, your data contracts and your MCP server to the description (in the 2B form). Easiest route: ①.",
        "guideline": "G2.4",
        "levels": [
         "important"
@@ -513,7 +1062,27 @@
        "effort": "①.",
        "check": "",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g2-4"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g2-4",
+       "question": "What does the description of your service link?",
+       "choices": [
+        {
+         "id": "the-api-catalogue-g1-1",
+         "label": "the API catalogue (G1.1)",
+         "level": "important"
+        },
+        {
+         "id": "the-data-contracts-g3",
+         "label": "the data contracts (G3)",
+         "level": "important",
+         "ifApplicable": true
+        },
+        {
+         "id": "an-mcp-server-g4",
+         "label": "an MCP server (G4)",
+         "level": "important",
+         "ifApplicable": true
+        }
+       ]
       },
       {
        "id": "spii-g2-5",
@@ -524,7 +1093,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: see the guidelines",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G2.5 of the SPII Interoperability Guidelines; easiest route: see the guidelines.",
+       "improvementAction": "Submit the description to the catalogue of an EOSC Node; while the Dutch catalogue is being decided, add it to the SPII 2B catalogue.",
        "guideline": "G2.5",
        "levels": [
         "important"
@@ -532,7 +1101,20 @@
        "effort": "",
        "check": "",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g2-5"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g2-5",
+       "question": "Where is your service registered?",
+       "choices": [
+        {
+         "id": "in-the-catalogue-of-an-eosc-node",
+         "label": "in the catalogue of an EOSC Node",
+         "level": "important"
+        },
+        {
+         "id": "harvested-from-there-by-the-eosc-eu-node",
+         "label": "harvested from there by the EOSC EU Node",
+         "level": "important"
+        }
+       ]
       },
       {
        "id": "spii-g2-6",
@@ -543,7 +1125,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: see the guidelines",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G2.6 of the SPII Interoperability Guidelines; easiest route: ①..",
+       "improvementAction": "Describe each endpoint as a dcat:DataService in JSON-LD (dcat:endpointURL, dcat:endpointDescription pointing to your OpenAPI file, dcat:servesDataset), and put a codemeta.json in the source repository of the software behind the service. Easiest route: ①.",
        "guideline": "G2.6",
        "levels": [
         "important"
@@ -551,12 +1133,41 @@
        "effort": "①.",
        "check": "",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g2-6"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g2-6",
+       "question": "How are the endpoints and the software of your service described?",
+       "choices": [
+        {
+         "id": "each-endpoint-in-the-api-catalogue-as-a-",
+         "label": "each endpoint in the API catalogue as a dcat:DataService (DCAT 3)",
+         "level": "important"
+        },
+        {
+         "id": "with-its-endpoint-url",
+         "label": "with its endpoint URL",
+         "level": "important"
+        },
+        {
+         "id": "with-its-endpoint-description-the-openap",
+         "label": "with its endpoint description (the OpenAPI document)",
+         "level": "important"
+        },
+        {
+         "id": "with-the-datasets-it-serves",
+         "label": "with the datasets it serves",
+         "level": "important"
+        },
+        {
+         "id": "the-software-behind-the-tool-with-codeme",
+         "label": "the software behind the tool with CodeMeta (version and licence)",
+         "level": "important"
+        }
+       ]
       }
      ]
     },
     {
-     "section": "G3 · Open data contracts",
+     "section": "Open data contracts (G3)",
+     "part": "C",
      "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g3-open-data-contracts",
      "principles": [
       {
@@ -564,138 +1175,272 @@
        "title": "G3.1: A contract per exchange (critical)",
        "text": "For every exchange a tool offers, it publishes a data contract in the Open Data Contract Standard (ODCS v3.2.0) and links it from its API catalogue (G1.4).",
        "criteria": {
-        "compliant": "Found and valid (checked automatically from the address and the service description). Check: the contract parses and validates.",
-        "progress": "Found, but not (yet) valid or complete. Check: the contract parses and validates.",
+        "compliant": "Found and valid (checked automatically from the address and the service description). Check: the contract parses and validates against the JSON Schema of ODCS v3.2.0.",
+        "progress": "Found, but not (yet) valid or complete. Check: the contract parses and validates against the JSON Schema of ODCS v3.2.0.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G3.1 of the SPII Interoperability Guidelines; easiest route: ① (a YAML file)..",
+       "improvementAction": "For every exchange you offer, write a data contract as a YAML file in ODCS v3.2.0, publish it, and link it from your API catalogue (G1.4). Start from the example under G3.2, or from the first contract that the Describe step of the SPII tools makes for you. Easiest route: ① (a YAML file). In this tool: the Describe step makes a first data contract (ODCS) from your description and your answers on the research objects, under “Files for your web server”. Complete it, publish it, and list it in your API catalogue.",
        "guideline": "G3.1",
        "levels": [
         "critical"
        ],
        "effort": "① (a YAML file).",
-       "check": "the contract parses and validates.",
+       "check": "the contract parses and validates against the JSON Schema of ODCS v3.2.0.",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g3-1"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g3-1",
+       "question": "What does your service do for every exchange it offers?",
+       "choices": [
+        {
+         "id": "a-data-contract-in-the-open-data-contrac",
+         "label": "a data contract in the Open Data Contract Standard (ODCS v3.2.0)",
+         "level": "critical"
+        },
+        {
+         "id": "published",
+         "label": "published",
+         "level": "critical"
+        },
+        {
+         "id": "linked-from-the-api-catalogue-g1-4",
+         "label": "linked from the API catalogue (G1.4)",
+         "level": "critical"
+        }
+       ]
       },
       {
        "id": "spii-g3-2",
-       "title": "G3.2: Contents (critical)",
-       "text": "The contract states at least: the research object type (2A id); the interaction type (PRISM); the research activities before and after (2A ids); the format and schema, preferably those of F3; the endpoint, preferably one of the routes of A1; access and rights (IR2, IR3, section 7); licence (IR2); quality, completeness and freshness; owner and contact; version and change policy. In this way the FAIR recommendations of Part B are written into every exchange.",
+       "title": "G3.2: Contents: the sections of ODCS (critical)",
+       "text": "The contract fills in the core sections of ODCS and, where it can, the recommended ones. For a research object, the table says what each section states, and which of the things you described before it reuses. The schema: the FAIR fields come back, with their values. The community metadata schema of the exchange (F3: DCAT, CodeMeta, the OpenAIRE profile, DataCite, RO-Crate) goes in schema: the object's physicalType names the serialisation (JSON-LD, XML) and its authoritativeDefinitions link the schema. The fields that Part B asks for come back here as its properties: the identifiers (F1), the minimal set (F2, with required: true), the resource type and access status (IR1, IR2) and the relations (IR4). For each, the contract states the values it allows, so that a machine can check them (G3.3): an enum or a vocabulary in authoritativeDefinitions for a COAR term, a logicalTypeOptions.pattern for a DOI or an ORCID, relationships for links between objects. Where a community standard exists, the contract points to it instead of describing it again: OpenAPI for an endpoint, ODRL for conditions that go beyond a licence (IR3), the RDA DMP Common Standard for machine-actionable DMPs, RO-Crate for packaging, DataCite relation types for relations. The servers: the endpoint and the protocol. Each route of A1 is a server, with its endpoint URL as location and the environment (production, test). ODCS has server types for an api and for databases and files, but none for OAI-PMH or SPARQL: use type: custom with the endpoint as location, and name the protocol in description and as a custom property, for example protocol: oai-pmh, with the metadataPrefix in the description.",
        "criteria": {
-        "compliant": "Found and valid (checked automatically from the address and the service description). Check: see the guidelines",
-        "progress": "Found, but not (yet) valid or complete. Check: see the guidelines",
+        "compliant": "Found and valid (checked automatically from the address and the service description). Check: the core sections are present (checked automatically).",
+        "progress": "Found, but not (yet) valid or complete. Check: the core sections are present (checked automatically).",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G3.2 of the SPII Interoperability Guidelines; easiest route: see the guidelines.",
+       "improvementAction": "Fill in the core sections (Fundamentals with the terms of use, Schema, Team, Support, Servers and the SPII custom properties), and where you can the recommended ones (Data quality, SLA, AI context). Reuse what you described before: the table says where (in the SPII assessment tool, each section's choice says it). Easiest route: ① to ② (a YAML file, from what you already have). In this tool: the first data contract that the Describe step makes follows these sections, and fills them from your description and your answers on the research objects; the lines marked with # are still yours to fill in.",
        "guideline": "G3.2",
        "levels": [
         "critical"
        ],
-       "effort": "",
-       "check": "",
+       "effort": "① to ② (a YAML file, from what you already have).",
+       "check": "the core sections are present (checked automatically).",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g3-2"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g3-2",
+       "question": "Which sections of ODCS do the data contracts of your service fill in?",
+       "choices": [
+        {
+         "id": "fundamentals-the-id-name-version-status-",
+         "label": "Fundamentals: the id, name, version, status and purpose",
+         "level": "critical",
+         "reuses": "the name, description, web page and provider of your description; the principles Living will and Transparent operations"
+        },
+        {
+         "id": "terms-of-use-the-licence-of-the-metadata",
+         "label": "Terms of use: the licence of the metadata and of the objects, and the conditions for access",
+         "level": "critical",
+         "reuses": "the terms of use and access policy of your description",
+         "from": [
+          "IR2",
+          "IR3"
+         ]
+        },
+        {
+         "id": "schema-the-community-metadata-schema-wit",
+         "label": "Schema: the community metadata schema, with the FAIR fields as properties and their allowed values",
+         "level": "critical",
+         "reuses": "your answers on the research objects",
+         "from": [
+          "F1",
+          "F3",
+          "IR1",
+          "IR2",
+          "IR4"
+         ]
+        },
+        {
+         "id": "team-the-owner-and-the-data-steward",
+         "label": "Team: the owner and the data steward",
+         "level": "critical",
+         "reuses": "the provider of your description; the principles Stakeholder governed and Transparent governance"
+        },
+        {
+         "id": "support-the-helpdesk-and-the-other-chann",
+         "label": "Support: the helpdesk and the other channels, with their addresses",
+         "level": "critical",
+         "reuses": "the helpdesk e-mail, security contact and documentation of your description"
+        },
+        {
+         "id": "servers-the-endpoint-url-and-the-exchang",
+         "label": "Servers: the endpoint URL and the exchange protocol, one server per route",
+         "level": "critical",
+         "reuses": "the machine interfaces of your description",
+         "from": [
+          "A1"
+         ]
+        },
+        {
+         "id": "custom-properties-the-spii-terms-researc",
+         "label": "Custom properties: the SPII terms (research object type, interaction type, research activities)",
+         "level": "critical",
+         "reuses": "the stages of research of your description (2A)"
+        },
+        {
+         "id": "data-quality-rules-a-machine-runs-on-eve",
+         "label": "Data quality: rules a machine runs on every delivery",
+         "level": "recommended",
+         "reuses": "your answers at F2 and IR1",
+         "from": [
+          "IR1"
+         ]
+        },
+        {
+         "id": "service-level-agreement-how-often-new-re",
+         "label": "Service-level agreement: how often new records come, retention, end of support",
+         "level": "recommended",
+         "reuses": "the principles Available and preserved, and Living will"
+        },
+        {
+         "id": "ai-context-instructions-verified-stateme",
+         "label": "AI context: instructions, verified statements and constraints for AI agents",
+         "level": "recommended",
+         "reuses": "your answers at G4.5 and IR3",
+         "from": [
+          "G4.5"
+         ]
+        },
+        {
+         "id": "roles-the-access-roles-and-who-approves-",
+         "label": "Roles: the access roles and who approves them",
+         "level": "useful",
+         "ifApplicable": true,
+         "reuses": "your answer at IR3; the access policy",
+         "from": [
+          "IR3"
+         ]
+        },
+        {
+         "id": "pricing-the-price-if-any",
+         "label": "Pricing: the price, if any",
+         "level": "useful",
+         "ifApplicable": true,
+         "reuses": "the principle Revenue generated from services, not data"
+        }
+       ]
       },
       {
        "id": "spii-g3-3",
-       "title": "G3.3: Consumer first (important)",
-       "text": "A contract is designed with the tools that consume it.",
+       "title": "G3.3: Testable (important)",
+       "text": "The values in the contract can be checked by a machine, so that every delivery can be tested: the schema states the allowed values of the FAIR fields, and the quality rules count what breaks them. A contract can be tested automatically, for example with the Data Contract CLI, which DURF uses. Where the schema is an RDF application profile, the contract links its SHACL or LinkML shapes, so that every record can be validated against the profile (TF-2026 §2.2.5). Where the two sides of an exchange use different schemas or vocabularies, the contract links the mapping between them. Simple correspondences are published in SSSOM, with SKOS mapping relations by default; crosswalks that transform records are described with the FAIR mappings metadata model. Mappings and the elements they map have unique, persistent identifiers, and are published in a mapping registry once the EOSC Federation offers one (TF-2026 §2.3).",
        "criteria": {
-        "compliant": "Found and valid (assessed by a person). Check: see the guidelines",
-        "progress": "Found, but not (yet) valid or complete. Check: see the guidelines",
+        "compliant": "Found and valid (assessed by a person). Check: run the contract's tests; validate sample records against the shapes; the mapping file parses and every mapped element is an IRI.",
+        "progress": "Found, but not (yet) valid or complete. Check: run the contract's tests; validate sample records against the shapes; the mapping file parses and every mapped element is an IRI.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G3.3 of the SPII Interoperability Guidelines; easiest route: see the guidelines.",
+       "improvementAction": "Specify the allowed values of the FAIR fields in the schema, add quality rules, and test the contract in your build pipeline with the Data Contract CLI (datacontract test); if your schema is an RDF application profile, link its SHACL shapes; if your schema differs from your partner's, publish the mapping as an SSSOM file and link it from the contract. Easiest route: ④ (once, in a pipeline). In this tool: the first data contract already states allowed values for the creators (ORCID) and the access status (COAR Access Rights), and a quality rule on the titles.",
        "guideline": "G3.3",
        "levels": [
         "important"
        ],
-       "effort": "",
-       "check": "",
+       "effort": "④ (once, in a pipeline).",
+       "check": "run the contract's tests; validate sample records against the shapes; the mapping file parses and every mapped element is an IRI.",
        "automatic": false,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g3-3"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g3-3",
+       "question": "How can a machine check what the data contracts of your service promise?",
+       "choices": [
+        {
+         "id": "the-schema-states-the-allowed-values-of-",
+         "label": "the schema states the allowed values of the FAIR fields (an enum, a pattern or a vocabulary)",
+         "level": "important",
+         "reuses": "your answers at F1 and IR1",
+         "from": [
+          "IR1"
+         ]
+        },
+        {
+         "id": "quality-rules-count-what-breaks-them",
+         "label": "quality rules count what breaks them",
+         "level": "important"
+        },
+        {
+         "id": "the-contract-is-tested-automatically-for",
+         "label": "the contract is tested automatically, for example with the Data Contract CLI in a pipeline",
+         "level": "important"
+        },
+        {
+         "id": "where-the-schema-is-an-rdf-application-p",
+         "label": "where the schema is an RDF application profile: the contract links its SHACL or LinkML shapes",
+         "level": "important",
+         "ifApplicable": true
+        },
+        {
+         "id": "where-the-two-sides-use-different-schema",
+         "label": "where the two sides use different schemas or vocabularies: the contract links the mapping, in SSSOM with SKOS mapping relations",
+         "level": "important",
+         "ifApplicable": true
+        },
+        {
+         "id": "mappings-and-the-elements-they-map-have-",
+         "label": "mappings and the elements they map have persistent identifiers, in a mapping registry once the EOSC Federation offers one",
+         "level": "important",
+         "ifApplicable": true
+        }
+       ]
       },
       {
        "id": "spii-g3-4",
-       "title": "G3.4: Testable (important)",
-       "text": "A contract can be tested automatically, for example with the Data Contract CLI, which DURF uses. Where the schema is an RDF application profile, the contract links its SHACL or LinkML shapes, so that every record can be validated against the profile (TF-2026 §2.2.5).",
-       "criteria": {
-        "compliant": "Found and valid (assessed by a person). Check: run the contract's tests; validate sample records against the shapes.",
-        "progress": "Found, but not (yet) valid or complete. Check: run the contract's tests; validate sample records against the shapes.",
-        "non-compliant": "Not found."
-       },
-       "improvementAction": "Follow G3.4 of the SPII Interoperability Guidelines; easiest route: ④ (once, in a pipeline)..",
-       "guideline": "G3.4",
-       "levels": [
-        "important"
-       ],
-       "effort": "④ (once, in a pipeline).",
-       "check": "run the contract's tests; validate sample records against the shapes.",
-       "automatic": false,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g3-4"
-      },
-      {
-       "id": "spii-g3-5",
-       "title": "G3.5: Community standards inside (important)",
-       "text": "Where a community standard exists, the contract points to it: OpenAPI for the endpoint and its schema; ODRL for conditions that go beyond a licence (IR3); the RDA DMP Common Standard for machine-actionable DMPs; RO-Crate for packaging; DataCite relation types for links between research objects.",
-       "criteria": {
-        "compliant": "Found and valid (assessed by a person). Check: see the guidelines",
-        "progress": "Found, but not (yet) valid or complete. Check: see the guidelines",
-        "non-compliant": "Not found."
-       },
-       "improvementAction": "Follow G3.5 of the SPII Interoperability Guidelines; easiest route: see the guidelines.",
-       "guideline": "G3.5",
-       "levels": [
-        "important"
-       ],
-       "effort": "",
-       "check": "",
-       "automatic": false,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g3-5"
-      },
-      {
-       "id": "spii-g3-6",
-       "title": "G3.6: Hand-overs as notifications (important)",
-       "text": "Not every exchange is a table of data. When the hand-over is a request or an announcement between two services (\"review this preprint\", \"this dataset is now archived\"), the contract follows the patterns of Event Notifications in Value-Adding Networks: Linked Data Notifications that carry Activity Streams 2.0 messages, either one-way (Announce; Create, Update, Remove) or as request and response (Offer, answered with Accept or Reject; Undo). For repositories and review services, COAR Notify is the community profile that implements these patterns. A notification links to the research object and to the service result rather than carrying their metadata; the receiver fetches them by following the links (G1.3). The contract names the pattern, the profile and the inbox (G1.5); where the receiver then fetches data, ODCS describes that data.",
+       "title": "G3.4: Hand-overs as notifications (important)",
+       "text": "Not every exchange is a table of data. When the hand-over is a request or an announcement between two services (\"review this preprint\", \"this dataset is now archived\"), the contract follows the patterns of Event Notifications in Value-Adding Networks: Linked Data Notifications that carry Activity Streams 2.0 messages, either one-way (Announce; Create, Update, Remove) or as request and response (Offer, answered with Accept or Reject; Undo). For repositories and review services, COAR Notify is the community profile that implements these patterns. A notification links to the research object and to the service result rather than carrying their metadata; the receiver fetches them by following the links (G1.3). The contract names the pattern, the profile and the inbox (G1.5): the inbox is one of its servers; where the receiver then fetches data, ODCS describes that data.",
        "criteria": {
         "compliant": "Found and valid (assessed by a person). Check: the inbox and its profile are found, and the contract names a pattern.",
         "progress": "Found, but not (yet) valid or complete. Check: the inbox and its profile are found, and the contract names a pattern.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G3.6 of the SPII Interoperability Guidelines; easiest route: ④..",
-       "guideline": "G3.6",
+       "improvementAction": "For requests and announcements between services, implement COAR Notify (or another Event Notifications profile), and name the pattern, the profile and the inbox in the contract. Easiest route: ④.",
+       "guideline": "G3.4",
        "levels": [
         "important"
        ],
        "effort": "④.",
        "check": "the inbox and its profile are found, and the contract names a pattern.",
        "automatic": false,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g3-6"
-      },
-      {
-       "id": "spii-g3-7",
-       "title": "G3.7: Mappings where schemas differ (important)",
-       "text": "When the two sides of an exchange use different schemas or vocabularies, the contract links the mapping between them. Simple correspondences are published in SSSOM, with SKOS mapping relations by default; crosswalks that transform records are described with the FAIR mappings metadata model. Mappings and the elements they map have unique, persistent identifiers, and are published in a mapping registry once the EOSC Federation offers one (TF-2026 §2.3).",
-       "criteria": {
-        "compliant": "Found and valid (assessed by a person). Check: the mapping file parses and every mapped element is an IRI.",
-        "progress": "Found, but not (yet) valid or complete. Check: the mapping file parses and every mapped element is an IRI.",
-        "non-compliant": "Not found."
-       },
-       "improvementAction": "Follow G3.7 of the SPII Interoperability Guidelines; easiest route: ① (a TSV file with a YAML header)..",
-       "guideline": "G3.7",
-       "levels": [
-        "important"
-       ],
-       "effort": "① (a TSV file with a YAML header).",
-       "check": "the mapping file parses and every mapped element is an IRI.",
-       "automatic": false,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g3-7"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g3-4",
+       "question": "If a hand-over of your service is a request or an announcement: how does the contract describe it?",
+       "choices": [
+        {
+         "id": "linked-data-notifications-that-carry-act",
+         "label": "Linked Data Notifications that carry Activity Streams 2.0 messages",
+         "level": "important"
+        },
+        {
+         "id": "the-pattern-one-way-announce-create-upda",
+         "label": "the pattern: one-way (Announce; Create, Update, Remove) or request and response (Offer, Accept or Reject; Undo)",
+         "level": "important"
+        },
+        {
+         "id": "the-community-profile-such-as-coar-notif",
+         "label": "the community profile, such as COAR Notify",
+         "level": "important",
+         "reuses": "your answer at A1",
+         "from": [
+          "A1"
+         ]
+        },
+        {
+         "id": "the-inbox-g1-5-as-a-server-of-the-contra",
+         "label": "the inbox (G1.5), as a server of the contract",
+         "level": "important"
+        },
+        {
+         "id": "notifications-link-to-the-research-objec",
+         "label": "notifications link to the research object and the service result, rather than carrying their metadata",
+         "level": "important"
+        }
+       ]
       }
      ]
     },
     {
-     "section": "G4 · Agent access (AI readiness)",
+     "section": "Agent access, AI readiness (G4)",
+     "part": "C",
      "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g4-agent-access-ai-readiness",
      "principles": [
       {
@@ -707,7 +1452,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: see the guidelines",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G4.1 of the SPII Interoperability Guidelines; easiest route: ④..",
+       "improvementAction": "Offer an MCP server for the data your contracts describe, as a package agents run themselves or as a remote endpoint; start read-only, with public data. Easiest route: ④.",
        "guideline": "G4.1",
        "levels": [
         "useful"
@@ -715,7 +1460,15 @@
        "effort": "④.",
        "check": "",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g4-1"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g4-1",
+       "question": "Does your service offer an MCP server?",
+       "choices": [
+        {
+         "id": "an-mcp-server-for-the-interfaces-of-its-",
+         "label": "an MCP server for the interfaces of its data contracts, as code or as a running service",
+         "level": "useful"
+        }
+       ]
       },
       {
        "id": "spii-g4-2",
@@ -726,7 +1479,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: the catalogue, and ard.json where present, link an MCP server description that parses.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G4.2 of the SPII Interoperability Guidelines; easiest route: ① for the pointers..",
+       "improvementAction": "List the MCP server and its server.json in your API catalogue and your service description; you may also publish /.well-known/ard.json. Easiest route: ① for the pointers.",
        "guideline": "G4.2",
        "levels": [
         "useful"
@@ -734,7 +1487,38 @@
        "effort": "① for the pointers.",
        "check": "the catalogue, and ard.json where present, link an MCP server description that parses.",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g4-2"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g4-2",
+       "question": "Where does your service point agents to its MCP server?",
+       "choices": [
+        {
+         "id": "in-its-api-catalogue-g1-1-with-its-serve",
+         "label": "in its API catalogue (G1.1), with its server.json",
+         "level": "useful"
+        },
+        {
+         "id": "in-its-service-description-g2-4",
+         "label": "in its service description (G2.4)",
+         "level": "useful"
+        },
+        {
+         "id": "from-a-landing-page-with-signposting",
+         "label": "from a landing page, with Signposting",
+         "level": "useful",
+         "ifApplicable": true
+        },
+        {
+         "id": "an-agentic-resource-discovery-document-a",
+         "label": "an Agentic Resource Discovery document at /.well-known/ard.json",
+         "level": "useful",
+         "ifApplicable": true
+        },
+        {
+         "id": "for-an-agent-of-its-own-an-a2a-agent-car",
+         "label": "for an agent of its own: an A2A agent card at /.well-known/agent-card.json",
+         "level": "useful",
+         "ifApplicable": true
+        }
+       ]
       },
       {
        "id": "spii-g4-3",
@@ -745,7 +1529,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: see the guidelines",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G4.3 of the SPII Interoperability Guidelines; easiest route: see the guidelines.",
+       "improvementAction": "Link, in the description of each MCP tool, the data contract of the exchange it performs.",
        "guideline": "G4.3",
        "levels": [
         "useful"
@@ -753,7 +1537,15 @@
        "effort": "",
        "check": "",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g4-3"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g4-3",
+       "question": "What do the MCP tools of your service say about their exchange?",
+       "choices": [
+        {
+         "id": "each-mcp-tool-refers-to-the-data-contrac",
+         "label": "each MCP tool refers to the data contract (G3) of the exchange it performs",
+         "level": "useful"
+        }
+       ]
       },
       {
        "id": "spii-g4-4",
@@ -764,7 +1556,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: fetch the metadata.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G4.4 of the SPII Interoperability Guidelines; easiest route: ③–④..",
+       "improvementAction": "For a remote MCP server that needs sign-in, use OAuth 2.1, publish /.well-known/oauth-protected-resource, and set limits per agent. Easiest route: ③–④.",
        "guideline": "G4.4",
        "levels": [
         "useful"
@@ -772,7 +1564,26 @@
        "effort": "③–④.",
        "check": "fetch the metadata.",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g4-4"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g4-4",
+       "question": "How do agents get access to the MCP server of your service?",
+       "choices": [
+        {
+         "id": "oauth-2-1-for-authorisation",
+         "label": "OAuth 2.1 for authorisation",
+         "level": "useful"
+        },
+        {
+         "id": "protected-resource-metadata-at-well-know",
+         "label": "protected resource metadata at /.well-known/oauth-protected-resource (RFC 9728)",
+         "level": "useful"
+        },
+        {
+         "id": "agents-are-asked-to-sign-in-with-limits-",
+         "label": "agents are asked to sign in, with limits set",
+         "level": "useful",
+         "ifApplicable": true
+        }
+       ]
       },
       {
        "id": "spii-g4-5",
@@ -783,7 +1594,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: read robots.txt and parse the file it points to.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G4.5 of the SPII Interoperability Guidelines; easiest route: ① (a file and a line in robots.txt), or ② for the link..",
+       "improvementAction": "Write a license.xml (RSL 1.0) that says which AI uses you allow, referring to the licence of your content, and add a License: line with its address to robots.txt. Easiest route: ① (a file and a line in robots.txt), or ② for the link.",
        "guideline": "G4.5",
        "levels": [
         "useful"
@@ -791,7 +1602,31 @@
        "effort": "① (a file and a line in robots.txt), or ② for the link.",
        "check": "read robots.txt and parse the file it points to.",
        "automatic": true,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g4-5"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g4-5",
+       "question": "How does your service state what AI systems may do with its content?",
+       "choices": [
+        {
+         "id": "a-license-xml-file-in-really-simple-lice",
+         "label": "a license.xml file in Really Simple Licensing (RSL 1.0)",
+         "level": "useful"
+        },
+        {
+         "id": "it-permits-or-prohibits-uses-such-as-ai-",
+         "label": "it permits or prohibits uses such as ai-train, ai-input, ai-all and search",
+         "level": "useful"
+        },
+        {
+         "id": "pointed-to-by-a-license-line-in-robots-t",
+         "label": "pointed to by a License: line in robots.txt, or a <link rel=\"license\" type=\"application/rsl+xml\">",
+         "level": "useful"
+        },
+        {
+         "id": "it-refers-to-an-open-licence-such-as-cre",
+         "label": "it refers to an open licence such as Creative Commons",
+         "level": "useful",
+         "ifApplicable": true
+        }
+       ]
       },
       {
        "id": "spii-g4-6",
@@ -802,7 +1637,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: the landing page or the RO-Crate contains a Croissant description that parses.",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G4.6 of the SPII Interoperability Guidelines; easiest route: ① or ②..",
+       "improvementAction": "For datasets meant for machine learning, add a Croissant description in JSON-LD (files, record sets, fields) to the landing page or the RO-Crate. Easiest route: ① or ②.",
        "guideline": "G4.6",
        "levels": [
         "useful"
@@ -810,7 +1645,20 @@
        "effort": "① or ②.",
        "check": "the landing page or the RO-Crate contains a Croissant description that parses.",
        "automatic": false,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g4-6"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g4-6",
+       "question": "If your service holds datasets meant for machine learning: how are they described?",
+       "choices": [
+        {
+         "id": "a-croissant-description-in-json-ld-mlcom",
+         "label": "a Croissant description in JSON-LD (MLCommons, version 1.0)",
+         "level": "useful"
+        },
+        {
+         "id": "with-their-files-record-sets-fields-and-",
+         "label": "with their files, record sets, fields and how they relate",
+         "level": "useful"
+        }
+       ]
       },
       {
        "id": "spii-g4-7",
@@ -821,7 +1669,7 @@
         "progress": "Found, but not (yet) valid or complete. Check: see the guidelines",
         "non-compliant": "Not found."
        },
-       "improvementAction": "Follow G4.7 of the SPII Interoperability Guidelines; easiest route: ④..",
+       "improvementAction": "When agents make hand-overs or produce metadata in your service, record which tool or model did it, its version, its inputs and whether a person reviewed it (PROV-O). Easiest route: ④.",
        "guideline": "G4.7",
        "levels": [
         "useful"
@@ -829,7 +1677,36 @@
        "effort": "④.",
        "check": "",
        "automatic": false,
-       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g4-7"
+       "sourceUrl": "https://surf-ori.github.io/spii-3a-capabilities-interoperability/guidelines/#g4-7",
+       "question": "When an agent works for your service: what does the result record?",
+       "choices": [
+        {
+         "id": "which-tool-or-model-made-it",
+         "label": "which tool or model made it",
+         "level": "useful"
+        },
+        {
+         "id": "from-which-inputs",
+         "label": "from which inputs",
+         "level": "useful"
+        },
+        {
+         "id": "in-which-version",
+         "label": "in which version",
+         "level": "useful"
+        },
+        {
+         "id": "whether-a-person-reviewed-it",
+         "label": "whether a person reviewed it",
+         "level": "useful"
+        },
+        {
+         "id": "recorded-with-prov-o",
+         "label": "recorded with PROV-O",
+         "level": "useful",
+         "ifApplicable": true
+        }
+       ]
       }
      ]
     }
